@@ -23,8 +23,8 @@ export default {
       'on-accent': v('on-accent'),
     },
     fontFamily: {
-      display: ['Syne', 'system-ui', 'sans-serif'],
-      body: ['Manrope', 'system-ui', 'sans-serif'],
+      display: ['Syne', '"Noto Sans Tamil"', 'system-ui', 'sans-serif'],
+      body: ['Manrope', '"Noto Sans Tamil"', 'system-ui', 'sans-serif'],
       mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       serif: ['Fraunces', 'Georgia', 'serif'],
     },

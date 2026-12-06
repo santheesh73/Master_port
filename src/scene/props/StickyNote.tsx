@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Html } from '@react-three/drei';
 import * as THREE from 'three';
 import { profile } from '@/content';
@@ -7,6 +7,10 @@ import { canvasTexture } from '../materials/textures';
 /** Tamil sticky note on the monitor bezel, with an English tooltip on hover/focus. */
 export function StickyNote() {
   const [hover, setHover] = useState(false);
+  const [fontReady, setFontReady] = useState(false);
+  useEffect(() => {
+    document.fonts.load('600 34px "Noto Sans Tamil"', profile.stickyNote.tamil).then(() => setFontReady(true), () => setFontReady(true));
+  }, []);
   const tex = useMemo(
     () =>
       canvasTexture(256, 256, (ctx, w, h) => {
@@ -20,7 +24,9 @@ export function StickyNote() {
         const words = profile.stickyNote.tamil.split(' ');
         words.forEach((wd, i) => ctx.fillText(wd, w / 2, 100 + i * 50));
       }).texture,
-    [],
+    // redraw once the Tamil webfont has loaded
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [fontReady],
   );
   const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }), [tex]);
   return (

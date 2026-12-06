@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://santheesh.vercel.app/sitemap.xml
