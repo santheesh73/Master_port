@@ -27,6 +27,12 @@ export function Cursor() {
         setVerb('');
         return;
       }
+      if (t.tagName === 'CANVAS') {
+        const sv = document.body.dataset.sceneHover;
+        setHot(Boolean(sv));
+        setVerb(sv ?? '');
+        return;
+      }
       setHot(true);
       const v = t.getAttribute('data-cursor');
       if (v) setVerb(v);

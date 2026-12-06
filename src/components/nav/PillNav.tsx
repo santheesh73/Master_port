@@ -47,9 +47,9 @@ export function PillNav() {
       animate={{ y: hidden ? 120 : 0, opacity: hidden ? 0 : 1 }}
       transition={{ type: 'spring', stiffness: 260, damping: 30 }}
       onFocusCapture={() => setHidden(false)}
-      className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 md:bottom-6"
+      className="pointer-events-none fixed inset-x-0 bottom-3 z-50 flex justify-center px-2 md:bottom-6"
     >
-      <div className="flex items-center gap-1 rounded-full border border-line/80 bg-surface/80 p-1.5 shadow-[0_20px_50px_-20px_rgb(0_0_0/0.6)] backdrop-blur-xl">
+      <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-line/80 bg-surface/80 p-1.5 shadow-[0_20px_50px_-20px_rgb(0_0_0/0.6)] backdrop-blur-xl">
         <ul className="flex items-center">
           {ITEMS.map((it) => {
             const on = active === it.id;

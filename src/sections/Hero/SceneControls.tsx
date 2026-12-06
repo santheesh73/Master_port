@@ -1,0 +1,46 @@
+import { useUI } from '@/store/ui';
+import { play } from '@/lib/sound';
+
+/**
+ * The interaction hint doubles as keyboard/touch-friendly controls for every scene interaction.
+ */
+export function SceneControls({ interactive }: { interactive: boolean }) {
+  const ui = useUI;
+  const items: { label: string; run: () => void; verb: string }[] = [
+    { label: 'click the screen', verb: 'run', run: () => ui.getState().runAgent() },
+    { label: 'grab the arm', verb: 'grab', run: () => ui.getState().trigger('arm') },
+    {
+      label: 'pull the lever',
+      verb: 'pull',
+      run: () => {
+        ui.getState().toggleTheme();
+        play('clunk');
+      },
+    },
+    { label: 'drag the mug', verb: 'drag', run: () => ui.getState().trigger('mug') },
+  ];
+  return (
+    <div className="flex flex-wrap items-center justify-end gap-x-1 gap-y-1 font-mono text-[0.7rem] tracking-[0.12em] text-muted">
+      {items.map((it, i) => (
+        <span key={it.label} className="flex items-center">
+          {i > 0 && <span aria-hidden="true" className="px-1">·</span>}
+          {interactive ? (
+            <button type="button" onClick={it.run} className="rounded px-1 py-1 hover:text-accent-ink" data-cursor={it.verb}>
+              {it.label}
+            </button>
+          ) : (
+            <span className="px-1">{it.label}</span>
+          )}
+        </span>
+      ))}
+      {interactive && (
+        <>
+          <span aria-hidden="true" className="px-1">·</span>
+          <button type="button" onClick={() => ui.getState().trigger('fan')} className="rounded px-1 py-1 hover:text-accent-ink" data-cursor="spin">
+            spin the server
+          </button>
+        </>
+      )}
+    </div>
+  );
+}

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
 export type Theme = 'dark' | 'light';
+export type SceneEvent = 'arm' | 'fan' | 'mug';
 export type SectionId = 'home' | 'work' | 'lab' | 'journey' | 'contact';
 
 const THEME_KEY = 'ss-theme';
@@ -36,6 +37,10 @@ interface UIState {
   loadProgress: number;
   setLoadProgress: (p: number) => void;
   agentRuns: number;
+  terminalLines: string[];
+  setTerminalLines: (l: string[]) => void;
+  sceneEvents: Record<SceneEvent, number>;
+  trigger: (e: SceneEvent) => void;
   toasts: Toast[];
   setTheme: (t: Theme) => void;
   toggleTheme: () => void;
@@ -63,6 +68,10 @@ export const useUI = create<UIState>((set, get) => ({
   loadProgress: 0,
   setLoadProgress: (loadProgress) => set({ loadProgress }),
   agentRuns: 0,
+  terminalLines: [],
+  setTerminalLines: (terminalLines) => set({ terminalLines }),
+  sceneEvents: { arm: 0, fan: 0, mug: 0 },
+  trigger: (e) => set({ sceneEvents: { ...get().sceneEvents, [e]: get().sceneEvents[e] + 1 } }),
   toasts: [],
   setTheme: (theme) => {
     if (theme === get().theme) return;
