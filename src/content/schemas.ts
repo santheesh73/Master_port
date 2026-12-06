@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 /** A string that may be a real value or a visible `TODO(santheesh): …` placeholder. */
 const text = z.string().min(1);
-const url = z.string().refine((s) => s.startsWith('http') || s.startsWith('/') || s.startsWith('mailto:') || s.startsWith('TODO('), {
+const url = z.string().refine((s) => s.startsWith('http') || s.startsWith('/') || s.startsWith('mailto:') || s.startsWith('#') || s.startsWith('TODO('), {
   message: 'must be a URL, a site path, or a TODO(santheesh) placeholder',
 });
 
