@@ -33,6 +33,8 @@ interface UIState {
   loaderDone: boolean;
   sceneReady: boolean;
   heroProgress: number;
+  loadProgress: number;
+  setLoadProgress: (p: number) => void;
   agentRuns: number;
   toasts: Toast[];
   setTheme: (t: Theme) => void;
@@ -58,6 +60,8 @@ export const useUI = create<UIState>((set, get) => ({
   loaderDone: false,
   sceneReady: false,
   heroProgress: 0,
+  loadProgress: 0,
+  setLoadProgress: (loadProgress) => set({ loadProgress }),
   agentRuns: 0,
   toasts: [],
   setTheme: (theme) => {

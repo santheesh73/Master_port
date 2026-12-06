@@ -1,0 +1,44 @@
+import { profile, projects } from '@/content';
+import { useUI } from '@/store/ui';
+import { scrollToId, scrollToY } from '@/lib/scroll';
+import { copyText } from '@/lib/clipboard';
+
+export interface Command {
+  id: string;
+  group: 'Go to' | 'Projects' | 'Actions' | 'Links';
+  label: string;
+  hint?: string;
+  run: () => void;
+}
+
+const open = (href: string) => window.open(href, '_blank', 'noopener');
+
+export function buildCommands(): Command[] {
+  const ui = useUI.getState();
+  return [
+    { id: 'go-home', group: 'Go to', label: 'Home', run: () => scrollToY(0) },
+    { id: 'go-work', group: 'Go to', label: 'Work', hint: '01', run: () => scrollToId('work') },
+    { id: 'go-lab', group: 'Go to', label: 'Lab', hint: '02', run: () => scrollToId('lab') },
+    { id: 'go-journey', group: 'Go to', label: 'Journey', hint: '03', run: () => scrollToId('journey') },
+    { id: 'go-contact', group: 'Go to', label: 'Contact', hint: '04', run: () => scrollToId('contact') },
+    ...projects.map<Command>((p) => ({
+      id: `project-${p.id}`,
+      group: 'Projects',
+      label: `Open ${p.name}`,
+      hint: p.title,
+      run: () => scrollToId(`project-${p.id}`),
+    })),
+    { id: 'copy-email', group: 'Actions', label: 'Copy email', hint: profile.email, run: () => void copyText(profile.email, 'Email copied') },
+    { id: 'theme', group: 'Actions', label: 'Toggle theme', hint: 'dark ⇄ light', run: () => ui.toggleTheme() },
+    { id: 'sound', group: 'Actions', label: 'Toggle sound', run: () => useUI.getState().toggleSound() },
+    { id: 'resume', group: 'Links', label: 'Open résumé', hint: 'PDF', run: () => open(profile.resumePath) },
+    { id: 'github', group: 'Links', label: 'Open GitHub', hint: profile.links.githubHandle, run: () => open(profile.links.github) },
+    { id: 'linkedin', group: 'Links', label: 'Open LinkedIn', hint: profile.links.linkedinHandle, run: () => open(profile.links.linkedin) },
+  ];
+}
+
+export function filterCommands(cmds: Command[], q: string): Command[] {
+  const s = q.trim().toLowerCase();
+  if (!s) return cmds;
+  return cmds.filter((c) => `${c.label} ${c.hint ?? ''} ${c.group}`.toLowerCase().includes(s));
+}

@@ -1,7 +1,12 @@
+import { Providers } from './Providers';
+import { HomePage } from './HomePage';
+import { NotFound } from './NotFound';
+
+const isHome = () => {
+  const p = location.pathname.replace(/\/+$/, '');
+  return p === '' || p === '/index.html';
+};
+
 export function App() {
-  return (
-    <main id="main" className="grid min-h-screen place-items-center">
-      <p className="eyebrow">00 / scaffold</p>
-    </main>
-  );
+  return <Providers>{isHome() ? <HomePage /> : <NotFound />}</Providers>;
 }

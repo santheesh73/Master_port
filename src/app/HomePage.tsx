@@ -1,0 +1,58 @@
+import { lazy, Suspense } from 'react';
+import { Helmet } from 'react-helmet-async';
+import { TopBar } from '@/components/nav/TopBar';
+import { PillNav } from '@/components/nav/PillNav';
+import { Cursor } from '@/components/cursor/Cursor';
+import { CommandPalette } from '@/components/palette/CommandPalette';
+import { Toasts } from '@/components/ui/Toasts';
+import { Loader } from '@/components/loader/Loader';
+import { Hero } from '@/sections/Hero/Hero';
+import { Stats } from '@/sections/Stats/Stats';
+import { Work } from '@/sections/Work/Work';
+import { Contact } from '@/sections/Contact/Contact';
+import { Footer } from '@/sections/Footer/Footer';
+import { useLenis } from '@/hooks/useLenis';
+import { useActiveSection } from '@/hooks/useActiveSection';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { useUI } from '@/store/ui';
+import { profile } from '@/content';
+
+const Lab = lazy(() => import('@/sections/Lab/Lab').then((m) => ({ default: m.Lab })));
+const Journey = lazy(() => import('@/sections/Journey/Journey').then((m) => ({ default: m.Journey })));
+
+export function HomePage() {
+  const reduced = useReducedMotion();
+  const theme = useUI((s) => s.theme);
+  const sceneReady = useUI((s) => s.sceneReady);
+  useLenis(!reduced);
+  useActiveSection();
+
+  return (
+    <>
+      <Helmet>
+        <title>{`${profile.name} · AI Software Engineer`}</title>
+        <meta name="theme-color" content={theme === 'dark' ? '#05070F' : '#F4F1EA'} />
+      </Helmet>
+      <a href="#main" className="sr-only-focusable fixed left-4 top-4 z-[130] rounded-full bg-accent-ink px-4 py-2 font-mono text-xs text-on-accent">
+        Skip to content
+      </a>
+      <Loader ready={sceneReady} />
+      <TopBar />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <Hero />
+        <Stats />
+        <Work />
+        <Suspense fallback={<div className="min-h-screen" />}>
+          <Lab />
+          <Journey />
+        </Suspense>
+        <Contact />
+      </main>
+      <Footer />
+      <PillNav />
+      <CommandPalette />
+      <Toasts />
+      <Cursor />
+    </>
+  );
+}
