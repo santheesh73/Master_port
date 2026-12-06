@@ -10,7 +10,12 @@ export const getLenis = () => lenis;
 export function scrollToId(id: string, opts: { immediate?: boolean } = {}) {
   const el = document.getElementById(id.replace(/^#/, ''));
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { offset: 0, duration: opts.immediate ? 0 : 1.4, immediate: opts.immediate });
+  if (lenis)
+    lenis.scrollTo(el, {
+      offset: 0,
+      duration: opts.immediate ? 0 : 1.4,
+      immediate: opts.immediate,
+    });
   else el.scrollIntoView({ behavior: opts.immediate ? 'auto' : 'smooth' });
   // move keyboard focus for screen readers / keyboard users
   const focusTarget = el.querySelector<HTMLElement>('h2, h1') ?? el;

@@ -20,7 +20,13 @@ export function TopBar() {
       </a>
       <div className="pointer-events-auto flex items-center gap-3">
         <ThemeToggle />
-        <a href={profile.resumePath} target="_blank" rel="noopener" className="btn-ghost bg-bg/60 backdrop-blur-md" data-cursor="open">
+        <a
+          href={profile.resumePath}
+          target="_blank"
+          rel="noopener"
+          className="btn-ghost bg-bg/60 backdrop-blur-md"
+          data-cursor="open"
+        >
           Résumé
           <span aria-hidden="true">↗</span>
         </a>

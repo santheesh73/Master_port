@@ -23,9 +23,18 @@ export function SceneControls({ interactive }: { interactive: boolean }) {
     <div className="flex flex-wrap items-center justify-end gap-x-1 gap-y-1 font-mono text-[0.7rem] tracking-[0.12em] text-muted">
       {items.map((it, i) => (
         <span key={it.label} className="flex items-center">
-          {i > 0 && <span aria-hidden="true" className="px-1">·</span>}
+          {i > 0 && (
+            <span aria-hidden="true" className="px-1">
+              ·
+            </span>
+          )}
           {interactive ? (
-            <button type="button" onClick={it.run} className="rounded px-1 py-1 hover:text-accent-ink" data-cursor={it.verb}>
+            <button
+              type="button"
+              onClick={it.run}
+              className="rounded px-1 py-1 hover:text-accent-ink"
+              data-cursor={it.verb}
+            >
               {it.label}
             </button>
           ) : (
@@ -35,8 +44,15 @@ export function SceneControls({ interactive }: { interactive: boolean }) {
       ))}
       {interactive && (
         <>
-          <span aria-hidden="true" className="px-1">·</span>
-          <button type="button" onClick={() => ui.getState().trigger('fan')} className="rounded px-1 py-1 hover:text-accent-ink" data-cursor="spin">
+          <span aria-hidden="true" className="px-1">
+            ·
+          </span>
+          <button
+            type="button"
+            onClick={() => ui.getState().trigger('fan')}
+            className="rounded px-1 py-1 hover:text-accent-ink"
+            data-cursor="spin"
+          >
             spin the server
           </button>
         </>

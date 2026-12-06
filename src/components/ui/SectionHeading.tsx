@@ -43,14 +43,21 @@ export function SectionHeading({ eyebrow, heading, accentWord, intro, id, classN
   return (
     <header className={className}>
       <p className="eyebrow mb-5">{eyebrow}</p>
-      <h2 ref={ref} id={id} className="max-w-5xl font-display text-h2 font-extrabold text-ink outline-none">
+      <h2
+        ref={ref}
+        id={id}
+        className="max-w-5xl font-display text-h2 font-extrabold text-ink outline-none"
+      >
         {words.map((w, i) => (
           <span key={i} data-word className="mr-[0.22em] inline-block will-change-transform">
             {w}
           </span>
         ))}
         {accentWord && (
-          <span data-word className="inline-block font-serif font-normal italic tracking-normal text-accent-ink">
+          <span
+            data-word
+            className="inline-block font-serif font-normal italic tracking-normal text-accent-ink"
+          >
             {accentWord}
           </span>
         )}

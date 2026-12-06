@@ -28,8 +28,16 @@ export function useDeskDrag(ref: React.RefObject<THREE.Object3D | null>, radius 
         if (!dragging.current || !ref.current) return;
         e.stopPropagation();
         if (!e.ray.intersectPlane(plane, hit)) return;
-        ref.current.position.x = THREE.MathUtils.clamp(hit.x + offset.current.x, DESK.minX + radius, DESK.maxX - radius);
-        ref.current.position.z = THREE.MathUtils.clamp(hit.z + offset.current.z, DESK.minZ + radius, DESK.maxZ - radius);
+        ref.current.position.x = THREE.MathUtils.clamp(
+          hit.x + offset.current.x,
+          DESK.minX + radius,
+          DESK.maxX - radius,
+        );
+        ref.current.position.z = THREE.MathUtils.clamp(
+          hit.z + offset.current.z,
+          DESK.minZ + radius,
+          DESK.maxZ - radius,
+        );
       },
       onPointerUp: (e: ThreeEvent<PointerEvent>) => {
         dragging.current = false;

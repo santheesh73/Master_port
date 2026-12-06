@@ -56,7 +56,10 @@ export function Loader({ ready }: { ready: boolean }) {
     return () => window.clearTimeout(t);
   }, [ready, minShown, visible, setDone]);
 
-  const label = phase < greetings.length ? greetings[phase] : `${profile.loader.booting} ${Math.round(progress * 100)}%`;
+  const label =
+    phase < greetings.length
+      ? greetings[phase]
+      : `${profile.loader.booting} ${Math.round(progress * 100)}%`;
 
   return (
     <AnimatePresence>
@@ -81,7 +84,11 @@ export function Loader({ ready }: { ready: boolean }) {
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 exit={{ opacity: 0, y: -8, filter: 'blur(6px)' }}
                 transition={{ duration: 0.35 }}
-                className={phase < greetings.length ? 'font-display text-4xl font-extrabold text-ink md:text-5xl' : 'font-mono text-sm uppercase tracking-[0.2em] text-muted'}
+                className={
+                  phase < greetings.length
+                    ? 'font-display text-4xl font-extrabold text-ink md:text-5xl'
+                    : 'font-mono text-sm uppercase tracking-[0.2em] text-muted'
+                }
                 lang={phase === 0 ? 'ta' : 'en'}
               >
                 {label}

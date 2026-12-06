@@ -27,9 +27,18 @@ export function Monitor({ typingSpeed = 38 }: { typingSpeed?: number }) {
   const { texture, ctx } = useMemo(() => canvasTexture(SCREEN_W, SCREEN_H, () => {}), []);
   const screenGeo = useMemo(() => curvedPlane(SCREEN.w, SCREEN.h, SCREEN.bend), []);
   const bezelGeo = useMemo(() => curvedPlane(SCREEN.w + 0.06, SCREEN.h + 0.06, SCREEN.bend), []);
-  const screenMat = useMemo(() => new THREE.MeshBasicMaterial({ map: texture, toneMapped: false }), [texture]);
+  const screenMat = useMemo(
+    () => new THREE.MeshBasicMaterial({ map: texture, toneMapped: false }),
+    [texture],
+  );
   const total = useMemo(() => terminal.code.join('\n').length, []);
-  const state = useRef<TerminalState>({ typed: 0, log: [], time: formatIST(new Date(), true), blink: true, running: false });
+  const state = useRef<TerminalState>({
+    typed: 0,
+    log: [],
+    time: formatIST(new Date(), true),
+    blink: true,
+    running: false,
+  });
   const acc = useRef(0);
   const lastDraw = useRef('');
   const runQueue = useRef<number[]>([]);
@@ -47,15 +56,18 @@ export function Monitor({ typingSpeed = 38 }: { typingSpeed?: number }) {
     st.running = true;
     runQueue.current.forEach(clearTimeout);
     runQueue.current = terminal.agentRun.map((l, i) =>
-      window.setTimeout(() => {
-        st.log = [...st.log, l];
-        play('key');
-        if (i === terminal.agentRun.length - 1) {
-          st.running = false;
-          play('success');
-          setLines(terminal.agentRun.map((x) => `${x.tag}: ${x.text}`));
-        }
-      }, 380 + i * 420),
+      window.setTimeout(
+        () => {
+          st.log = [...st.log, l];
+          play('key');
+          if (i === terminal.agentRun.length - 1) {
+            st.running = false;
+            play('success');
+            setLines(terminal.agentRun.map((x) => `${x.tag}: ${x.text}`));
+          }
+        },
+        380 + i * 420,
+      ),
     );
     const q = runQueue.current;
     return () => q.forEach(clearTimeout);
@@ -92,7 +104,12 @@ export function Monitor({ typingSpeed = 38 }: { typingSpeed?: number }) {
         <boxGeometry args={[0.42, 0.024, 0.22]} />
       </mesh>
       {/* bezel + screen */}
-      <mesh geometry={bezelGeo} position={[0, SCREEN.y - 0.75, -0.012]} material={mats.bezel} castShadow />
+      <mesh
+        geometry={bezelGeo}
+        position={[0, SCREEN.y - 0.75, -0.012]}
+        material={mats.bezel}
+        castShadow
+      />
       <mesh
         geometry={screenGeo}
         position={[0, SCREEN.y - 0.75, 0]}

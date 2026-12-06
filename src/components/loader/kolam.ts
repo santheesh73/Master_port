@@ -11,7 +11,8 @@ export interface Kolam {
 export function makeKolam(n = 5, gap = 28): Kolam {
   const size = (n + 1) * gap;
   const dots: Kolam['dots'] = [];
-  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) dots.push({ x: (c + 1) * gap, y: (r + 1) * gap });
+  for (let r = 0; r < n; r++)
+    for (let c = 0; c < n; c++) dots.push({ x: (c + 1) * gap, y: (r + 1) * gap });
   const h = gap / 2;
   const paths: string[] = [];
   // a rounded diamond around every dot whose (row+col) is even, joined by S-curves → woven lattice

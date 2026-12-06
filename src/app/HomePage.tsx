@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { TopBar } from '@/components/nav/TopBar';
 import { PillNav } from '@/components/nav/PillNav';
@@ -19,7 +19,9 @@ import { useUI } from '@/store/ui';
 import { profile } from '@/content';
 
 const Lab = lazy(() => import('@/sections/Lab/Lab').then((m) => ({ default: m.Lab })));
-const Journey = lazy(() => import('@/sections/Journey/Journey').then((m) => ({ default: m.Journey })));
+const Journey = lazy(() =>
+  import('@/sections/Journey/Journey').then((m) => ({ default: m.Journey })),
+);
 
 export function HomePage() {
   const reduced = useReducedMotion();
@@ -27,6 +29,9 @@ export function HomePage() {
   const sceneReady = useUI((s) => s.sceneReady);
   useLenis(!reduced);
   useActiveSection();
+  useEffect(() => {
+    document.documentElement.dataset.ready = '1';
+  }, []);
 
   return (
     <>
@@ -34,7 +39,10 @@ export function HomePage() {
         <title>{`${profile.name} · AI Software Engineer`}</title>
         <meta name="theme-color" content={theme === 'dark' ? '#05070F' : '#F4F1EA'} />
       </Helmet>
-      <a href="#main" className="sr-only-focusable fixed left-4 top-4 z-[130] rounded-full bg-accent-ink px-4 py-2 font-mono text-xs text-on-accent">
+      <a
+        href="#main"
+        className="sr-only-focusable fixed left-4 top-4 z-[130] rounded-full bg-accent-ink px-4 py-2 font-mono text-xs text-on-accent"
+      >
         Skip to content
       </a>
       <Loader ready={sceneReady} />

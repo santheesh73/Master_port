@@ -22,9 +22,21 @@ export function ThemeToggle() {
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
         <mask id="moon-mask">
           <rect width="24" height="24" fill="white" />
-          <motion.circle r="6" fill="black" animate={{ cx: dark ? 17 : 30, cy: dark ? 7 : 0 }} transition={{ type: 'spring', stiffness: 220, damping: 22 }} />
+          <motion.circle
+            r="6"
+            fill="black"
+            animate={{ cx: dark ? 17 : 30, cy: dark ? 7 : 0 }}
+            transition={{ type: 'spring', stiffness: 220, damping: 22 }}
+          />
         </mask>
-        <motion.circle cx="12" cy="12" fill="currentColor" mask="url(#moon-mask)" animate={{ r: dark ? 8 : 5 }} transition={{ type: 'spring', stiffness: 220, damping: 22 }} />
+        <motion.circle
+          cx="12"
+          cy="12"
+          fill="currentColor"
+          mask="url(#moon-mask)"
+          animate={{ r: dark ? 8 : 5 }}
+          transition={{ type: 'spring', stiffness: 220, damping: 22 }}
+        />
         <motion.g
           stroke="currentColor"
           strokeWidth="2"

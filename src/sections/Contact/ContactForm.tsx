@@ -52,7 +52,12 @@ export function ContactForm() {
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name: v.name, email: v.email, message: v.message, subject: `Portfolio message from ${v.name}` }),
+        body: JSON.stringify({
+          name: v.name,
+          email: v.email,
+          message: v.message,
+          subject: `Portfolio message from ${v.name}`,
+        }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus('sent');
@@ -63,44 +68,113 @@ export function ContactForm() {
     }
   };
 
-  const set = (k: keyof typeof v) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setV({ ...v, [k]: e.target.value });
+  const set =
+    (k: keyof typeof v) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      setV({ ...v, [k]: e.target.value });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="panel space-y-4 p-6 md:p-8" aria-labelledby="form-title">
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className="panel space-y-4 p-6 md:p-8"
+      aria-labelledby="form-title"
+    >
       <div className="flex items-center justify-between">
         <h3 id="form-title" className="font-display text-xl font-extrabold text-ink">
           Or leave a message
         </h3>
-        <span className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted">{endpoint ? 'goes to my inbox' : 'opens your mail app'}</span>
+        <span className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted">
+          {endpoint ? 'goes to my inbox' : 'opens your mail app'}
+        </span>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">Name</span>
-          <input name="name" autoComplete="name" value={v.name} onChange={set('name')} className={field} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'err-name' : undefined} />
-          {errors.name && <span id="err-name" className="mt-1 block text-xs text-ember-ink">{errors.name}</span>}
+          <span className="mb-1.5 block font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">
+            Name
+          </span>
+          <input
+            name="name"
+            autoComplete="name"
+            value={v.name}
+            onChange={set('name')}
+            className={field}
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? 'err-name' : undefined}
+          />
+          {errors.name && (
+            <span id="err-name" className="mt-1 block text-xs text-ember-ink">
+              {errors.name}
+            </span>
+          )}
         </label>
         <label className="block">
-          <span className="mb-1.5 block font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">Email</span>
-          <input name="email" type="email" autoComplete="email" value={v.email} onChange={set('email')} className={field} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'err-email' : undefined} />
-          {errors.email && <span id="err-email" className="mt-1 block text-xs text-ember-ink">{errors.email}</span>}
+          <span className="mb-1.5 block font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">
+            Email
+          </span>
+          <input
+            name="email"
+            type="email"
+            autoComplete="email"
+            value={v.email}
+            onChange={set('email')}
+            className={field}
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? 'err-email' : undefined}
+          />
+          {errors.email && (
+            <span id="err-email" className="mt-1 block text-xs text-ember-ink">
+              {errors.email}
+            </span>
+          )}
         </label>
       </div>
       <label className="block">
-        <span className="mb-1.5 block font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">Message</span>
-        <textarea name="message" rows={4} value={v.message} onChange={set('message')} className={`${field} resize-y`} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'err-message' : undefined} />
-        {errors.message && <span id="err-message" className="mt-1 block text-xs text-ember-ink">{errors.message}</span>}
+        <span className="mb-1.5 block font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">
+          Message
+        </span>
+        <textarea
+          name="message"
+          rows={4}
+          value={v.message}
+          onChange={set('message')}
+          className={`${field} resize-y`}
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={errors.message ? 'err-message' : undefined}
+        />
+        {errors.message && (
+          <span id="err-message" className="mt-1 block text-xs text-ember-ink">
+            {errors.message}
+          </span>
+        )}
       </label>
       {/* honeypot: hidden from people, tempting for bots */}
       <label className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
         Company
-        <input name="company" tabIndex={-1} autoComplete="off" value={v.company} onChange={set('company')} />
+        <input
+          name="company"
+          tabIndex={-1}
+          autoComplete="off"
+          value={v.company}
+          onChange={set('company')}
+        />
       </label>
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" className="btn-primary disabled:opacity-60" disabled={status === 'sending'}>
+        <button
+          type="submit"
+          className="btn-primary disabled:opacity-60"
+          disabled={status === 'sending'}
+        >
           {status === 'sending' ? 'Sending…' : 'Send'} <span aria-hidden="true">→</span>
         </button>
         <p role="status" aria-live="polite" className="font-mono text-xs">
-          {status === 'sent' && <span className="text-accent-ink">✓ {endpoint ? 'Sent. I’ll reply within a day or two.' : 'Your mail app should be open now.'}</span>}
+          {status === 'sent' && (
+            <span className="text-accent-ink">
+              ✓{' '}
+              {endpoint
+                ? 'Sent. I’ll reply within a day or two.'
+                : 'Your mail app should be open now.'}
+            </span>
+          )}
           {status === 'error' && (
             <span className="text-ember-ink">
               Couldn’t send.{' '}

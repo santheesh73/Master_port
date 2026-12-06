@@ -4,7 +4,11 @@ import { useUI } from '@/store/ui';
 export function Toasts() {
   const toasts = useUI((s) => s.toasts);
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-20 z-[90] flex flex-col items-center gap-2" role="status" aria-live="polite">
+    <div
+      className="pointer-events-none fixed inset-x-0 top-20 z-[90] flex flex-col items-center gap-2"
+      role="status"
+      aria-live="polite"
+    >
       <AnimatePresence>
         {toasts.map((t) => (
           <motion.p

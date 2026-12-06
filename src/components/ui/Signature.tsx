@@ -21,7 +21,13 @@ export function Signature({ className = '', draw = true }: { className?: string;
   const reduced = useReducedMotion();
   const anim = draw && !reduced;
   return (
-    <svg viewBox="0 0 292 80" className={className} role="img" aria-label="Santheesh — signature" fill="none">
+    <svg
+      viewBox="0 0 292 80"
+      className={className}
+      role="img"
+      aria-label="Santheesh — signature"
+      fill="none"
+    >
       <path
         d={BODY}
         stroke="currentColor"
@@ -29,7 +35,15 @@ export function Signature({ className = '', draw = true }: { className?: string;
         strokeLinecap="round"
         strokeLinejoin="round"
         pathLength={1}
-        style={anim ? { strokeDasharray: 1, strokeDashoffset: 1, animation: 'sig-draw 2.4s 0.3s cubic-bezier(.6,.1,.2,1) forwards' } : undefined}
+        style={
+          anim
+            ? {
+                strokeDasharray: 1,
+                strokeDashoffset: 1,
+                animation: 'sig-draw 2.4s 0.3s cubic-bezier(.6,.1,.2,1) forwards',
+              }
+            : undefined
+        }
       />
       <path
         d={CROSS}
@@ -37,7 +51,15 @@ export function Signature({ className = '', draw = true }: { className?: string;
         strokeWidth="3.2"
         strokeLinecap="round"
         pathLength={1}
-        style={anim ? { strokeDasharray: 1, strokeDashoffset: 1, animation: 'sig-draw 0.4s 2.6s ease-out forwards' } : undefined}
+        style={
+          anim
+            ? {
+                strokeDasharray: 1,
+                strokeDashoffset: 1,
+                animation: 'sig-draw 0.4s 2.6s ease-out forwards',
+              }
+            : undefined
+        }
       />
     </svg>
   );

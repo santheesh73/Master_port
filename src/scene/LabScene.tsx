@@ -39,7 +39,13 @@ function Post() {
   });
   return (
     <EffectComposer multisampling={0}>
-      <Bloom ref={bloom as never} mipmapBlur luminanceThreshold={0.55} luminanceSmoothing={0.2} intensity={0.9} />
+      <Bloom
+        ref={bloom as never}
+        mipmapBlur
+        luminanceThreshold={0.55}
+        luminanceSmoothing={0.2}
+        intensity={0.9}
+      />
       <Vignette eskil={false} offset={0.25} darkness={0.55} />
       <Noise opacity={0.035} />
     </EffectComposer>
@@ -73,14 +79,23 @@ export default function LabScene({ active, lite, offsetX }: LabSceneProps) {
       dpr={lite ? [1, 1.5] : [1, 1.75]}
       shadows={high ? 'soft' : false}
       camera={{ fov: 38, near: 0.01, far: 40, position: [2.1, 2.0, 3.9] }}
-      gl={{ antialias: !high, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, preserveDrawingBuffer: false }}
+      gl={{
+        antialias: !high,
+        powerPreference: 'high-performance',
+        toneMapping: THREE.ACESFilmicToneMapping,
+        preserveDrawingBuffer: false,
+      }}
       onCreated={({ scene }) => {
         scene.background = new THREE.Color('#05070f');
         scene.fog = new THREE.Fog('#05070f', 6, 14);
       }}
       style={{ touchAction: 'pan-y' }}
     >
-      <PerformanceMonitor onDecline={() => setQuality('low')} flipflops={2} onFallback={() => setQuality('low')} />
+      <PerformanceMonitor
+        onDecline={() => setQuality('low')}
+        flipflops={2}
+        onFallback={() => setQuality('low')}
+      />
       <Progress />
       <ReadySignal />
       <LightRig shadows={high} />

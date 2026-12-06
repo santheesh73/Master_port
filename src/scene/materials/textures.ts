@@ -1,6 +1,10 @@
 import * as THREE from 'three';
 
-export function canvasTexture(w: number, h: number, draw: (ctx: CanvasRenderingContext2D, w: number, h: number) => void) {
+export function canvasTexture(
+  w: number,
+  h: number,
+  draw: (ctx: CanvasRenderingContext2D, w: number, h: number) => void,
+) {
   const c = document.createElement('canvas');
   c.width = w;
   c.height = h;

@@ -1,13 +1,26 @@
 import { useMemo } from 'react';
 import { makeKolam } from './kolam';
 
-export function KolamFigure({ progress, className = '' }: { progress: number; className?: string }) {
+export function KolamFigure({
+  progress,
+  className = '',
+}: {
+  progress: number;
+  className?: string;
+}) {
   const k = useMemo(() => makeKolam(5, 28), []);
   const p = Math.min(1, Math.max(0, progress));
   return (
     <svg viewBox={`0 0 ${k.size} ${k.size}`} className={className} aria-hidden="true">
       {k.dots.map((d, i) => (
-        <circle key={i} cx={d.x} cy={d.y} r={2.4} fill="rgb(var(--muted))" opacity={p > i / k.dots.length / 2 ? 1 : 0.25} />
+        <circle
+          key={i}
+          cx={d.x}
+          cy={d.y}
+          r={2.4}
+          fill="rgb(var(--muted))"
+          opacity={p > i / k.dots.length / 2 ? 1 : 0.25}
+        />
       ))}
       {k.paths.map((d, i) => {
         const start = i / k.paths.length;

@@ -13,7 +13,9 @@ export function Keyboard({ active }: { active: boolean }) {
   const keys = useMemo(() => {
     const list: { x: number; z: number; ch: string; w: number }[] = [];
     ROWS.forEach((row, r) => {
-      [...row].forEach((ch, c) => list.push({ ch, x: (c - 5.5) * K + r * 0.014, z: (r - 1.5) * K, w: 1 }));
+      [...row].forEach((ch, c) =>
+        list.push({ ch, x: (c - 5.5) * K + r * 0.014, z: (r - 1.5) * K, w: 1 }),
+      );
     });
     list.push({ ch: ' ', x: 0, z: 2.5 * K, w: 6 });
     list.push({ ch: 'Enter', x: 6.2 * K, z: 0.5 * K, w: 1.8 });
@@ -57,7 +59,12 @@ export function Keyboard({ active }: { active: boolean }) {
       <mesh position={[0, 0.012, 0]} material={mats.dark} castShadow receiveShadow>
         <boxGeometry args={[0.78, 0.024, 0.3]} />
       </mesh>
-      <instancedMesh ref={ref} args={[undefined, undefined, keys.length]} material={mats.key} castShadow>
+      <instancedMesh
+        ref={ref}
+        args={[undefined, undefined, keys.length]}
+        material={mats.key}
+        castShadow
+      >
         <boxGeometry args={[K * 0.86, 0.02, K * 0.86]} />
       </instancedMesh>
       {/* accent escape key */}

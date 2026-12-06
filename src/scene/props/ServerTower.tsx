@@ -17,7 +17,10 @@ export function ServerTower() {
   const fan = useRef<THREE.Group>(null);
   const speed = useRef(1.5);
   const spins = useUI((s) => s.sceneEvents.fan);
-  const seeds = useMemo(() => Array.from({ length: COLS * ROWS }, (_, i) => ((i * 7919) % 97) / 97), []);
+  const seeds = useMemo(
+    () => Array.from({ length: COLS * ROWS }, (_, i) => ((i * 7919) % 97) / 97),
+    [],
+  );
   const ledMat = useMemo(() => new THREE.MeshBasicMaterial({ toneMapped: false }), []);
 
   useEffect(() => {
@@ -80,7 +83,12 @@ export function ServerTower() {
         </mesh>
         <group ref={fan} position={[0, 0, 0.002]}>
           {[0, 1, 2, 3, 4].map((i) => (
-            <mesh key={i} rotation={[0, 0, (i / 5) * Math.PI * 2]} position={[0, 0, 0]} material={mats.metal}>
+            <mesh
+              key={i}
+              rotation={[0, 0, (i / 5) * Math.PI * 2]}
+              position={[0, 0, 0]}
+              material={mats.metal}
+            >
               <boxGeometry args={[0.018, 0.17, 0.004]} />
             </mesh>
           ))}

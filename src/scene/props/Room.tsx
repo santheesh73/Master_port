@@ -7,10 +7,22 @@ import { canvasTexture, drawCity } from '../materials/textures';
 
 /** Back wall, floor, and a window with a skyline (night) or daylight + blinds (day). */
 export function Room({ lite }: { lite: boolean }) {
-  const night = useMemo(() => canvasTexture(512, 384, (c, w, h) => drawCity(c, w, h, true)).texture, []);
-  const day = useMemo(() => canvasTexture(512, 384, (c, w, h) => drawCity(c, w, h, false)).texture, []);
-  const nightMat = useMemo(() => new THREE.MeshBasicMaterial({ map: night, toneMapped: false, transparent: true }), [night]);
-  const dayMat = useMemo(() => new THREE.MeshBasicMaterial({ map: day, toneMapped: false, transparent: true }), [day]);
+  const night = useMemo(
+    () => canvasTexture(512, 384, (c, w, h) => drawCity(c, w, h, true)).texture,
+    [],
+  );
+  const day = useMemo(
+    () => canvasTexture(512, 384, (c, w, h) => drawCity(c, w, h, false)).texture,
+    [],
+  );
+  const nightMat = useMemo(
+    () => new THREE.MeshBasicMaterial({ map: night, toneMapped: false, transparent: true }),
+    [night],
+  );
+  const dayMat = useMemo(
+    () => new THREE.MeshBasicMaterial({ map: day, toneMapped: false, transparent: true }),
+    [day],
+  );
   useFrame(() => {
     nightMat.opacity = 1 - sceneState.dayness;
     dayMat.opacity = sceneState.dayness;
@@ -36,7 +48,13 @@ export function Room({ lite }: { lite: boolean }) {
         </mesh>
         {!lite &&
           Array.from({ length: 11 }, (_, i) => (
-            <mesh key={i} position={[0, 0.47 - i * 0.085, 0.05]} rotation={[-0.9, 0, 0]} material={mats.blind} castShadow>
+            <mesh
+              key={i}
+              position={[0, 0.47 - i * 0.085, 0.05]}
+              rotation={[-0.9, 0, 0]}
+              material={mats.blind}
+              castShadow
+            >
               <boxGeometry args={[1.42, 0.05, 0.004]} />
             </mesh>
           ))}

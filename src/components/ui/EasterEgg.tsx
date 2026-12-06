@@ -56,7 +56,16 @@ export function EasterEgg() {
             <span className="text-[#2ee6c5]">visitor@santheesh</span> ~ % {trigger}
           </p>
           {lines.slice(0, shown).map((l, i) => (
-            <p key={i} className={l.startsWith('✓') ? 'text-[#2ee6c5]' : l.startsWith('→') ? 'text-[#ff8a3d]' : 'text-[#e8ecf5]'}>
+            <p
+              key={i}
+              className={
+                l.startsWith('✓')
+                  ? 'text-[#2ee6c5]'
+                  : l.startsWith('→')
+                    ? 'text-[#ff8a3d]'
+                    : 'text-[#e8ecf5]'
+              }
+            >
               {l}
             </p>
           ))}

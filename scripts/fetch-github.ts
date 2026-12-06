@@ -23,27 +23,44 @@ async function main() {
     console.log('[fetch-github] skipped (SKIP_GITHUB_FETCH set)');
     return;
   }
-  const headers: Record<string, string> = { Accept: 'application/vnd.github+json', 'User-Agent': 'portfolio-build' };
+  const headers: Record<string, string> = {
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'portfolio-build',
+  };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const previous = JSON.parse(readFileSync(out, 'utf8'));
-  const result: Record<string, { stars: number; language: string | null; updatedAt: string; description: string | null }> = { ...previous.repos };
+  const result: Record<
+    string,
+    { stars: number; language: string | null; updatedAt: string; description: string | null }
+  > = { ...previous.repos };
   let ok = 0;
   for (const repo of repos) {
     try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 6000);
-      const res = await fetch(`https://api.github.com/repos/${repo}`, { headers, signal: ctrl.signal });
+      const res = await fetch(`https://api.github.com/repos/${repo}`, {
+        headers,
+        signal: ctrl.signal,
+      });
       clearTimeout(timer);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const d = (await res.json()) as ApiRepo;
-      result[repo] = { stars: d.stargazers_count, language: d.language, updatedAt: d.pushed_at, description: d.description };
+      result[repo] = {
+        stars: d.stargazers_count,
+        language: d.language,
+        updatedAt: d.pushed_at,
+        description: d.description,
+      };
       ok++;
     } catch (e) {
       console.warn(`[fetch-github] ${repo}: ${(e as Error).message} — keeping committed data`);
     }
   }
   if (ok > 0) {
-    writeFileSync(out, JSON.stringify({ fetchedAt: new Date().toISOString(), repos: result }, null, 2) + '\n');
+    writeFileSync(
+      out,
+      JSON.stringify({ fetchedAt: new Date().toISOString(), repos: result }, null, 2) + '\n',
+    );
   }
   console.log(`[fetch-github] ${ok}/${repos.length} repos refreshed`);
 }

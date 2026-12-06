@@ -2,7 +2,12 @@ import { profile } from '@/content';
 import { Signature } from '@/components/ui/Signature';
 import { scrollToY } from '@/lib/scroll';
 
-const built = new Date(__BUILD_TIME__).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: profile.location.timezone });
+const built = new Date(__BUILD_TIME__).toLocaleDateString('en-IN', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: profile.location.timezone,
+});
 
 export function Footer() {
   return (
@@ -15,12 +20,22 @@ export function Footer() {
         <div className="flex flex-col gap-4 md:items-end">
           <ul className="flex gap-5 font-mono text-[0.72rem] uppercase tracking-[0.16em]">
             <li>
-              <a href={profile.links.github} target="_blank" rel="noopener" className="text-ink hover:text-accent-ink">
+              <a
+                href={profile.links.github}
+                target="_blank"
+                rel="noopener"
+                className="text-ink hover:text-accent-ink"
+              >
                 GitHub ↗
               </a>
             </li>
             <li>
-              <a href={profile.links.linkedin} target="_blank" rel="noopener" className="text-ink hover:text-accent-ink">
+              <a
+                href={profile.links.linkedin}
+                target="_blank"
+                rel="noopener"
+                className="text-ink hover:text-accent-ink"
+              >
                 LinkedIn ↗
               </a>
             </li>
@@ -33,7 +48,11 @@ export function Footer() {
           <p className="font-mono text-[0.68rem] text-muted">
             {profile.footer.copyright} · Last updated <time dateTime={__BUILD_TIME__}>{built}</time>
           </p>
-          <button type="button" onClick={() => scrollToY(0)} className="btn-ghost self-start md:self-end">
+          <button
+            type="button"
+            onClick={() => scrollToY(0)}
+            className="btn-ghost self-start md:self-end"
+          >
             Back to top <span aria-hidden="true">↑</span>
           </button>
         </div>

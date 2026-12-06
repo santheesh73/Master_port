@@ -12,7 +12,10 @@ function ago(iso: string) {
 function Cover({ item }: { item: LabItem }) {
   const term = item.cover.kind === 'terminal';
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-line bg-[#060a16] p-4 font-mono text-[0.72rem] leading-relaxed" aria-hidden="true">
+    <div
+      className="relative overflow-hidden rounded-2xl border border-line bg-[#060a16] p-4 font-mono text-[0.72rem] leading-relaxed"
+      aria-hidden="true"
+    >
       <div className="mb-3 flex items-center gap-1.5">
         <span className="h-2 w-2 rounded-full bg-[#ff8a3d]" />
         <span className="h-2 w-2 rounded-full bg-[#3a4563]" />
@@ -20,7 +23,10 @@ function Cover({ item }: { item: LabItem }) {
         <span className="ml-2 text-[0.62rem] text-[#6f7891]">{term ? 'zsh' : `${item.id}.md`}</span>
       </div>
       {item.cover.lines.map((l, i) => (
-        <p key={i} className={`whitespace-pre ${l.includes('✓') || i === item.cover.lines.length - 1 ? 'text-[#2ee6c5]' : l.includes('✗') ? 'text-[#ff8a3d]' : 'text-[#c9d1e6]'}`}>
+        <p
+          key={i}
+          className={`whitespace-pre ${l.includes('✓') || i === item.cover.lines.length - 1 ? 'text-[#2ee6c5]' : l.includes('✗') ? 'text-[#ff8a3d]' : 'text-[#c9d1e6]'}`}
+        >
           {l}
         </p>
       ))}
@@ -41,7 +47,9 @@ export function LabCard({ item, index, total }: { item: LabItem; index: number; 
       <div className="flex items-center justify-between gap-3">
         <p className="eyebrow !text-[0.66rem]">{item.eyebrow}</p>
         {item.soloBuild && (
-          <span className="shrink-0 rounded-full bg-ember/15 px-2 py-0.5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-ember-ink">Solo build</span>
+          <span className="shrink-0 rounded-full bg-ember/15 px-2 py-0.5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-ember-ink">
+            Solo build
+          </span>
         )}
       </div>
       <h3 className="font-display text-2xl font-extrabold text-ink">{item.name}</h3>
@@ -55,7 +63,8 @@ export function LabCard({ item, index, total }: { item: LabItem; index: number; 
       </ul>
       {meta && (
         <p className="font-mono text-[0.68rem] text-muted">
-          {meta.language && <span>{meta.language} · </span>}★ {meta.stars} · updated {ago(meta.updatedAt)}
+          {meta.language && <span>{meta.language} · </span>}★ {meta.stars} · updated{' '}
+          {ago(meta.updatedAt)}
         </p>
       )}
       <div className="mt-auto">

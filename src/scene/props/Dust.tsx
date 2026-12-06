@@ -16,7 +16,14 @@ export function Dust({ count = 260 }: { count?: number }) {
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    const m = new THREE.PointsMaterial({ size: 0.012, color: '#9ef0dc', transparent: true, opacity: 0.5, depthWrite: false, sizeAttenuation: true });
+    const m = new THREE.PointsMaterial({
+      size: 0.012,
+      color: '#9ef0dc',
+      transparent: true,
+      opacity: 0.5,
+      depthWrite: false,
+      sizeAttenuation: true,
+    });
     return { geo: g, mat: m };
   }, [count]);
   useFrame((s) => {

@@ -45,7 +45,11 @@ export interface TerminalState {
   running: boolean;
 }
 
-export function drawTerminal(ctx: CanvasRenderingContext2D, content: TerminalContent, s: TerminalState) {
+export function drawTerminal(
+  ctx: CanvasRenderingContext2D,
+  content: TerminalContent,
+  s: TerminalState,
+) {
   const W = SCREEN_W;
   const H = SCREEN_H;
   ctx.fillStyle = C.bg;
@@ -112,7 +116,11 @@ export function drawTerminal(ctx: CanvasRenderingContext2D, content: TerminalCon
   ctx.strokeRect(px, 90, W - px - 40, H - 190);
   ctx.font = '500 22px "JetBrains Mono", monospace';
   ctx.fillStyle = C.muted;
-  ctx.fillText(s.running ? '● AGENT RUNNING' : s.log.length ? '● AGENT IDLE' : '○ AGENT', px + 28, 126);
+  ctx.fillText(
+    s.running ? '● AGENT RUNNING' : s.log.length ? '● AGENT IDLE' : '○ AGENT',
+    px + 28,
+    126,
+  );
   if (s.running) {
     ctx.fillStyle = C.ember;
     ctx.beginPath();

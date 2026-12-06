@@ -13,7 +13,13 @@ export const lab: LabItem[] = [
     soloBuild: false,
     cover: {
       kind: 'terminal',
-      lines: ['$ craft lint ./app', '✗ slop/centered-hero-three-cards', '✗ slop/default-gradient-blob', '✓ contract .craft/direction.md', 'no receipt, no claim.'],
+      lines: [
+        '$ craft lint ./app',
+        '✗ slop/centered-hero-three-cards',
+        '✗ slop/default-gradient-blob',
+        '✓ contract .craft/direction.md',
+        'no receipt, no claim.',
+      ],
     },
   },
   {
@@ -28,7 +34,12 @@ export const lab: LabItem[] = [
     soloBuild: false,
     cover: {
       kind: 'code',
-      lines: ['understand  → contract.md', 'build       → evidence first', 'measure     → before / after', 'verify      → selfcheck.json ✓'],
+      lines: [
+        'understand  → contract.md',
+        'build       → evidence first',
+        'measure     → before / after',
+        'verify      → selfcheck.json ✓',
+      ],
     },
   },
   {
@@ -38,12 +49,20 @@ export const lab: LabItem[] = [
     oneLiner:
       'A proof-carrying, temporal, policy-aware deletion auditor for the “ghost data still exists” challenge: replays evidence to the audit time, applies deletion rules and emits contract-exact steps — deterministically, with zero model calls in the final run.',
     tags: ['Python', 'Temporal identity graph', 'OCR', 'Validation'],
-    links: [{ label: 'GitHub', href: 'https://github.com/santheesh73/GhostData-Orchestrate-Oct-26' }],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/santheesh73/GhostData-Orchestrate-Oct-26' },
+    ],
     repo: 'santheesh73/GhostData-Orchestrate-Oct-26',
     soloBuild: true,
     cover: {
       kind: 'terminal',
-      lines: ['ingest   ▸ csv · json · sql · logs · ocr', 'resolve  ▸ replay to audit_at', 'policy   ▸ deletion_rules.csv', 'emit     ▸ steps_json', 'model calls: 0'],
+      lines: [
+        'ingest   ▸ csv · json · sql · logs · ocr',
+        'resolve  ▸ replay to audit_at',
+        'policy   ▸ deletion_rules.csv',
+        'emit     ▸ steps_json',
+        'model calls: 0',
+      ],
     },
   },
   {
@@ -58,7 +77,13 @@ export const lab: LabItem[] = [
     soloBuild: true,
     cover: {
       kind: 'code',
-      lines: ['ask("Can I afford this laptop?")', '  balance      ₹ —', '  recurring    − rent, emi', '  min_balance  hold', '→ decision: WAIT'],
+      lines: [
+        'ask("Can I afford this laptop?")',
+        '  balance      ₹ —',
+        '  recurring    − rent, emi',
+        '  min_balance  hold',
+        '→ decision: WAIT',
+      ],
     },
   },
   {
@@ -73,7 +98,13 @@ export const lab: LabItem[] = [
     soloBuild: false,
     cover: {
       kind: 'terminal',
-      lines: ['checks:', '  unit        PASSED', '  e2e         NOT RUN', '  migration   PASSED', 'claim only what ran.'],
+      lines: [
+        'checks:',
+        '  unit        PASSED',
+        '  e2e         NOT RUN',
+        '  migration   PASSED',
+        'claim only what ran.',
+      ],
     },
   },
 ];

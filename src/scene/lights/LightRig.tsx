@@ -58,8 +58,20 @@ export function LightRig({ shadows }: { shadows: boolean }) {
       <ambientLight ref={amb} color="#9fb4ff" />
       <hemisphereLight ref={hemi} args={['#dfe8ff', '#2a2116', 0.3]} />
       <directionalLight ref={rim} color="#2ee6c5" position={[-3, 3, -2]} />
-      <pointLight ref={lamp} color="#ffbf7a" position={[-0.8, 1.2, -0.3]} distance={3} decay={1.2} />
-      <pointLight ref={screen} color="#8ff5e0" position={[0, 1.25, 0.15]} distance={2.6} decay={1.5} />
+      <pointLight
+        ref={lamp}
+        color="#ffbf7a"
+        position={[-0.8, 1.2, -0.3]}
+        distance={3}
+        decay={1.2}
+      />
+      <pointLight
+        ref={screen}
+        color="#8ff5e0"
+        position={[0, 1.25, 0.15]}
+        distance={2.6}
+        decay={1.5}
+      />
       <directionalLight
         ref={sun}
         color="#fff1d6"

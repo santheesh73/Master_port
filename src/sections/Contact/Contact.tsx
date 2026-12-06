@@ -11,33 +11,70 @@ export function Contact() {
   const [resume, setResume] = useState(false);
   const c = profile.contact;
   const rows = [
-    { k: 'Email', v: profile.email, action: () => void copyText(profile.email, 'Email copied'), hint: 'copy' },
+    {
+      k: 'Email',
+      v: profile.email,
+      action: () => void copyText(profile.email, 'Email copied'),
+      hint: 'copy',
+    },
     { k: 'LinkedIn', v: profile.links.linkedinHandle, href: profile.links.linkedin },
     { k: 'GitHub', v: profile.links.githubHandle, href: profile.links.github },
     { k: 'Base', v: `${profile.location.city} · ${profile.location.tzLabel}` },
   ];
   return (
-    <section id="contact" data-nav="contact" aria-labelledby="contact-title" className="relative px-5 pb-28 pt-24 md:px-10 md:pt-32">
+    <section
+      id="contact"
+      data-nav="contact"
+      aria-labelledby="contact-title"
+      className="relative px-5 pb-28 pt-24 md:px-10 md:pt-32"
+    >
       <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[1fr_1.35fr]">
         <div>
-          <SectionHeading id="contact-title" eyebrow={c.eyebrow} heading={c.heading} accentWord={c.accentWord} intro={c.line} />
+          <SectionHeading
+            id="contact-title"
+            eyebrow={c.eyebrow}
+            heading={c.heading}
+            accentWord={c.accentWord}
+            intro={c.line}
+          />
           <dl className="mt-10 divide-y divide-line border-y border-line">
             {rows.map((r) => (
-              <div key={r.k} className="grid grid-cols-[4.5rem_1fr] items-center gap-3 py-4 sm:grid-cols-[6.5rem_1fr] sm:gap-4">
-                <dt className="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-muted">{r.k}</dt>
+              <div
+                key={r.k}
+                className="grid grid-cols-[4.5rem_1fr] items-center gap-3 py-4 sm:grid-cols-[6.5rem_1fr] sm:gap-4"
+              >
+                <dt className="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-muted">
+                  {r.k}
+                </dt>
                 <dd className="min-w-0">
                   {r.action ? (
-                    <button type="button" onClick={r.action} className="group flex w-full items-center justify-between gap-3 text-left font-display text-[0.95rem] font-bold text-ink hover:text-accent-ink sm:text-lg md:text-xl" data-cursor="copy">
+                    <button
+                      type="button"
+                      onClick={r.action}
+                      className="group flex w-full items-center justify-between gap-3 text-left font-display text-[0.95rem] font-bold text-ink hover:text-accent-ink sm:text-lg md:text-xl"
+                      data-cursor="copy"
+                    >
                       <span className="truncate">{r.v}</span>
-                      <span className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted group-hover:text-accent-ink">{r.hint}</span>
+                      <span className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted group-hover:text-accent-ink">
+                        {r.hint}
+                      </span>
                     </button>
                   ) : r.href ? (
-                    <a href={r.href} target="_blank" rel="noopener" className="group flex items-center justify-between gap-3 font-display text-lg font-bold text-ink hover:text-accent-ink md:text-xl">
+                    <a
+                      href={r.href}
+                      target="_blank"
+                      rel="noopener"
+                      className="group flex items-center justify-between gap-3 font-display text-lg font-bold text-ink hover:text-accent-ink md:text-xl"
+                    >
                       <span className="truncate">{r.v}</span>
-                      <span aria-hidden="true" className="text-muted group-hover:text-accent-ink">↗</span>
+                      <span aria-hidden="true" className="text-muted group-hover:text-accent-ink">
+                        ↗
+                      </span>
                     </a>
                   ) : (
-                    <span className="font-display text-lg font-bold text-ink md:text-xl">{r.v}</span>
+                    <span className="font-display text-lg font-bold text-ink md:text-xl">
+                      {r.v}
+                    </span>
                   )}
                 </dd>
               </div>

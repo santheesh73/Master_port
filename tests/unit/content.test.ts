@@ -1,6 +1,16 @@
 import { z } from 'zod';
 import * as S from '@/content/schemas';
-import { profile, projects, lab, journey, skills, stats, terminal, sections, github } from '@/content';
+import {
+  profile,
+  projects,
+  lab,
+  journey,
+  skills,
+  stats,
+  terminal,
+  sections,
+  github,
+} from '@/content';
 
 describe('content', () => {
   it('matches the schemas', () => {

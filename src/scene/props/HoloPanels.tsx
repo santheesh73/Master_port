@@ -20,7 +20,12 @@ function panelTexture(name: string, eyebrow: string, ember: boolean) {
     ctx.strokeRect(6, 6, w - 12, h - 12);
     // corner ticks
     ctx.fillStyle = `rgba(${col},1)`;
-    [[6, 6], [w - 30, 6], [6, h - 10], [w - 30, h - 10]].forEach(([x, y]) => ctx.fillRect(x!, y!, 24, 4));
+    [
+      [6, 6],
+      [w - 30, 6],
+      [6, h - 10],
+      [w - 30, h - 10],
+    ].forEach(([x, y]) => ctx.fillRect(x!, y!, 24, 4));
     ctx.fillStyle = `rgba(${col},0.18)`;
     for (let y = 14; y < h; y += 6) ctx.fillRect(10, y, w - 20, 1);
     ctx.fillStyle = `rgba(${col},1)`;
@@ -35,7 +40,19 @@ function panelTexture(name: string, eyebrow: string, ember: boolean) {
   }).texture;
 }
 
-function Panel({ i, name, eyebrow, id, ember }: { i: number; name: string; eyebrow: string; id: string; ember: boolean }) {
+function Panel({
+  i,
+  name,
+  eyebrow,
+  id,
+  ember,
+}: {
+  i: number;
+  name: string;
+  eyebrow: string;
+  id: string;
+  ember: boolean;
+}) {
   const ref = useRef<THREE.Mesh>(null);
   const [hover, setHover] = useState(false);
   const mat = useMemo(
@@ -55,7 +72,11 @@ function Panel({ i, name, eyebrow, id, ember }: { i: number; name: string; eyebr
     const m = ref.current;
     if (!m) return;
     const a = s.clock.elapsedTime * 0.12 + (i / projects.length) * Math.PI * 2;
-    m.position.set(CENTER.x + Math.sin(a) * RADIUS, CENTER.y + Math.sin(a * 2 + i) * 0.06, CENTER.z + Math.cos(a) * RADIUS * 0.45);
+    m.position.set(
+      CENTER.x + Math.sin(a) * RADIUS,
+      CENTER.y + Math.sin(a * 2 + i) * 0.06,
+      CENTER.z + Math.cos(a) * RADIUS * 0.45,
+    );
     m.lookAt(s.camera.position);
     const k = hover ? 1.15 : 1;
     m.scale.setScalar(THREE.MathUtils.damp(m.scale.x, k, 10, dt));
@@ -92,7 +113,14 @@ export function HoloPanels() {
   return (
     <group>
       {projects.map((p, i) => (
-        <Panel key={p.id} i={i} id={p.id} name={p.name} eyebrow={p.eyebrow.replace(/^\d+ · /, '')} ember={p.hue === 'ember'} />
+        <Panel
+          key={p.id}
+          i={i}
+          id={p.id}
+          name={p.name}
+          eyebrow={p.eyebrow.replace(/^\d+ · /, '')}
+          ember={p.hue === 'ember'}
+        />
       ))}
     </group>
   );

@@ -33,12 +33,30 @@ export function Work() {
 
   const s = sections.work;
   return (
-    <section id="work" data-nav="work" aria-labelledby="work-title" className="relative px-4 pb-32 pt-24 md:px-10 md:pt-32">
+    <section
+      id="work"
+      data-nav="work"
+      aria-labelledby="work-title"
+      className="relative px-4 pb-32 pt-24 md:px-10 md:pt-32"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionHeading id="work-title" eyebrow={s.eyebrow} heading={s.heading} accentWord={s.accentWord} intro={s.intro} className="mb-16 md:mb-24" />
+        <SectionHeading
+          id="work-title"
+          eyebrow={s.eyebrow}
+          heading={s.heading}
+          accentWord={s.accentWord}
+          intro={s.intro}
+          className="mb-16 md:mb-24"
+        />
         <div className="flex flex-col gap-8 md:gap-[12vh]">
           {projects.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} total={projects.length} ref={(el) => void (cards.current[i] = el)} />
+            <ProjectCard
+              key={p.id}
+              project={p}
+              index={i}
+              total={projects.length}
+              ref={(el) => void (cards.current[i] = el)}
+            />
           ))}
         </div>
       </div>

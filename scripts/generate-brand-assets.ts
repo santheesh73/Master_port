@@ -8,7 +8,8 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const font = (p: string) => `data:font/woff2;base64,${readFileSync(`${root}node_modules/${p}`).toString('base64')}`;
+const font = (p: string) =>
+  `data:font/woff2;base64,${readFileSync(`${root}node_modules/${p}`).toString('base64')}`;
 const faces = `
 @font-face{font-family:Syne;font-weight:800;src:url(${font('@fontsource/syne/files/syne-latin-800-normal.woff2')})}
 @font-face{font-family:Manrope;font-weight:400;src:url(${font('@fontsource/manrope/files/manrope-latin-400-normal.woff2')})}

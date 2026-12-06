@@ -9,7 +9,10 @@ export function StickyNote() {
   const [hover, setHover] = useState(false);
   const [fontReady, setFontReady] = useState(false);
   useEffect(() => {
-    document.fonts.load('600 34px "Noto Sans Tamil"', profile.stickyNote.tamil).then(() => setFontReady(true), () => setFontReady(true));
+    document.fonts.load('600 34px "Noto Sans Tamil"', profile.stickyNote.tamil).then(
+      () => setFontReady(true),
+      () => setFontReady(true),
+    );
   }, []);
   const tex = useMemo(
     () =>
@@ -47,7 +50,9 @@ export function StickyNote() {
       </mesh>
       {hover && (
         <Html position={[0, 0.11, 0]} center distanceFactor={1.4} zIndexRange={[30, 0]}>
-          <p className="panel w-56 px-3 py-2 text-center font-body text-xs text-ink shadow-xl">{profile.stickyNote.english}</p>
+          <p className="panel w-56 px-3 py-2 text-center font-body text-xs text-ink shadow-xl">
+            {profile.stickyNote.english}
+          </p>
         </Html>
       )}
     </group>

@@ -80,7 +80,10 @@ export function PillNav() {
           })}
         </ul>
         <span className="mx-1 hidden h-6 w-px bg-line sm:block" aria-hidden="true" />
-        <span className="hidden items-center gap-2 px-2 font-mono text-[0.72rem] text-muted lg:flex" aria-label={`Local time in Coimbatore: ${time}`}>
+        <span
+          className="hidden items-center gap-2 px-2 font-mono text-[0.72rem] text-muted lg:flex"
+          aria-label={`Local time in Coimbatore: ${time}`}
+        >
           <span className="relative flex h-2 w-2" aria-hidden="true">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
@@ -95,16 +98,29 @@ export function PillNav() {
           className="hidden h-9 w-9 place-items-center rounded-full text-muted hover:text-ink sm:grid"
           data-cursor="sound"
         >
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
             <path d="M4 9v6h4l5 4V5L8 9H4z" />
-            {sound ? <path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" /> : <path d="M17 9l5 6M22 9l-5 6" />}
+            {sound ? (
+              <path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" />
+            ) : (
+              <path d="M17 9l5 6M22 9l-5 6" />
+            )}
           </svg>
         </button>
         <button
           type="button"
           onClick={() => openPalette(true)}
           className="hidden rounded-full border border-line px-2.5 py-1.5 font-mono text-[0.68rem] text-muted hover:border-accent hover:text-ink md:block"
-          aria-label="Open command palette"
+          aria-label={`${isMac ? '⌘K' : 'Ctrl K'} — open command palette`}
           aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}
         >
           {isMac ? '⌘K' : 'Ctrl K'}

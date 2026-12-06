@@ -31,14 +31,19 @@ export function Stats() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => e?.isIntersecting && setSeen(true), { threshold: 0.35 });
+    const io = new IntersectionObserver(([e]) => e?.isIntersecting && setSeen(true), {
+      threshold: 0.35,
+    });
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
   return (
     <section aria-label="At a glance" className="relative bg-bg px-5 pb-24 pt-20 md:px-10 md:pt-28">
-      <div ref={ref} className="mx-auto grid max-w-7xl grid-cols-2 border-y border-line lg:grid-cols-4">
+      <div
+        ref={ref}
+        className="mx-auto grid max-w-7xl grid-cols-2 border-y border-line lg:grid-cols-4"
+      >
         {stats.map((s, i) => (
           <div
             key={s.caption}
@@ -55,10 +60,15 @@ export function Stats() {
               {s.suffix && <span className="text-accent-ink">{s.suffix}</span>}
             </p>
             <div>
-              <p className="font-mono text-[0.72rem] uppercase leading-relaxed tracking-[0.14em] text-ink">{s.caption}</p>
+              <p className="font-mono text-[0.72rem] uppercase leading-relaxed tracking-[0.14em] text-ink">
+                {s.caption}
+              </p>
               <p className="mt-1 font-mono text-[0.72rem] text-muted">{s.detail}</p>
             </div>
-            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-700 ease-out group-hover:scale-x-100" />
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-700 ease-out group-hover:scale-x-100"
+            />
           </div>
         ))}
       </div>

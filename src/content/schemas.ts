@@ -2,9 +2,19 @@ import { z } from 'zod';
 
 /** A string that may be a real value or a visible `TODO(santheesh): …` placeholder. */
 const text = z.string().min(1);
-const url = z.string().refine((s) => s.startsWith('http') || s.startsWith('/') || s.startsWith('mailto:') || s.startsWith('#') || s.startsWith('TODO('), {
-  message: 'must be a URL, a site path, or a TODO(santheesh) placeholder',
-});
+const url = z
+  .string()
+  .refine(
+    (s) =>
+      s.startsWith('http') ||
+      s.startsWith('/') ||
+      s.startsWith('mailto:') ||
+      s.startsWith('#') ||
+      s.startsWith('TODO('),
+    {
+      message: 'must be a URL, a site path, or a TODO(santheesh) placeholder',
+    },
+  );
 
 export const linkSchema = z.object({ label: text, href: url });
 
@@ -91,9 +101,18 @@ export const milestoneSchema = z.object({
   cta: linkSchema.optional(),
 });
 
-export const skillGroupSchema = z.object({ group: text, items: z.array(text).min(1), note: z.string().optional() });
+export const skillGroupSchema = z.object({
+  group: text,
+  items: z.array(text).min(1),
+  note: z.string().optional(),
+});
 
-export const statSchema = z.object({ value: z.number().int().nonnegative(), suffix: z.string().optional(), caption: text, detail: text });
+export const statSchema = z.object({
+  value: z.number().int().nonnegative(),
+  suffix: z.string().optional(),
+  caption: text,
+  detail: text,
+});
 
 export const terminalSchema = z.object({
   fileName: text,
@@ -101,7 +120,9 @@ export const terminalSchema = z.object({
   branch: text,
   language: text,
   hint: text,
-  agentRun: z.array(z.object({ tag: z.enum(['plan', 'tool', 'act', 'verify', 'done', 'info']), text: text })).min(1),
+  agentRun: z
+    .array(z.object({ tag: z.enum(['plan', 'tool', 'act', 'verify', 'done', 'info']), text: text }))
+    .min(1),
 });
 
 export const sectionsSchema = z.object({
@@ -115,6 +136,11 @@ export const githubMetaSchema = z.object({
   fetchedAt: z.string().nullable(),
   repos: z.record(
     z.string(),
-    z.object({ stars: z.number(), language: z.string().nullable(), updatedAt: z.string(), description: z.string().nullable() }),
+    z.object({
+      stars: z.number(),
+      language: z.string().nullable(),
+      updatedAt: z.string(),
+      description: z.string().nullable(),
+    }),
   ),
 });

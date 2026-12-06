@@ -11,7 +11,8 @@ export const sections: Sections = {
     eyebrow: '02 / Lab',
     heading: 'Things I build',
     accentWord: 'after hours.',
-    intro: 'Open-source skills for coding agents and 24-hour hackathon builds. Drag, swipe or use the arrow keys.',
+    intro:
+      'Open-source skills for coding agents and 24-hour hackathon builds. Drag, swipe or use the arrow keys.',
   },
   journey: {
     eyebrow: '03 / Journey',

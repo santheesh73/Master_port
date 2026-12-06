@@ -12,7 +12,9 @@ export const projects: Project[] = [
     statusNote: 'v1 runs end to end against a local practice site; live skills are review drafts.',
     tags: ['Python', 'FastAPI', 'Celery', 'Playwright', 'PostgreSQL', 'Redis', 'PWA', 'TypeScript'],
     pipelines: [
-      { nodes: ['Tamil speech', 'STT', 'Intent + plan', 'Browser agent', 'Verify', 'Spoken reply'] },
+      {
+        nodes: ['Tamil speech', 'STT', 'Intent + plan', 'Browser agent', 'Verify', 'Spoken reply'],
+      },
     ],
     howIBuiltIt: [
       'The planner only proposes {skill, slots}; a separate Guard holds the signing key, so a write step needs a single-use token bound to the exact confirmed values.',
@@ -39,7 +41,9 @@ export const projects: Project[] = [
     statusNote: 'Built for an agentic AI hackathon; no public deployment yet.',
     tags: ['Next.js', 'TypeScript', 'PostgreSQL FTS', 'Supabase', 'LLM agents', 'Vitest'],
     pipelines: [
-      { nodes: ['Denial letter', 'Parse', 'Policy match', 'Evidence', 'Appeal draft', 'Follow-up'] },
+      {
+        nodes: ['Denial letter', 'Parse', 'Policy match', 'Evidence', 'Appeal draft', 'Follow-up'],
+      },
     ],
     howIBuiltIt: [
       'The verdict (STRONG / ARGUABLE / WEAK) is decided by a plain, unit-tested function from the rubric’s answers — not by asking the model.',
@@ -65,7 +69,10 @@ export const projects: Project[] = [
     status: 'In progress',
     tags: ['TypeScript', 'Node.js', 'pnpm + Turborepo', 'Docker sandbox', 'Workers', 'CLI'],
     pipelines: [
-      { label: 'S1 · Scan', nodes: ['Repo / zip', 'Code map', 'Sandbox build', 'Analyse', 'Report'] },
+      {
+        label: 'S1 · Scan',
+        nodes: ['Repo / zip', 'Code map', 'Sandbox build', 'Analyse', 'Report'],
+      },
       { label: 'S2 · Pulse', nodes: ['Live URL', 'Probe', 'Evidence', 'Fix prompt'] },
     ],
     howIBuiltIt: [

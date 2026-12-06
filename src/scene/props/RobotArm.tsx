@@ -90,7 +90,8 @@ export function RobotArm() {
         if (t.current > 0.5) {
           phase.current = 'carry';
           t.current = 0;
-          cubeAngle.current = cubeAngle.current > 0 ? -0.6 - Math.random() * 0.4 : 0.6 + Math.random() * 0.5;
+          cubeAngle.current =
+            cubeAngle.current > 0 ? -0.6 - Math.random() * 0.4 : 0.6 + Math.random() * 0.5;
         }
         break;
       case 'carry':
@@ -107,18 +108,34 @@ export function RobotArm() {
         break;
     }
     const k = phase.current === 'track' ? 4 : 7;
-    if (yaw.current) yaw.current.rotation.y = THREE.MathUtils.damp(yaw.current.rotation.y, g.yaw, k, dt);
-    if (shoulder.current) shoulder.current.rotation.x = THREE.MathUtils.damp(shoulder.current.rotation.x, g.shoulder, k, dt);
-    if (elbow.current) elbow.current.rotation.x = THREE.MathUtils.damp(elbow.current.rotation.x, g.elbow, k, dt);
+    if (yaw.current)
+      yaw.current.rotation.y = THREE.MathUtils.damp(yaw.current.rotation.y, g.yaw, k, dt);
+    if (shoulder.current)
+      shoulder.current.rotation.x = THREE.MathUtils.damp(
+        shoulder.current.rotation.x,
+        g.shoulder,
+        k,
+        dt,
+      );
+    if (elbow.current)
+      elbow.current.rotation.x = THREE.MathUtils.damp(elbow.current.rotation.x, g.elbow, k, dt);
     if (fingers.current) {
-      const gap = THREE.MathUtils.damp(fingers.current.children[0]!.position.x, g.grip ? 0.032 : 0.05, 12, dt);
+      const gap = THREE.MathUtils.damp(
+        fingers.current.children[0]!.position.x,
+        g.grip ? 0.032 : 0.05,
+        12,
+        dt,
+      );
       fingers.current.children[0]!.position.x = gap;
       fingers.current.children[1]!.position.x = -gap;
     }
     // cube follows the gripper while held, falls when dropped
     const c = cube.current;
     if (c && tipRef.current) {
-      const held = phase.current === 'lift' || phase.current === 'carry' || (phase.current === 'grip' && t.current > 0.15);
+      const held =
+        phase.current === 'lift' ||
+        phase.current === 'carry' ||
+        (phase.current === 'grip' && t.current > 0.15);
       if (held) {
         tipRef.current.getWorldPosition(tip);
         c.position.lerp(tip, 0.5);

@@ -87,7 +87,9 @@ export function CommandPalette() {
             onKeyDown={onKeyDown}
           >
             <div className="flex items-center gap-3 border-b border-line px-4">
-              <span className="font-mono text-accent-ink" aria-hidden="true">›</span>
+              <span className="font-mono text-accent-ink" aria-hidden="true">
+                ›
+              </span>
               <input
                 ref={inputRef}
                 value={q}
@@ -103,16 +105,31 @@ export function CommandPalette() {
                 aria-activedescendant={list[idx] ? `cmd-${list[idx].id}` : undefined}
                 aria-label="Search commands"
               />
-              <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[0.65rem] text-muted">esc</kbd>
+              <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[0.65rem] text-muted">
+                esc
+              </kbd>
             </div>
-            <ul id="palette-list" role="listbox" className="max-h-[50vh] overflow-y-auto p-2" data-lenis-prevent>
-              {list.length === 0 && <li className="px-3 py-6 text-center font-mono text-sm text-muted">command not found: {q}</li>}
+            <ul
+              id="palette-list"
+              role="listbox"
+              className="max-h-[50vh] overflow-y-auto p-2"
+              data-lenis-prevent
+            >
+              {list.length === 0 && (
+                <li className="px-3 py-6 text-center font-mono text-sm text-muted">
+                  command not found: {q}
+                </li>
+              )}
               {list.map((c, i) => {
                 const header = c.group !== lastGroup;
                 lastGroup = c.group;
                 return (
                   <li key={c.id} role="presentation">
-                    {header && <p className="eyebrow px-3 pb-1 pt-3 !text-[0.62rem] !text-muted">{c.group}</p>}
+                    {header && (
+                      <p className="eyebrow px-3 pb-1 pt-3 !text-[0.62rem] !text-muted">
+                        {c.group}
+                      </p>
+                    )}
                     <div
                       id={`cmd-${c.id}`}
                       role="option"
@@ -122,7 +139,11 @@ export function CommandPalette() {
                       className={`flex cursor-pointer items-center justify-between gap-4 rounded-xl px-3 py-2.5 text-sm ${i === idx ? 'bg-raised text-ink' : 'text-muted'}`}
                     >
                       <span>{c.label}</span>
-                      {c.hint && <span className="truncate font-mono text-[0.7rem] text-muted">{c.hint}</span>}
+                      {c.hint && (
+                        <span className="truncate font-mono text-[0.7rem] text-muted">
+                          {c.hint}
+                        </span>
+                      )}
                     </div>
                   </li>
                 );

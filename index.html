@@ -8,13 +8,21 @@
       (function () {
         try {
           var s = localStorage.getItem('ss-theme');
-          var t = s === 'light' || s === 'dark' ? s : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          var t =
+            s === 'light' || s === 'dark'
+              ? s
+              : matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
           document.documentElement.setAttribute('data-theme', t);
         } catch (e) {}
       })();
     </script>
     <title>Santheesh S · AI Software Engineer</title>
-    <meta name="description" content="Santheesh S — AI software engineer and full-stack developer from Coimbatore, India. Building voice agents, agentic workflows and the platforms that keep them running." />
+    <meta
+      name="description"
+      content="Santheesh S — AI software engineer and full-stack developer from Coimbatore, India. Building voice agents, agentic workflows and the platforms that keep them running."
+    />
     <meta name="author" content="Santheesh S" />
     <link rel="canonical" href="https://santheesh.vercel.app/" />
     <meta name="theme-color" content="#05070F" media="(prefers-color-scheme: dark)" />
@@ -22,14 +30,20 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Santheesh S" />
     <meta property="og:title" content="Santheesh S · AI Software Engineer" />
-    <meta property="og:description" content="I build AI agents that do real work — in English and in Tamil." />
+    <meta
+      property="og:description"
+      content="I build AI agents that do real work — in English and in Tamil."
+    />
     <meta property="og:url" content="https://santheesh.vercel.app/" />
     <meta property="og:image" content="https://santheesh.vercel.app/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Santheesh S · AI Software Engineer" />
-    <meta name="twitter:description" content="I build AI agents that do real work — in English and in Tamil." />
+    <meta
+      name="twitter:description"
+      content="I build AI agents that do real work — in English and in Tamil."
+    />
     <meta name="twitter:image" content="https://santheesh.vercel.app/og-image.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -43,17 +57,31 @@
         "jobTitle": "AI Software Engineer",
         "url": "https://santheesh.vercel.app/",
         "email": "mailto:santheesh737@gmail.com",
-        "address": { "@type": "PostalAddress", "addressLocality": "Coimbatore", "addressRegion": "Tamil Nadu", "addressCountry": "IN" },
-        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Sri Shakthi Institute of Engineering and Technology" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Coimbatore",
+          "addressRegion": "Tamil Nadu",
+          "addressCountry": "IN"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Sri Shakthi Institute of Engineering and Technology"
+        },
         "knowsLanguage": ["ta", "en"],
-        "sameAs": ["https://www.linkedin.com/in/santheesh-s-b154b1384/", "https://github.com/santheesh73"]
+        "sameAs": [
+          "https://www.linkedin.com/in/santheesh-s-b154b1384/",
+          "https://github.com/santheesh73"
+        ]
       }
     </script>
   </head>
   <body class="grain">
     <div id="root"></div>
     <noscript>
-      <p style="padding:2rem;font-family:sans-serif">Santheesh S — AI Software Engineer. This site needs JavaScript for its 3D lab. Email: santheesh737@gmail.com · github.com/santheesh73</p>
+      <p style="padding: 2rem; font-family: sans-serif">
+        Santheesh S — AI Software Engineer. This site needs JavaScript for its 3D lab. Email:
+        santheesh737@gmail.com · github.com/santheesh73
+      </p>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

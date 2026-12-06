@@ -2,17 +2,33 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 
 /** Accessible modal: focus moves in, Tab is trapped, Esc / backdrop close, focus returns. */
-export function Modal({ open, onClose, label, children }: { open: boolean; onClose: () => void; label: string; children: ReactNode }) {
+export function Modal({
+  open,
+  onClose,
+  label,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  label: string;
+  children: ReactNode;
+}) {
   const box = useRef<HTMLDivElement>(null);
   const back = useRef<HTMLElement | null>(null);
   useEffect(() => {
     if (!open) return;
     back.current = document.activeElement as HTMLElement | null;
-    const t = requestAnimationFrame(() => box.current?.querySelector<HTMLElement>('button, a, [tabindex]')?.focus());
+    const t = requestAnimationFrame(() =>
+      box.current?.querySelector<HTMLElement>('button, a, [tabindex]')?.focus(),
+    );
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
       if (e.key === 'Tab' && box.current) {
-        const f = Array.from(box.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+        const f = Array.from(
+          box.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        );
         if (!f.length) return;
         const first = f[0]!;
         const last = f[f.length - 1]!;

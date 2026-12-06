@@ -46,7 +46,12 @@ export function Lever() {
         <boxGeometry args={[0.16, 0.025, 0.01]} />
       </mesh>
       <group ref={handle} position={[0, -0.02, 0.03]}>
-        <mesh position={[0, 0, 0.06]} rotation={[Math.PI / 2, 0, 0]} material={mats.metal} castShadow>
+        <mesh
+          position={[0, 0, 0.06]}
+          rotation={[Math.PI / 2, 0, 0]}
+          material={mats.metal}
+          castShadow
+        >
           <cylinderGeometry args={[0.012, 0.012, 0.12, 8]} />
         </mesh>
         <mesh position={[0, 0, 0.13]} material={mats.joint}>

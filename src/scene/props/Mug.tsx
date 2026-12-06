@@ -47,7 +47,12 @@ export function Mug() {
       <mesh position={[0, 0.055, 0]} material={mats.mug} castShadow>
         <cylinderGeometry args={[0.045, 0.04, 0.11, 18]} />
       </mesh>
-      <mesh position={[0.05, 0.06, 0]} rotation={[0, 0, Math.PI / 2]} material={mats.mug} castShadow>
+      <mesh
+        position={[0.05, 0.06, 0]}
+        rotation={[0, 0, Math.PI / 2]}
+        material={mats.mug}
+        castShadow
+      >
         <torusGeometry args={[0.025, 0.008, 8, 16]} />
       </mesh>
       <mesh position={[0, 0.104, 0]} rotation={[-Math.PI / 2, 0, 0]}>
