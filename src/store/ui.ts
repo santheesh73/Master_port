@@ -1,0 +1,98 @@
+import { create } from 'zustand';
+
+export type Theme = 'dark' | 'light';
+export type SectionId = 'home' | 'work' | 'lab' | 'journey' | 'contact';
+
+const THEME_KEY = 'ss-theme';
+const SOUND_KEY = 'ss-sound';
+
+function readTheme(): Theme {
+  if (typeof document === 'undefined') return 'dark';
+  const attr = document.documentElement.getAttribute('data-theme');
+  return attr === 'light' ? 'light' : 'dark';
+}
+
+function readSound(): boolean {
+  try {
+    return localStorage.getItem(SOUND_KEY) === 'on';
+  } catch {
+    return false;
+  }
+}
+
+interface Toast {
+  id: number;
+  message: string;
+}
+
+interface UIState {
+  theme: Theme;
+  sound: boolean;
+  activeSection: SectionId;
+  paletteOpen: boolean;
+  loaderDone: boolean;
+  sceneReady: boolean;
+  heroProgress: number;
+  agentRuns: number;
+  toasts: Toast[];
+  setTheme: (t: Theme) => void;
+  toggleTheme: () => void;
+  toggleSound: () => void;
+  setActiveSection: (s: SectionId) => void;
+  setPaletteOpen: (o: boolean) => void;
+  setLoaderDone: () => void;
+  setSceneReady: () => void;
+  setHeroProgress: (p: number) => void;
+  runAgent: () => void;
+  toast: (message: string) => void;
+  dismissToast: (id: number) => void;
+}
+
+let toastId = 0;
+
+export const useUI = create<UIState>((set, get) => ({
+  theme: readTheme(),
+  sound: readSound(),
+  activeSection: 'home',
+  paletteOpen: false,
+  loaderDone: false,
+  sceneReady: false,
+  heroProgress: 0,
+  agentRuns: 0,
+  toasts: [],
+  setTheme: (theme) => {
+    if (theme === get().theme) return;
+    const root = document.documentElement;
+    root.classList.add('theme-anim');
+    root.setAttribute('data-theme', theme);
+    window.setTimeout(() => root.classList.remove('theme-anim'), 650);
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      /* storage unavailable */
+    }
+    set({ theme });
+  },
+  toggleTheme: () => get().setTheme(get().theme === 'dark' ? 'light' : 'dark'),
+  toggleSound: () => {
+    const sound = !get().sound;
+    try {
+      localStorage.setItem(SOUND_KEY, sound ? 'on' : 'off');
+    } catch {
+      /* storage unavailable */
+    }
+    set({ sound });
+  },
+  setActiveSection: (activeSection) => set({ activeSection }),
+  setPaletteOpen: (paletteOpen) => set({ paletteOpen }),
+  setLoaderDone: () => set({ loaderDone: true }),
+  setSceneReady: () => set({ sceneReady: true }),
+  setHeroProgress: (heroProgress) => set({ heroProgress }),
+  runAgent: () => set({ agentRuns: get().agentRuns + 1 }),
+  toast: (message) => {
+    const id = ++toastId;
+    set({ toasts: [...get().toasts, { id, message }] });
+    window.setTimeout(() => get().dismissToast(id), 2800);
+  },
+  dismissToast: (id) => set({ toasts: get().toasts.filter((t) => t.id !== id) }),
+}));

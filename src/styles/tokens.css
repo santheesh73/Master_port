@@ -1,0 +1,35 @@
+/* Theme tokens. Channels are space-separated RGB so Tailwind can apply alpha. */
+:root,
+[data-theme='dark'] {
+  --bg: 5 7 15; /* #05070F */
+  --surface: 11 16 32; /* #0B1020 */
+  --raised: 18 26 48; /* #121A30 */
+  --ink: 232 236 245; /* #E8ECF5 */
+  --muted: 138 147 168; /* #8A93A8 */
+  --line: 38 48 76;
+  --accent: 46 230 197; /* #2EE6C5 */
+  --accent-ink: 46 230 197; /* text-safe accent */
+  --ember: 255 138 61; /* #FF8A3D */
+  --ember-ink: 255 138 61;
+  --on-accent: 5 7 15;
+  --grain-opacity: 0.07;
+  --vignette: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.55) 100%);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: 244 241 234; /* #F4F1EA */
+  --surface: 255 255 255;
+  --raised: 236 232 222;
+  --ink: 14 18 34; /* #0E1222 */
+  --muted: 91 98 117; /* #5B6275 */
+  --line: 214 208 194;
+  --accent: 15 143 126; /* #0F8F7E (fills, strokes) */
+  --accent-ink: 10 108 95; /* #0A6C5F — AA on paper for small text */
+  --ember: 224 100 30; /* #E0641E */
+  --ember-ink: 168 70 14; /* #A8460E — AA on paper */
+  --on-accent: 255 255 255;
+  --grain-opacity: 0.035;
+  --vignette: radial-gradient(ellipse at center, transparent 70%, rgb(80 60 20 / 0.08) 100%);
+  color-scheme: light;
+}

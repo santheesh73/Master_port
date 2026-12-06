@@ -1,0 +1,120 @@
+import { z } from 'zod';
+
+/** A string that may be a real value or a visible `TODO(santheesh): …` placeholder. */
+const text = z.string().min(1);
+const url = z.string().refine((s) => s.startsWith('http') || s.startsWith('/') || s.startsWith('mailto:') || s.startsWith('TODO('), {
+  message: 'must be a URL, a site path, or a TODO(santheesh) placeholder',
+});
+
+export const linkSchema = z.object({ label: text, href: url });
+
+export const profileSchema = z.object({
+  name: text,
+  shortName: text,
+  headline: text,
+  roles: z.array(text).min(1),
+  location: z.object({ city: text, region: text, country: text, timezone: text, tzLabel: text }),
+  status: z.object({ label: text, detail: text, available: z.boolean() }),
+  education: z.object({ degree: text, institution: text, city: text, years: text }),
+  email: z.email(),
+  links: z.object({ linkedin: url, linkedinHandle: text, github: url, githubHandle: text }),
+  languages: z.array(text),
+  siteUrl: url,
+  resumePath: z.string().startsWith('/'),
+  photoPath: z.string().startsWith('/'),
+  hero: z.object({
+    greeting: text,
+    name: text,
+    subheadline: text,
+    body: text,
+    primaryCta: text,
+    secondaryCta: text,
+    ticker: z.array(text),
+    scrollHint: text,
+    interactionHint: text,
+  }),
+  loader: z.object({ greetings: z.array(text).min(1), booting: text }),
+  stickyNote: z.object({ tamil: text, english: text }),
+  contact: z.object({
+    eyebrow: text,
+    heading: text,
+    accentWord: text,
+    line: text,
+    sticky: text,
+    hireRequest: text,
+  }),
+  footer: z.object({ signoff: text, copyright: text }),
+  easterEgg: z.object({ trigger: text, lines: z.array(text) }),
+});
+
+export const statusSchema = z.enum(['Shipped', 'In progress', 'Prototype']);
+
+export const pipelineSchema = z.object({
+  label: z.string().optional(),
+  nodes: z.array(text).min(2),
+});
+
+export const projectSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  name: text,
+  eyebrow: text,
+  title: text,
+  summary: text,
+  status: statusSchema,
+  statusNote: z.string().optional(),
+  tags: z.array(text).min(1),
+  pipelines: z.array(pipelineSchema).min(1),
+  howIBuiltIt: z.array(text).min(1),
+  next: z.string().optional(),
+  links: z.array(linkSchema),
+  repo: z.string().optional(),
+  hue: z.enum(['accent', 'ember']),
+});
+
+export const labItemSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  name: text,
+  eyebrow: text,
+  oneLiner: text,
+  tags: z.array(text),
+  links: z.array(linkSchema),
+  repo: z.string().optional(),
+  soloBuild: z.boolean(),
+  cover: z.object({ kind: z.enum(['terminal', 'code']), lines: z.array(z.string()).min(1) }),
+});
+
+export const milestoneSchema = z.object({
+  when: text,
+  type: z.enum(['EDUCATION', 'BUILD', 'HACKATHON', 'OPEN SOURCE', 'NEXT']),
+  title: text,
+  line: text,
+  cta: linkSchema.optional(),
+});
+
+export const skillGroupSchema = z.object({ group: text, items: z.array(text).min(1), note: z.string().optional() });
+
+export const statSchema = z.object({ value: z.number().int().nonnegative(), suffix: z.string().optional(), caption: text, detail: text });
+
+export const terminalSchema = z.object({
+  fileName: text,
+  code: z.array(z.string()).min(1),
+  branch: text,
+  language: text,
+  hint: text,
+  agentRun: z.array(z.object({ tag: z.enum(['plan', 'tool', 'act', 'verify', 'done', 'info']), text: text })).min(1),
+});
+
+export const sectionsSchema = z.object({
+  work: z.object({ eyebrow: text, heading: text, accentWord: text, intro: text }),
+  lab: z.object({ eyebrow: text, heading: text, accentWord: text, intro: text }),
+  journey: z.object({ eyebrow: text, heading: text, accentWord: text, intro: text }),
+  skills: z.object({ eyebrow: text, heading: text, accentWord: text }),
+});
+
+export const githubMetaSchema = z.object({
+  fetchedAt: z.string().nullable(),
+  repos: z.record(
+    z.string(),
+    z.object({ stars: z.number(), language: z.string().nullable(), updatedAt: z.string(), description: z.string().nullable() }),
+  ),
+});

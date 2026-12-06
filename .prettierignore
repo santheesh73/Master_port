@@ -1,0 +1,6 @@
+dist
+node_modules
+package-lock.json
+src/content/github.generated.json
+playwright-report
+test-results
