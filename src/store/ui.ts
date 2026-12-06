@@ -31,6 +31,8 @@ interface UIState {
   sound: boolean;
   activeSection: SectionId;
   paletteOpen: boolean;
+  /** increments on every opening; keys a fresh dialog */
+  paletteSession: number;
   loaderDone: boolean;
   sceneReady: boolean;
   heroProgress: number;
@@ -62,6 +64,7 @@ export const useUI = create<UIState>((set, get) => ({
   sound: readSound(),
   activeSection: 'home',
   paletteOpen: false,
+  paletteSession: 0,
   loaderDone: false,
   sceneReady: false,
   heroProgress: 0,
@@ -97,7 +100,8 @@ export const useUI = create<UIState>((set, get) => ({
     set({ sound });
   },
   setActiveSection: (activeSection) => set({ activeSection }),
-  setPaletteOpen: (paletteOpen) => set({ paletteOpen }),
+  setPaletteOpen: (paletteOpen) =>
+    set(paletteOpen && !get().paletteOpen ? { paletteOpen, paletteSession: get().paletteSession + 1 } : { paletteOpen }),
   setLoaderDone: () => set({ loaderDone: true }),
   setSceneReady: () => set({ sceneReady: true }),
   setHeroProgress: (heroProgress) => set({ heroProgress }),

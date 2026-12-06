@@ -10,13 +10,24 @@ export const getLenis = () => lenis;
 export function scrollToId(id: string, opts: { immediate?: boolean } = {}) {
   const el = document.getElementById(id.replace(/^#/, ''));
   if (!el) return;
-  if (lenis)
-    lenis.scrollTo(el, {
-      offset: 0,
-      duration: opts.immediate ? 0 : 1.4,
-      immediate: opts.immediate,
-    });
-  else el.scrollIntoView({ behavior: opts.immediate ? 'auto' : 'smooth' });
+  if (!lenis) {
+    el.scrollIntoView({ behavior: opts.immediate ? 'auto' : 'smooth' });
+  } else {
+    // Lazy sections above the target can still grow the page mid-flight, so when the scroll
+    // completes, re-aim until the target really sits at the top (bounded retries).
+    const l = lenis;
+    const go = (tries: number, first: boolean) =>
+      l.scrollTo(el, {
+        offset: 0,
+        duration: opts.immediate ? 0 : first ? 1.4 : 0.6,
+        immediate: opts.immediate,
+        force: true,
+        onComplete: () => {
+          if (tries > 0 && Math.abs(el.getBoundingClientRect().top) > 4) go(tries - 1, false);
+        },
+      });
+    go(3, true);
+  }
   // move keyboard focus for screen readers / keyboard users
   const focusTarget = el.querySelector<HTMLElement>('h2, h1') ?? el;
   focusTarget.setAttribute('tabindex', '-1');

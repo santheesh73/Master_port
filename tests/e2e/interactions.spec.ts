@@ -58,10 +58,10 @@ test('contact: dossier opens the résumé, form validates and falls back to mail
 
   await page.getByRole('button', { name: /^Send/ }).click();
   await expect(page.getByText('Tell me your name.')).toBeVisible();
-  await page.getByLabel('Name', { exact: true }).fill('Asha');
-  await page.getByLabel('Email', { exact: true }).fill('asha@example.com');
+  await page.locator('input[name="name"]').fill('Asha');
+  await page.locator('input[name="email"]').fill('asha@example.com');
   await page
-    .getByLabel('Message', { exact: true })
+    .locator('textarea[name="message"]')
     .fill('Hello — would love to chat about an internship.');
   await page.getByRole('button', { name: /^Send/ }).click();
   await expect(page.getByText(/mail app should be open/)).toBeVisible();
