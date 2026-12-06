@@ -5,7 +5,7 @@ import { scrollToY } from '@/lib/scroll';
 
 export function TopBar() {
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex items-center justify-between px-5 py-4 md:px-10 md:py-6">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex items-center justify-between bg-[linear-gradient(rgb(var(--bg)/0.85),rgb(var(--bg)/0))] px-5 py-4 md:px-10 md:py-6">
       <a
         href="#home"
         onClick={(e) => {

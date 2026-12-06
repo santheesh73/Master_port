@@ -6,6 +6,7 @@ import { Cursor } from '@/components/cursor/Cursor';
 import { CommandPalette } from '@/components/palette/CommandPalette';
 import { Toasts } from '@/components/ui/Toasts';
 import { Loader } from '@/components/loader/Loader';
+import { EasterEgg } from '@/components/ui/EasterEgg';
 import { Hero } from '@/sections/Hero/Hero';
 import { Stats } from '@/sections/Stats/Stats';
 import { Work } from '@/sections/Work/Work';
@@ -52,6 +53,7 @@ export function HomePage() {
       <PillNav />
       <CommandPalette />
       <Toasts />
+      <EasterEgg />
       <Cursor />
     </>
   );
