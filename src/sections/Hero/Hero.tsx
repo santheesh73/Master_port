@@ -116,7 +116,7 @@ export function Hero() {
               <span className="block font-body text-lead font-semibold tracking-normal text-muted">{profile.hero.greeting}</span>
               <span className="block text-hero">
                 {profile.hero.name.replace(/\.$/, '')}
-                {profile.hero.name.endsWith('.') && <span className="text-accent">.</span>}
+                {profile.hero.name.endsWith('.') && <span className="text-ember">.</span>}
               </span>
             </h1>
             <p className="mt-6 max-w-xl font-display text-[clamp(1.25rem,2.2vw,1.9rem)] font-bold leading-tight text-ink">{profile.hero.subheadline}</p>
