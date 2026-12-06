@@ -24,9 +24,8 @@ export function SectionHeading({ eyebrow, heading, accentWord, intro, id, classN
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '[data-word]',
-        { opacity: 0.06, yPercent: 35, skewX: -14, filter: 'blur(10px)' },
+        { yPercent: 35, skewX: -14, filter: 'blur(12px)' },
         {
-          opacity: 1,
           yPercent: 0,
           skewX: 0,
           filter: 'blur(0px)',

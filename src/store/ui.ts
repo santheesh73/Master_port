@@ -101,7 +101,11 @@ export const useUI = create<UIState>((set, get) => ({
   },
   setActiveSection: (activeSection) => set({ activeSection }),
   setPaletteOpen: (paletteOpen) =>
-    set(paletteOpen && !get().paletteOpen ? { paletteOpen, paletteSession: get().paletteSession + 1 } : { paletteOpen }),
+    set(
+      paletteOpen && !get().paletteOpen
+        ? { paletteOpen, paletteSession: get().paletteSession + 1 }
+        : { paletteOpen },
+    ),
   setLoaderDone: () => set({ loaderDone: true }),
   setSceneReady: () => set({ sceneReady: true }),
   setHeroProgress: (heroProgress) => set({ heroProgress }),
