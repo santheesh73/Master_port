@@ -23,3 +23,30 @@ test('Agent Run: starts from the palette, plays, and Esc restores the page', asy
   expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
   expect(await page.evaluate(() => window.scrollY)).toBe(before);
 });
+
+test('Dossier reader: opens from the hero, flips with keys and buttons, returns focus', async ({
+  page,
+}) => {
+  await prime(page);
+  await page.goto('/');
+  await ready(page);
+  const opener = page.getByRole('link', { name: /Open my résumé/ });
+  await opener.focus();
+  await page.keyboard.press('Enter');
+  const reader = page.getByRole('dialog', { name: 'Dossier reader' });
+  await expect(reader).toBeVisible();
+  await expect(reader).toHaveAttribute('data-at', '0');
+  await expect(reader.getByRole('img', { name: /signature/ })).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await expect(reader).toHaveAttribute('data-at', '1');
+  await reader.getByRole('button', { name: 'Next page' }).click();
+  await expect(reader).toHaveAttribute('data-at', '2');
+  await reader.getByRole('button', { name: 'Previous page' }).click();
+  await expect(reader).toHaveAttribute('data-at', '1');
+  // focus stays inside while tabbing
+  for (let i = 0; i < 6; i++) await page.keyboard.press('Tab');
+  expect(await reader.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(reader).toHaveCount(0);
+  await expect(opener).toBeFocused();
+});

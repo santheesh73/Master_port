@@ -7,7 +7,7 @@ test('scene controls run the agent and pull the lever', async ({ page, isMobile 
   await page.goto('/');
   await page.locator('#home canvas').waitFor({ state: 'attached' });
   await page.getByRole('button', { name: 'click the screen' }).click();
-  await expect(page.locator('#home [aria-live="polite"]')).toContainText('ready for your task.', {
+  await expect(page.locator('[data-terminal-mirror]')).toContainText('ready for your task.', {
     timeout: 8000,
   });
   await page.getByRole('button', { name: 'pull the lever' }).click();
@@ -47,9 +47,9 @@ test('contact: dossier opens the résumé, form validates and falls back to mail
     .getByRole('button', { name: /Résumé/ })
     .first()
     .click();
-  const dialog = page.getByRole('dialog', { name: 'Résumé preview' });
+  const dialog = page.getByRole('dialog', { name: 'Dossier reader' });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole('link', { name: /Download PDF/ })).toHaveAttribute(
+  await expect(dialog.getByRole('link', { name: /Download PDF/ }).first()).toHaveAttribute(
     'href',
     '/resume.pdf',
   );

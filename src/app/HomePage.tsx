@@ -20,6 +20,7 @@ import { profile } from '@/content';
 
 const Lab = lazy(() => import('@/sections/Lab/Lab').then((m) => ({ default: m.Lab })));
 const AgentRun = lazy(() => import('@/game/AgentRun'));
+const DossierReader = lazy(() => import('@/sections/Dossier/DossierReader'));
 const Journey = lazy(() =>
   import('@/sections/Journey/Journey').then((m) => ({ default: m.Journey })),
 );
@@ -29,6 +30,7 @@ export function HomePage() {
   const theme = useUI((s) => s.theme);
   const sceneReady = useUI((s) => s.sceneReady);
   const gameOn = useUI((s) => s.gameOn);
+  const readerOpen = useUI((s) => s.readerOpen);
   const { statsInHero } = useHeroMode();
   useLenis(!reduced);
   useActiveSection();
@@ -65,6 +67,11 @@ export function HomePage() {
       <CommandPalette />
       <Toasts />
       <EasterEgg />
+      {readerOpen && (
+        <Suspense fallback={null}>
+          <DossierReader />
+        </Suspense>
+      )}
       {gameOn && (
         <Suspense fallback={null}>
           <AgentRun />

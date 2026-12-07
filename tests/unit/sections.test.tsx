@@ -48,3 +48,16 @@ describe('lab covers', () => {
     }
   });
 });
+
+import { dossierPages } from '@/sections/Dossier/pages';
+import { projects } from '@/content';
+
+describe('dossier pages', () => {
+  it('starts with the cover, covers every project and ends on the PDF spread', () => {
+    const pages = dossierPages();
+    expect(pages[0]!.kind).toBe('cover');
+    expect(pages.length % 2).toBe(0);
+    expect(pages.filter((p) => p.kind === 'project')).toHaveLength(projects.length);
+    expect(pages.slice(-2).map((p) => p.kind)).toEqual(['pdfInfo', 'pdf']);
+  });
+});

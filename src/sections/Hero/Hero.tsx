@@ -74,9 +74,12 @@ const HeroCopy = forwardRef<HTMLDivElement, { nameRef?: React.Ref<HTMLSpanElemen
           </a>
           <a
             href={profile.resumePath}
-            target="_blank"
-            rel="noopener"
             className="btn-ghost bg-bg/40 backdrop-blur-md"
+            aria-haspopup="dialog"
+            onClick={(e) => {
+              e.preventDefault();
+              useUI.getState().setReaderOpen(true);
+            }}
           >
             {profile.hero.secondaryCta} <span aria-hidden="true">↗</span>
           </a>
@@ -330,7 +333,7 @@ export function Hero() {
       {tablet ? <PinnedHero use3D={use3D} lite={lite} /> : <MobileHero use3D={use3D} />}
       {statsInHero && <p className="sr-only">{statsSummary()}</p>}
       {/* screen-reader mirror of the terminal */}
-      <div className="sr-only" aria-live="polite">
+      <div className="sr-only" aria-live="polite" data-terminal-mirror>
         {terminalLines.join('\n')}
       </div>
     </>

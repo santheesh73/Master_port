@@ -71,6 +71,13 @@ export function buildCommands(): Command[] {
       id: 'resume',
       group: 'Links',
       label: 'Open résumé',
+      hint: 'dossier reader',
+      run: () => useUI.getState().setReaderOpen(true),
+    },
+    {
+      id: 'resume-pdf',
+      group: 'Links',
+      label: 'Download résumé PDF',
       hint: 'PDF',
       run: () => open(profile.resumePath),
     },

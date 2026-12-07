@@ -1,14 +1,11 @@
-import { useState } from 'react';
 import { profile } from '@/content';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { Modal } from '@/components/ui/Modal';
 import { copyText } from '@/lib/clipboard';
 import { Workbench } from './Workbench';
-import { ResumePreview } from './ResumePreview';
+import { useUI } from '@/store/ui';
 import { ContactForm } from './ContactForm';
 
 export function Contact() {
-  const [resume, setResume] = useState(false);
   const c = profile.contact;
   const rows = [
     {
@@ -94,12 +91,9 @@ export function Contact() {
           <p className="mb-5 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-muted">
             <span className="text-accent-ink">▸</span> The workbench — pick anything up
           </p>
-          <Workbench onOpenResume={() => setResume(true)} />
+          <Workbench onOpenResume={() => useUI.getState().setReaderOpen(true)} />
         </div>
       </div>
-      <Modal open={resume} onClose={() => setResume(false)} label="Résumé preview">
-        <ResumePreview onClose={() => setResume(false)} />
-      </Modal>
     </section>
   );
 }
