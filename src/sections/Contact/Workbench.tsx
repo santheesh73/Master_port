@@ -174,9 +174,7 @@ export function Workbench({ onOpenResume }: { onOpenResume: () => void }) {
             <span className="block font-mono text-[0.6rem] uppercase tracking-[0.2em] text-[#5b3d0b]">
               Classified · Dossier
             </span>
-            <span className="mt-6 block font-display text-xl font-extrabold text-[#2a1d05]">
-              Résumé
-            </span>
+            <span className="mt-6 block font-display text-xl font-bold text-[#2a1d05]">Résumé</span>
             <span className="block text-xs text-[#5b3d0b]">{profile.name} · open ↗</span>
           </span>
         </button>
@@ -200,14 +198,14 @@ export function Workbench({ onOpenResume }: { onOpenResume: () => void }) {
               />
             ) : (
               <span
-                className="grid h-14 w-14 place-items-center rounded-lg bg-[#0a6c5f] font-display text-xl font-extrabold text-[#ffffff]"
+                className="grid h-14 w-14 place-items-center rounded-lg bg-[#0a6c5f] font-display text-xl font-bold text-[#ffffff]"
                 aria-hidden="true"
               >
                 {initials(profile.name)}
               </span>
             )}
             <div>
-              <p className="whitespace-nowrap font-display text-[0.8rem] font-extrabold leading-tight">
+              <p className="whitespace-nowrap font-display text-[0.8rem] font-bold leading-tight">
                 {profile.name}
               </p>
               <p className="text-[0.68rem] leading-tight text-[#5b6275]">{profile.roles[0]}</p>
@@ -246,7 +244,7 @@ export function Workbench({ onOpenResume }: { onOpenResume: () => void }) {
                 {profile.location.city} · IN
               </span>
               <span>
-                <span className="block whitespace-nowrap font-display text-lg font-extrabold">
+                <span className="block whitespace-nowrap font-display text-lg font-bold">
                   {profile.name}
                 </span>
                 <span className="block text-[0.7rem] text-[#8a93a8]">
@@ -260,7 +258,7 @@ export function Workbench({ onOpenResume }: { onOpenResume: () => void }) {
               className="absolute inset-0 flex flex-col justify-between rounded-lg bg-[#2ee6c5] p-4 text-[#05070f] shadow-lg [backface-visibility:hidden] [transform:rotateY(180deg)]"
             >
               <span className="font-mono text-[0.58rem] uppercase tracking-[0.2em]">email</span>
-              <span className="break-all font-display text-sm font-extrabold">{profile.email}</span>
+              <span className="break-all font-display text-sm font-bold">{profile.email}</span>
               <span className="flex gap-2">
                 <button
                   type="button"
@@ -307,7 +305,7 @@ export function Workbench({ onOpenResume }: { onOpenResume: () => void }) {
           <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-[#a8460e]">
             Form 04-B
           </p>
-          <p className="mt-1 font-display text-sm font-extrabold">{profile.contact.hireRequest}</p>
+          <p className="mt-1 font-display text-sm font-bold">{profile.contact.hireRequest}</p>
           <div className="mt-3 space-y-2" aria-hidden="true">
             <div className="h-px bg-[#d6d0c2]" />
             <div className="h-px bg-[#d6d0c2]" />
@@ -320,7 +318,7 @@ export function Workbench({ onOpenResume }: { onOpenResume: () => void }) {
             <motion.span
               initial={{ scale: 2.2, opacity: 0, rotate: -30 }}
               animate={{ scale: 1, opacity: 1, rotate: -14 }}
-              className="absolute right-3 top-6 rounded border-[3px] border-[#0a66c2] px-2 py-1 font-display text-sm font-extrabold uppercase text-[#0a66c2]"
+              className="absolute right-3 top-6 rounded border-[3px] border-[#0a66c2] px-2 py-1 font-display text-sm font-bold uppercase text-[#0a66c2]"
               aria-hidden="true"
             >
               Approved
@@ -339,7 +337,7 @@ export function Workbench({ onOpenResume }: { onOpenResume: () => void }) {
       >
         <div className="flex flex-col items-center">
           <div className="h-10 w-8 rounded-t-full bg-[#3a2a1a]" aria-hidden="true" />
-          <div className="grid h-16 w-24 place-items-center rounded-md bg-[#0a66c2] font-display text-lg font-extrabold text-[#ffffff] shadow-lg">
+          <div className="grid h-16 w-24 place-items-center rounded-md bg-[#0a66c2] font-display text-lg font-bold text-[#ffffff] shadow-lg">
             in
           </div>
           <button

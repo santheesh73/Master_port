@@ -33,7 +33,7 @@ function MilestoneBody({ m, i, n }: { m: Milestone; i: number; n: number }) {
           {String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
         </span>
       </div>
-      <h3 className="mt-4 font-display text-[clamp(1.5rem,2.6vw,2.4rem)] font-extrabold leading-tight text-ink">
+      <h3 className="mt-4 font-display text-[clamp(1.5rem,2.6vw,2.4rem)] font-bold leading-tight text-ink">
         {m.title}
       </h3>
       <p className="mt-2 max-w-xl text-muted">{m.line}</p>

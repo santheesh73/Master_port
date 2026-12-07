@@ -52,7 +52,7 @@ export function Stats() {
             <span className="font-mono text-[0.68rem] text-muted" aria-hidden="true">
               0{i + 1}
             </span>
-            <p className="font-display text-[clamp(4rem,9vw,8rem)] font-extrabold leading-[0.85] tracking-tight text-ink">
+            <p className="font-display text-[clamp(4rem,9vw,8rem)] font-bold leading-[0.85] tracking-tight text-ink">
               <span className="sr-only">{s.value}</span>
               <span aria-hidden="true">
                 <CountUp to={s.value} run={seen} />

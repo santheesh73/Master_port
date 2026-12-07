@@ -31,8 +31,8 @@ export default {
     extend: {
       fontSize: {
         hero: ['clamp(2.5rem, 7.4vw, 8.5rem)', { lineHeight: '0.9', letterSpacing: '-0.04em' }],
-        h2: ['clamp(2.25rem, 5.2vw, 4.75rem)', { lineHeight: '0.98', letterSpacing: '-0.03em' }],
-        h3: ['clamp(1.6rem, 3vw, 2.6rem)', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
+        h2: ['clamp(2.1rem, 4.6vw, 4.25rem)', { lineHeight: '1', letterSpacing: '-0.035em' }],
+        h3: ['clamp(1.5rem, 2.5vw, 2.25rem)', { lineHeight: '1.08', letterSpacing: '-0.025em' }],
         lead: ['clamp(1.1rem, 1.6vw, 1.4rem)', { lineHeight: '1.5' }],
       },
       borderRadius: { card: '22px' },

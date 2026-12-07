@@ -16,14 +16,17 @@ export function scrollToId(id: string, opts: { immediate?: boolean } = {}) {
     // Lazy sections above the target can still grow the page mid-flight, so when the scroll
     // completes, re-aim until the target really sits at the top (bounded retries).
     const l = lenis;
+    // honour CSS scroll-margin-top so headings clear the fixed top bar
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
     const go = (tries: number, first: boolean) =>
       l.scrollTo(el, {
-        offset: 0,
+        offset: -margin,
         duration: opts.immediate ? 0 : first ? 1.4 : 0.6,
         immediate: opts.immediate,
         force: true,
         onComplete: () => {
-          if (tries > 0 && Math.abs(el.getBoundingClientRect().top) > 4) go(tries - 1, false);
+          if (tries > 0 && Math.abs(el.getBoundingClientRect().top - margin) > 4)
+            go(tries - 1, false);
         },
       });
     go(3, true);

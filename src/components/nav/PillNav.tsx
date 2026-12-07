@@ -23,18 +23,19 @@ export function PillNav() {
   const time = useIST();
   const [hidden, setHidden] = useState(false);
 
-  // hide on fast scroll down, show on any scroll up
+  // hide while scrolling down, show on any scroll up and near the end of the page
   useEffect(() => {
     let lastY = window.scrollY;
-    let lastT = performance.now();
+    let travel = 0;
     const onScroll = () => {
       const y = window.scrollY;
-      const t = performance.now();
-      const v = (y - lastY) / Math.max(1, t - lastT); // px per ms
-      if (v > 1.6 && y > 400) setHidden(true);
-      else if (v < -0.05) setHidden(false);
+      const dy = y - lastY;
       lastY = y;
-      lastT = t;
+      if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+      travel += dy;
+      const nearEnd = y + window.innerHeight > document.documentElement.scrollHeight - 160;
+      if (y < 300 || nearEnd || travel < -6) setHidden(false);
+      else if (travel > 24) setHidden(true);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -43,6 +44,7 @@ export function PillNav() {
   return (
     <motion.nav
       aria-label="Primary"
+      data-hidden={hidden ? '1' : undefined}
       initial={false}
       animate={{ y: hidden ? 120 : 0, opacity: hidden ? 0 : 1 }}
       transition={{ type: 'spring', stiffness: 260, damping: 30 }}

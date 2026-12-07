@@ -13,18 +13,19 @@
   --ember-ink: 255 138 61;
   --on-accent: 5 7 15;
   --grain-opacity: 0.07;
+  --nav-h: 4rem;
   --vignette: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.55) 100%);
   color-scheme: dark;
 }
 
 [data-theme='light'] {
   --bg: 244 241 234; /* #F4F1EA */
-  --surface: 255 255 255;
-  --raised: 236 232 222;
+  --surface: 255 253 248;
+  --raised: 232 226 212;
   --ink: 14 18 34; /* #0E1222 */
-  --muted: 91 98 117; /* #5B6275 */
-  --line: 214 208 194;
-  --accent: 15 143 126; /* #0F8F7E (fills, strokes) */
+  --muted: 72 79 98; /* #484F62 — 7:1 on paper */
+  --line: 188 179 160; /* defined card borders and rules */
+  --accent: 12 122 107; /* #0C7A6B — passes AA as text and as a 3:1 UI colour on paper */
   --accent-ink: 10 108 95; /* #0A6C5F — AA on paper for small text */
   --ember: 224 100 30; /* #E0641E */
   --ember-ink: 168 70 14; /* #A8460E — AA on paper */

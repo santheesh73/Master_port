@@ -17,6 +17,12 @@
   .lenis.lenis-smooth {
     scroll-behavior: auto !important;
   }
+  /* anchor jumps land below the fixed top bar */
+  main section[id],
+  main article[id],
+  footer {
+    scroll-margin-top: 5.5rem;
+  }
   body {
     @apply font-body;
     min-height: 100vh;
@@ -132,4 +138,23 @@
   margin-left: 1px;
   animation: blink 1s steps(1) infinite;
   color: rgb(var(--accent));
+}
+
+@keyframes sig-reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* the handwritten signature, drawn top to bottom like a pen stroke */
+.sig-mark {
+  background-color: currentColor;
+  -webkit-mask: url('/signature.svg') center / contain no-repeat;
+  mask: url('/signature.svg') center / contain no-repeat;
+  aspect-ratio: 285 / 885;
+}
+.sig-mark[data-draw] {
+  animation: sig-reveal 0.9s cubic-bezier(0.6, 0.1, 0.2, 1) both;
 }

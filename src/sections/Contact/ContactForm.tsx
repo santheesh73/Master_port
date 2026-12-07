@@ -80,7 +80,7 @@ export function ContactForm() {
       aria-labelledby="form-title"
     >
       <div className="flex items-center justify-between">
-        <h3 id="form-title" className="font-display text-xl font-extrabold text-ink">
+        <h3 id="form-title" className="font-display text-xl font-bold text-ink">
           Or leave a message
         </h3>
         <span className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted">

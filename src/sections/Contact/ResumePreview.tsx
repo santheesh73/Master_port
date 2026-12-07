@@ -6,7 +6,7 @@ export function ResumePreview({ onClose }: { onClose: () => void }) {
     <div className="rounded-card bg-[#fffdf8] p-6 text-[#0e1222] shadow-2xl md:p-10">
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#d6d0c2] pb-5">
         <div>
-          <h2 className="font-display text-3xl font-extrabold">{profile.name}</h2>
+          <h2 className="font-display text-3xl font-bold">{profile.name}</h2>
           <p className="mt-1 text-sm text-[#5b6275]">{profile.headline}</p>
         </div>
         <div className="text-right font-mono text-[0.72rem] leading-relaxed text-[#5b6275]">

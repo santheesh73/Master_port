@@ -52,7 +52,7 @@ export function LabCard({ item, index, total }: { item: LabItem; index: number; 
           </span>
         )}
       </div>
-      <h3 className="font-display text-2xl font-extrabold text-ink">{item.name}</h3>
+      <h3 className="font-display text-2xl font-bold text-ink">{item.name}</h3>
       <p className="text-sm leading-relaxed text-muted">{item.oneLiner}</p>
       <ul className="flex flex-wrap gap-1.5" aria-label="Tags">
         {item.tags.map((t) => (

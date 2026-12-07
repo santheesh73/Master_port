@@ -7,7 +7,7 @@ export function Skills() {
       <div className="grid gap-10 border-t border-line pt-12 lg:grid-cols-[1fr_3fr]">
         <div>
           <p className="eyebrow">{s.eyebrow}</p>
-          <h2 id="skills-title" className="mt-4 font-display text-h3 font-extrabold text-ink">
+          <h2 id="skills-title" className="mt-4 font-display text-h3 font-bold text-ink">
             {s.heading}{' '}
             <span className="font-serif font-normal italic text-accent-ink">{s.accentWord}</span>
           </h2>

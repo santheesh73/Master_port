@@ -58,7 +58,7 @@ export const ProjectCard = forwardRef<
             </p>
             <h3
               id={`project-${p.id}-title`}
-              className="mt-2 font-display text-h3 font-extrabold text-ink"
+              className="mt-2 font-display text-h3 font-bold text-ink"
             >
               {p.title}
             </h3>
