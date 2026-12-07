@@ -12,6 +12,38 @@ import { Skills } from '@/sections/Skills/Skills';
 // A PCB-style trace: horizontal runs joined by 45° bends.
 const TRACE =
   'M20 150 H170 L210 110 H360 L400 150 H520 L560 190 H700 L740 150 H860 L900 110 H1020 L1060 150 H1180';
+// bend points (for vias) and decorative side branches, each ending in a via or a pad
+const BENDS: [number, number][] = [
+  [170, 150],
+  [210, 110],
+  [360, 110],
+  [400, 150],
+  [520, 150],
+  [560, 190],
+  [700, 190],
+  [740, 150],
+  [860, 150],
+  [900, 110],
+  [1020, 110],
+  [1060, 150],
+];
+const BRANCHES = [
+  'M290 110 V70 L310 50 H350',
+  'M290 110 V150 L270 170 V215',
+  'M630 190 V235 L650 255 H700',
+  'M800 150 V100 L820 80 H880',
+  'M960 110 V60',
+  'M1120 150 V200 L1140 220',
+];
+const BRANCH_ENDS: [number, number][] = [
+  [350, 50],
+  [270, 215],
+  [700, 255],
+  [880, 80],
+  [960, 60],
+  [1140, 220],
+];
+const TAIL = 140; // px of glowing tail behind the signal
 
 function Chip({ type }: { type: Milestone['type'] }) {
   const ember = type === 'HACKATHON' || type === 'NEXT';
@@ -86,94 +118,192 @@ function Pinned() {
     return () => st.kill();
   }, []);
 
-  const signal = path.current ? path.current.getPointAtLength(p * len) : { x: 20, y: 150 };
+  const head = p * len;
+  const signal = path.current ? path.current.getPointAtLength(head) : { x: 20, y: 150 };
   const active = Math.min(n - 1, Math.round(p * (n - 1)));
   const m = journey[active]!;
 
   return (
-    <div ref={section} style={{ height: `${n * 60 + 100}vh` }} className="relative">
-      <div className="sticky top-0 flex h-[100svh] flex-col justify-center px-10">
+    // ≈ 40vh per stop + 60vh
+    <div ref={section} style={{ height: `${n * 40 + 60}vh` }} className="relative">
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-center px-10 pb-24 pt-24">
         <div className="mx-auto w-full max-w-7xl">
-          <svg viewBox="0 0 1200 300" className="w-full overflow-visible" aria-hidden="true">
-            <path d={TRACE} fill="none" stroke="rgb(var(--line))" strokeWidth="3" />
+          <svg viewBox="0 0 1200 270" className="w-full overflow-visible" aria-hidden="true">
+            <defs>
+              <filter id="pcb-glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="4" />
+              </filter>
+            </defs>
+            {/* decorative side branches + their end vias */}
+            {BRANCHES.map((d, i) => (
+              <path
+                key={i}
+                d={d}
+                fill="none"
+                stroke="rgb(var(--line))"
+                strokeWidth="4"
+                strokeLinejoin="round"
+              />
+            ))}
+            {BRANCH_ENDS.map(([x, y], i) => (
+              <circle
+                key={i}
+                cx={x}
+                cy={y}
+                r="6"
+                fill="rgb(var(--bg))"
+                stroke="rgb(var(--line))"
+                strokeWidth="3"
+              />
+            ))}
+            {/* main trace: copper underlay + lit overlay */}
+            <path
+              d={TRACE}
+              fill="none"
+              stroke="rgb(var(--line))"
+              strokeWidth="7"
+              strokeLinejoin="round"
+            />
             <path
               ref={path}
               d={TRACE}
               fill="none"
               stroke="rgb(var(--accent))"
-              strokeWidth="3"
+              strokeWidth="5"
+              strokeLinejoin="round"
               strokeDasharray={len}
               strokeDashoffset={len * (1 - p)}
             />
-            {/* via pads */}
-            {nodes.map((pt, i) => {
-              const on = p * (n - 1) >= i - 0.02;
+            {/* vias at every bend */}
+            {BENDS.map(([x, y], i) => {
+              const lit = path.current ? i / BENDS.length <= p : false;
               return (
                 <g key={i}>
                   <circle
-                    cx={pt.x}
-                    cy={pt.y}
-                    r={i === active ? 13 : 9}
+                    cx={x}
+                    cy={y}
+                    r="5.5"
                     fill="rgb(var(--bg))"
-                    stroke={on ? 'rgb(var(--accent))' : 'rgb(var(--line))'}
-                    strokeWidth="3"
-                    style={{ transition: 'all .3s' }}
+                    stroke={lit ? 'rgb(var(--accent))' : 'rgb(var(--line))'}
+                    strokeWidth="2.5"
                   />
                   <circle
-                    cx={pt.x}
-                    cy={pt.y}
-                    r={4}
+                    cx={x}
+                    cy={y}
+                    r="1.8"
+                    fill={lit ? 'rgb(var(--accent))' : 'rgb(var(--line))'}
+                  />
+                </g>
+              );
+            })}
+            {/* chip-like pads at each stop */}
+            {nodes.map((pt, i) => {
+              const on = p * (n - 1) >= i - 0.02;
+              const cur = i === active;
+              const w = cur ? 44 : 34;
+              return (
+                <g key={i} style={{ transition: 'all .3s' }}>
+                  {[-1, 1].map((side) =>
+                    [-0.5, 0, 0.5].map((k) => (
+                      <rect
+                        key={`${side}${k}`}
+                        x={pt.x + k * (w * 0.55) - 2.5}
+                        y={pt.y + side * (w / 2 + 2) - (side < 0 ? 7 : 0)}
+                        width="5"
+                        height="7"
+                        rx="1"
+                        fill={on ? 'rgb(var(--accent))' : 'rgb(var(--line))'}
+                      />
+                    )),
+                  )}
+                  <rect
+                    x={pt.x - w / 2}
+                    y={pt.y - w / 2}
+                    width={w}
+                    height={w}
+                    rx="6"
+                    fill="rgb(var(--surface))"
+                    stroke={on ? 'rgb(var(--accent))' : 'rgb(var(--line))'}
+                    strokeWidth="3"
+                  />
+                  <circle
+                    cx={pt.x - w / 2 + 7}
+                    cy={pt.y - w / 2 + 7}
+                    r="2"
                     fill={on ? 'rgb(var(--accent))' : 'rgb(var(--line))'}
                   />
                   <text
                     x={pt.x}
-                    y={pt.y + (i % 2 ? -30 : 42)}
+                    y={pt.y + 4}
                     textAnchor="middle"
-                    className="fill-muted font-mono"
+                    className="font-mono"
+                    fontSize="11"
+                    fill={on ? 'rgb(var(--ink))' : 'rgb(var(--muted))'}
+                  >
+                    {String(i + 1).padStart(2, '0')}
+                  </text>
+                  <text
+                    x={pt.x}
+                    y={pt.y + (i % 2 ? -42 : 52)}
+                    textAnchor="middle"
+                    className="font-mono"
                     fontSize="13"
+                    fill="rgb(var(--muted))"
                   >
                     {journey[i]!.when}
                   </text>
                 </g>
               );
             })}
-            <circle cx={signal.x} cy={signal.y} r="16" fill="rgb(var(--accent))" opacity="0.18" />
-            <circle
-              cx={signal.x}
-              cy={signal.y}
-              r="6"
-              fill="rgb(var(--accent))"
-              style={{ filter: 'drop-shadow(0 0 8px rgb(var(--accent)))' }}
+            {/* travelling signal with a short glowing tail */}
+            <path
+              d={TRACE}
+              fill="none"
+              stroke="rgb(var(--accent))"
+              strokeWidth="9"
+              strokeLinecap="round"
+              strokeDasharray={`${Math.min(TAIL, head)} ${len * 2}`}
+              strokeDashoffset={-Math.max(0, head - TAIL)}
+              filter="url(#pcb-glow)"
+              opacity="0.9"
             />
+            <circle cx={signal.x} cy={signal.y} r="16" fill="rgb(var(--accent))" opacity="0.2" />
+            <circle cx={signal.x} cy={signal.y} r="6" fill="rgb(var(--accent))" />
           </svg>
 
           <div
-            className="mt-10 grid min-h-[16rem] items-start gap-8 md:grid-cols-[1.1fr_1fr]"
+            className="mt-8 grid items-start gap-10 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]"
             aria-live="polite"
           >
-            <AnimatePresence mode="wait">
-              <motion.p
-                key={`y-${active}`}
-                initial={{ opacity: 0, filter: 'blur(14px)', skewX: -10, y: 20 }}
-                animate={{ opacity: 1, filter: 'blur(0px)', skewX: 0, y: 0 }}
-                exit={{ opacity: 0, filter: 'blur(14px)', skewX: 10, y: -20 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className={`font-display text-[clamp(4rem,10vw,9.5rem)] font-extrabold leading-[0.85] tracking-tight ${yearGradient}`}
-              >
-                {m.when}
-              </motion.p>
-            </AnimatePresence>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`b-${active}`}
-                initial={{ opacity: 0, x: 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -24 }}
-                transition={{ duration: 0.35 }}
-              >
-                <MilestoneBody m={m} i={active} n={n} />
-              </motion.div>
-            </AnimatePresence>
+            {/* the year lives in its own clipped box and crossfades: never overlaps the heading */}
+            <div className="relative h-[clamp(2.8rem,4.2vw,4.6rem)] overflow-hidden">
+              <AnimatePresence initial={false}>
+                <motion.p
+                  key={`y-${active}`}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  className={`absolute inset-x-0 top-0 whitespace-nowrap font-display text-[clamp(2.4rem,3.6vw,4rem)] font-extrabold leading-[1.05] tracking-tight ${yearGradient}`}
+                >
+                  {m.when}
+                </motion.p>
+              </AnimatePresence>
+            </div>
+            <div className="relative min-h-[13rem]">
+              <AnimatePresence initial={false}>
+                <motion.div
+                  key={`b-${active}`}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.35 }}
+                  className="absolute inset-x-0 top-0"
+                >
+                  <MilestoneBody m={m} i={active} n={n} />
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
         </div>
       </div>
@@ -190,7 +320,7 @@ function Vertical() {
         className="absolute bottom-4 left-[2.15rem] top-4 w-[3px] bg-[linear-gradient(rgb(var(--accent)),rgb(var(--ember)))] opacity-70"
       />
       {journey.map((m, i) => (
-        <li key={i} className="relative pb-14 pl-14">
+        <li key={i} className="relative pb-10 pl-14">
           <span
             aria-hidden="true"
             className="absolute left-[1.45rem] top-2 grid h-6 w-6 place-items-center rounded-full border-[3px] border-accent bg-bg"
@@ -198,11 +328,11 @@ function Vertical() {
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           </span>
           <p
-            className={`font-display text-[clamp(2.6rem,12vw,4.5rem)] font-extrabold leading-none tracking-tight ${yearGradient}`}
+            className={`font-display text-[clamp(2.2rem,10vw,3.6rem)] font-extrabold leading-none tracking-tight ${yearGradient}`}
           >
             {m.when}
           </p>
-          <div className="mt-4">
+          <div className="mt-3">
             <MilestoneBody m={m} i={i} n={n} />
           </div>
         </li>

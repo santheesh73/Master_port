@@ -108,10 +108,17 @@ export const skillGroupSchema = z.object({
 });
 
 export const statSchema = z.object({
+  /** small label above the number: which project / where it was measured */
+  label: text,
   value: z.number().int().nonnegative(),
   suffix: z.string().optional(),
-  caption: text,
-  detail: text,
+  /** one line: what the number means */
+  meaning: text,
+  /** where to read more: an in-page anchor such as #project-kural */
+  href: z.string().startsWith('#'),
+  linkLabel: text,
+  /** where the number comes from (repo doc), for the record */
+  source: text,
 });
 
 export const terminalSchema = z.object({

@@ -7,7 +7,7 @@ import { CommandPalette } from '@/components/palette/CommandPalette';
 import { Toasts } from '@/components/ui/Toasts';
 import { Loader } from '@/components/loader/Loader';
 import { EasterEgg } from '@/components/ui/EasterEgg';
-import { Hero } from '@/sections/Hero/Hero';
+import { Hero, useHeroMode } from '@/sections/Hero/Hero';
 import { Stats } from '@/sections/Stats/Stats';
 import { Work } from '@/sections/Work/Work';
 import { Contact } from '@/sections/Contact/Contact';
@@ -27,6 +27,7 @@ export function HomePage() {
   const reduced = useReducedMotion();
   const theme = useUI((s) => s.theme);
   const sceneReady = useUI((s) => s.sceneReady);
+  const { statsInHero } = useHeroMode();
   useLenis(!reduced);
   useActiveSection();
   useEffect(() => {
@@ -49,7 +50,7 @@ export function HomePage() {
       <TopBar />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <Stats />
+        {!statsInHero && <Stats />}
         <Work />
         <Suspense fallback={<div className="min-h-screen" />}>
           <Lab />

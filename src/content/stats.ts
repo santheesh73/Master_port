@@ -1,13 +1,42 @@
 import type { Stat } from './types';
 
+/**
+ * Proof, not counters: each number is an outcome measured in the project's own repo docs.
+ * Ordered so the row never reads as a countdown.
+ */
 export const stats: Stat[] = [
   {
-    value: 4,
-    caption: 'AI products in active build',
-    detail: 'Kural · ClaimPilot · CodeSentra · Pulse',
+    label: 'ClaimPilot · rubric eval',
+    value: 98,
+    suffix: '%',
+    meaning: '59 of 60 verdicts correct over three passes of 20 denial cases.',
+    href: '#project-claimpilot',
+    linkLabel: 'How the verdict is decided',
+    source: 'Agentic-AI-hack-ClaimPilot/README.md — one model, one day, stand-in policy',
   },
-  // TODO(santheesh): confirm 3 (Sep + Oct entries found on GitHub; August entry not found).
-  { value: 3, caption: 'Solo HackerRank Orchestrate entries', detail: 'Aug – Oct 2026' },
-  { value: 2, caption: 'Languages my voice agent speaks', detail: 'Tamil + English' },
-  { value: 1, caption: 'Open-source skill for AI coding agents', detail: 'CraftLyst' },
+  {
+    label: 'Kural · dialect safety eval',
+    value: 0,
+    meaning: 'reads planned as writes, across 200 Tamil-dialect utterances.',
+    href: '#project-kural',
+    linkLabel: 'Why writes need your voice',
+    source: 'Kural-version1/docs/evals.md — keyword planner, transcripts only',
+  },
+  {
+    label: 'Pulse · test suite',
+    value: 694,
+    meaning: 'backend tests at 95% statement and branch coverage.',
+    href: '#project-pulse',
+    linkLabel: 'The guarantees they pin',
+    source: 'PagerDuty/docs/AUDIT.md',
+  },
+  {
+    // TODO(santheesh): confirm 3 (Sep + Oct entries found on GitHub; August entry not found).
+    label: 'HackerRank Orchestrate',
+    value: 3,
+    meaning: 'solo 24-hour entries, Aug–Oct 2026.',
+    href: '#lab',
+    linkLabel: 'See them in the Lab',
+    source: 'Lab: Buy or Wait (Sep), GHOSTTRACE (Oct)',
+  },
 ];

@@ -11,11 +11,21 @@ import { setHeroFrame } from '@/scene/hooks/sceneState';
 import { HeroStill } from './HeroStill';
 import { SceneControls } from './SceneControls';
 import { SceneLabel } from './SceneLabel';
+import { StatsGrid, statsSummary } from '@/sections/Stats/Stats';
 
 const LabScene = lazy(() => import('@/scene/LabScene'));
 
 const SCENE_LABEL =
   'Interactive 3D lab: a command desk with a curved terminal, a robot arm, a server tower, a theme lever and floating project panels. Use the scene controls to interact with it.';
+
+/** Pinned 3D hero (≥ 768 px, WebGL, motion OK): its last frame carries the stats. */
+export function useHeroMode() {
+  const reduced = useReducedMotion();
+  const [webgl] = useState(hasWebGL);
+  const tablet = useMediaQuery('(min-width: 768px)');
+  const use3D = webgl && !reduced;
+  return { use3D, tablet, statsInHero: use3D && tablet };
+}
 
 /** The copy block. `nameRef` lets the layout measure the widest line (the name). */
 const HeroCopy = forwardRef<HTMLDivElement, { nameRef?: React.Ref<HTMLSpanElement> }>(
@@ -169,6 +179,8 @@ function PinnedHero({ use3D, lite }: { use3D: boolean; lite: boolean }) {
   const name = useRef<HTMLSpanElement>(null);
   const hints = useRef<HTMLDivElement>(null);
   const dissolve = useRef<HTMLDivElement>(null);
+  const statsRef = useRef<HTMLDivElement>(null);
+  const [statsRun, setStatsRun] = useState(false);
   const onScreen = useOnScreen(section);
 
   // tell the camera rig where the copy is, so the set frames itself to the right of it
@@ -204,12 +216,25 @@ function PinnedHero({ use3D, lite }: { use3D: boolean; lite: boolean }) {
           start: 'top top',
           end: 'bottom bottom',
           scrub: true,
-          onUpdate: (st) => useUI.setState({ heroProgress: st.progress }),
+          onUpdate: (st) => {
+            useUI.setState({ heroProgress: st.progress });
+            // the stats start counting as the dissolve finishes
+            if (st.progress > 0.9) setStatsRun(true);
+          },
         },
       });
-      tl.to(copyWrap.current, { yPercent: -18, opacity: 0, filter: 'blur(8px)', duration: 0.33 }, 0)
-        .to(hints.current, { opacity: 0, duration: 0.15 }, 0)
-        .fromTo(dissolve.current, { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.88);
+      // the copy clears early; the terminal fills the frame at ~0.8 and its last frame
+      // (same colour, same grid) cross-dissolves into the Stats band below — no empty frame
+      tl.to(copyWrap.current, { yPercent: -18, opacity: 0, filter: 'blur(8px)', duration: 0.3 }, 0)
+        .to(hints.current, { opacity: 0, duration: 0.12 }, 0)
+        .fromTo(dissolve.current, { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.74)
+        .fromTo(
+          statsRef.current,
+          { autoAlpha: 0, y: 24 },
+          { autoAlpha: 1, y: 0, duration: 0.1 },
+          0.82,
+        )
+        .set({}, {}, 1);
     }, section);
     return () => {
       ctx.revert();
@@ -227,7 +252,7 @@ function PinnedHero({ use3D, lite }: { use3D: boolean; lite: boolean }) {
       id="home"
       data-nav="home"
       aria-label="Introduction"
-      className={use3D ? 'relative h-[350vh]' : 'relative h-[100svh] min-h-[640px]'}
+      className={use3D ? 'relative h-[220vh]' : 'relative h-[100svh] min-h-[640px]'}
     >
       <div ref={stage} className="sticky top-0 h-[100svh] min-h-[560px] overflow-hidden">
         <div className="absolute inset-0" role="img" aria-label={SCENE_LABEL}>
@@ -272,19 +297,26 @@ function PinnedHero({ use3D, lite }: { use3D: boolean; lite: boolean }) {
         <div
           ref={dissolve}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-bg opacity-0"
+          className="terminal-band pointer-events-none absolute inset-0 opacity-0"
         />
+        {use3D && (
+          <div
+            ref={statsRef}
+            data-theme="dark"
+            data-hero-stats
+            className="invisible absolute inset-0 flex items-center px-10 pb-16 pt-24 text-ink opacity-0 lg:px-16"
+          >
+            <StatsGrid run={statsRun} />
+          </div>
+        )}
       </div>
     </section>
   );
 }
 
 export function Hero() {
-  const reduced = useReducedMotion();
-  const [webgl] = useState(hasWebGL);
+  const { use3D, tablet, statsInHero } = useHeroMode();
   const [lite] = useState(isLowPower);
-  const tablet = useMediaQuery('(min-width: 768px)');
-  const use3D = webgl && !reduced;
   const setReady = useUI((s) => s.setSceneReady);
   const terminalLines = useUI((s) => s.terminalLines);
 
@@ -296,6 +328,7 @@ export function Hero() {
   return (
     <>
       {tablet ? <PinnedHero use3D={use3D} lite={lite} /> : <MobileHero use3D={use3D} />}
+      {statsInHero && <p className="sr-only">{statsSummary()}</p>}
       {/* screen-reader mirror of the terminal */}
       <div className="sr-only" aria-live="polite">
         {terminalLines.join('\n')}

@@ -8,7 +8,7 @@ import { useUI } from '@/store/ui';
 describe('components', () => {
   it('Stats renders every stat from content', () => {
     render(<Stats />);
-    for (const s of stats) expect(screen.getByText(s.caption)).toBeInTheDocument();
+    for (const s of stats) expect(screen.getByText(s.label)).toBeInTheDocument();
   });
   it('LinkList never renders TODO placeholders as links', () => {
     render(

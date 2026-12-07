@@ -10,6 +10,8 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 
 const look = new THREE.Vector3();
 const pos = new THREE.Vector3();
 const probe = new THREE.PerspectiveCamera();
+/** Centre of the code block on the terminal (canvas ≈ x 715 / 2048, y 300 / 820). */
+const CODE = { x: (715 / 2048 - 0.5) * SCREEN.w, y: SCREEN.y + (0.5 - 300 / 820) * SCREEN.h };
 
 /**
  * Scroll-scrubbed camera: wide shot → push toward the monitor → through the screen.
@@ -29,14 +31,14 @@ export function CameraRig({ mobile }: { mobile: boolean }) {
           ? [
               new THREE.Vector3(1.6, 2.2, 5.0),
               new THREE.Vector3(0.5, 1.6, 2.4),
-              new THREE.Vector3(0.05, 1.28, 0.9),
-              new THREE.Vector3(0, SCREEN.y, SCREEN.z + 0.26),
+              new THREE.Vector3(-0.1, 1.3, 0.9),
+              new THREE.Vector3(CODE.x, CODE.y, SCREEN.z + 1.05),
             ]
           : [
               new THREE.Vector3(2.1, 2.0, 3.9),
               new THREE.Vector3(0.9, 1.6, 2.2),
-              new THREE.Vector3(0.1, 1.3, 0.8),
-              new THREE.Vector3(0, SCREEN.y, SCREEN.z + 0.3),
+              new THREE.Vector3(0.0, 1.32, 0.8),
+              new THREE.Vector3(CODE.x, CODE.y, SCREEN.z + 0.95),
             ],
         false,
         'centripetal',
@@ -48,8 +50,8 @@ export function CameraRig({ mobile }: { mobile: boolean }) {
       new THREE.CatmullRomCurve3([
         new THREE.Vector3(0.1, 1.15, -0.35),
         new THREE.Vector3(0, 1.18, -0.38),
-        new THREE.Vector3(0, SCREEN.y, -0.4),
-        new THREE.Vector3(0, SCREEN.y, -0.5),
+        new THREE.Vector3(CODE.x * 0.6, CODE.y, -0.4),
+        new THREE.Vector3(CODE.x, CODE.y, -0.5),
       ]),
     [],
   );
@@ -76,7 +78,8 @@ export function CameraRig({ mobile }: { mobile: boolean }) {
       });
     }
 
-    const p = ease(THREE.MathUtils.clamp(useUI.getState().heroProgress, 0, 1));
+    // the move completes at 80% of the pin (terminal fills the frame), then holds for the dissolve
+    const p = ease(THREE.MathUtils.clamp(useUI.getState().heroProgress / 0.8, 0, 1));
     path.getPoint(p, pos);
     targets.getPoint(p, look);
     // pointer parallax fades out as we fly in

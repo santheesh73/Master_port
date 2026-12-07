@@ -170,3 +170,16 @@
 .animate-chevron {
   animation: chevron 1.6s ease-in-out infinite;
 }
+
+/* The terminal's last frame: the hero dissolves into this, and the Stats band wears it. */
+.terminal-band {
+  background-color: #060a16;
+  background-image:
+    repeating-linear-gradient(0deg, rgb(46 230 197 / 0.025) 0 1px, transparent 1px 4px),
+    linear-gradient(rgb(46 230 197 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(46 230 197 / 0.05) 1px, transparent 1px);
+  background-size:
+    auto,
+    48px 48px,
+    48px 48px;
+}
