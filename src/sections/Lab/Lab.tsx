@@ -7,6 +7,7 @@ import { play } from '@/lib/sound';
 export function Lab() {
   const track = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
+  const [current, setCurrent] = useState(0);
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
 
   const onScroll = useCallback(() => {
@@ -14,6 +15,9 @@ export function Lab() {
     if (!el) return;
     const max = el.scrollWidth - el.clientWidth;
     setProgress(max > 0 ? el.scrollLeft / max : 0);
+    const card = el.querySelector('article');
+    const step = (card?.clientWidth ?? 360) + 20;
+    setCurrent(max - el.scrollLeft < 4 ? lab.length - 1 : Math.round(el.scrollLeft / step));
   }, []);
   useEffect(onScroll, [onScroll]);
 
@@ -42,7 +46,10 @@ export function Lab() {
             accentWord={s.accentWord}
             intro={s.intro}
           />
-          <div className="flex gap-2">
+          <div className="flex items-center gap-2">
+            <p className="mr-2 font-mono text-[0.78rem] tabular-nums text-muted" aria-live="polite">
+              <span className="text-ink">{current + 1}</span> / {lab.length}
+            </p>
             <button
               type="button"
               onClick={() => step(-1)}
@@ -99,7 +106,7 @@ export function Lab() {
         onClickCapture={(e) => {
           if (drag.current?.moved) e.preventDefault();
         }}
-        className="mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-5 pb-6 [scrollbar-width:none] md:px-10 lg:pl-[max(2.5rem,calc((100vw-80rem)/2))] [&::-webkit-scrollbar]:hidden"
+        className="lab-fade mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-5 pb-6 [scrollbar-width:none] md:px-10 lg:pl-[max(2.5rem,calc((100vw-80rem)/2))] [&::-webkit-scrollbar]:hidden"
       >
         {lab.map((item, i) => (
           <LabCard key={item.id} item={item} index={i} total={lab.length} />

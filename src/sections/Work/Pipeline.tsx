@@ -6,11 +6,14 @@ export function Pipeline({
   lit,
   hue,
   delay = 0,
+  active = false,
 }: {
   pipeline: P;
   lit: boolean;
   hue: 'accent' | 'ember';
   delay?: number;
+  /** while true a small packet loops down the nodes (paused otherwise and under reduced motion) */
+  active?: boolean;
 }) {
   const c = hue === 'ember' ? 'ember' : 'accent';
   return (
@@ -24,6 +27,21 @@ export function Pipeline({
         className="relative space-y-2.5"
         aria-label={`Pipeline: ${pipeline.nodes.join(' then ')}`}
       >
+        {lit && (
+          <span
+            aria-hidden="true"
+            data-packet
+            className="pointer-events-none absolute bottom-3 left-[8px] top-3 w-[7px] motion-reduce:hidden"
+          >
+            <span
+              className={`packet absolute left-0 h-[7px] w-[7px] rounded-full ${c === 'ember' ? 'bg-ember shadow-[0_0_10px_2px_rgb(var(--ember))]' : 'bg-accent shadow-[0_0_10px_2px_rgb(var(--accent))]'}`}
+              style={{
+                animationPlayState: active ? 'running' : 'paused',
+                animationDelay: `${delay + pipeline.nodes.length * 180}ms`,
+              }}
+            />
+          </span>
+        )}
         {pipeline.nodes.map((n, i) => {
           const d = `${delay + i * 180}ms`;
           return (

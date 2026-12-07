@@ -7,7 +7,9 @@ export const projects: Project[] = [
     eyebrow: '01 · Voice AI · Accessibility',
     title: 'Websites that listen in Tamil.',
     summary:
-      'Ask “என் கரண்ட் பில் எவ்வளவு?” and hear the answer. Kural maps a spoken Tamil or English request to a compiled, signed browser skill, runs it in an isolated Chromium, and speaks the result back — and it never submits anything without your spoken confirmation, enforced with single-use tokens rather than trust in an LLM.',
+      'Ask “என் கரண்ட் பில் எவ்வளவு?” and hear the answer. Kural maps a spoken Tamil or English request to a compiled, signed browser skill and speaks the result back.',
+    detail:
+      'Each skill runs in an isolated Chromium, and Kural never submits anything without your spoken confirmation — enforced with single-use tokens rather than trust in an LLM.',
     status: 'Prototype',
     statusNote: 'v1 runs end to end against a local practice site; live skills are review drafts.',
     tags: ['Python', 'FastAPI', 'Celery', 'Playwright', 'PostgreSQL', 'Redis', 'PWA', 'TypeScript'],
@@ -16,6 +18,7 @@ export const projects: Project[] = [
         nodes: ['Tamil speech', 'STT', 'Intent + plan', 'Browser agent', 'Verify', 'Spoken reply'],
       },
     ],
+    pipelineCaption: 'Every write waits for your spoken confirmation.',
     howIBuiltIt: [
       'The planner only proposes {skill, slots}; a separate Guard holds the signing key, so a write step needs a single-use token bound to the exact confirmed values.',
       'Skills are deterministic Playwright workflows compiled per task and per site, not free-roaming LLM browsing — predictable for people who cannot see the screen.',
@@ -36,7 +39,9 @@ export const projects: Project[] = [
     eyebrow: '02 · Agentic AI · Health insurance',
     title: 'Fighting claim rejections with an agent.',
     summary:
-      'Claim rejections in India are opaque, and checking an insurer’s clause against eighty pages of policy wording is where most people give up. ClaimPilot reads the rejection, searches the policy, runs a six-check rubric, and drafts a cited appeal whose every quote is verified in code — then maps the real escalation path and deadlines.',
+      'Claim rejections in India are opaque, and checking an insurer’s clause against eighty pages of policy wording is where most people give up.',
+    detail:
+      'ClaimPilot reads the rejection, searches the policy, runs a six-check rubric, and drafts a cited appeal whose every quote is verified in code — then maps the real escalation path and deadlines.',
     status: 'Prototype',
     statusNote: 'Built for an agentic AI hackathon; no public deployment yet.',
     tags: ['Next.js', 'TypeScript', 'PostgreSQL FTS', 'Supabase', 'LLM agents', 'Vitest'],
@@ -45,6 +50,7 @@ export const projects: Project[] = [
         nodes: ['Denial letter', 'Parse', 'Policy match', 'Evidence', 'Appeal draft', 'Follow-up'],
       },
     ],
+    pipelineCaption: 'Every quote in the appeal is checked against the policy in code.',
     howIBuiltIt: [
       'The verdict (STRONG / ARGUABLE / WEAK) is decided by a plain, unit-tested function from the rubric’s answers — not by asking the model.',
       'A fuzzy quote matcher (not an LLM) checks every [cite:E#] against the literal policy text; a changed number or a flipped “not” fails, triggers a redraft, and is stripped if it still fails.',
@@ -65,7 +71,9 @@ export const projects: Project[] = [
     eyebrow: '03 · Developer tools · Code intelligence',
     title: 'A second opinion for any codebase.',
     summary:
-      'Two systems in one app. Scan reads a zip or a public repo and tells you what the project is, what is done, what is left and what is broken. Pulse checks a deployed URL — live, degraded or down — and whenever anything is wrong, hands you a ready-to-paste fix prompt traced back to the exact file and line.',
+      'Two systems in one app. Scan reads a zip or a public repo and tells you what the project is, what is done, what is left and what is broken.',
+    detail:
+      'Pulse checks a deployed URL — live, degraded or down — and whenever anything is wrong, hands you a ready-to-paste fix prompt traced back to the exact file and line.',
     status: 'In progress',
     tags: ['TypeScript', 'Node.js', 'pnpm + Turborepo', 'Docker sandbox', 'Workers', 'CLI'],
     pipelines: [
@@ -75,6 +83,7 @@ export const projects: Project[] = [
       },
       { label: 'S2 · Pulse', nodes: ['Live URL', 'Probe', 'Evidence', 'Fix prompt'] },
     ],
+    pipelineCaption: 'Scan explains a codebase; Pulse watches it live.',
     howIBuiltIt: [
       'Every sentence in a Scan report cites evidence; claims that cannot be verified are dropped rather than softened.',
       'Install, build and tests run inside a Docker sandbox, with SSRF protection on anything that fetches.',
@@ -95,11 +104,14 @@ export const projects: Project[] = [
     eyebrow: '04 · Platform · Incident response',
     title: 'When production breaks, the right person knows in seconds.',
     summary:
-      'An incident orchestration platform in the spirit of PagerDuty: alerts in, the right human paged exactly once, every action on the record. Alerting, on-call schedules, escalation policies and incident timelines — backed by written guarantees, each with the test that proves it.',
+      'An incident orchestration platform in the spirit of PagerDuty: alerts in, the right human paged exactly once, every action on the record.',
+    detail:
+      'Alerting, on-call schedules, escalation policies and incident timelines — backed by written guarantees, each with the test that proves it.',
     status: 'In progress',
     statusNote: 'Runs locally with Docker; demo deployment not live yet.',
     tags: ['Django', 'DRF', 'Celery', 'PostgreSQL', 'Redis', 'React', 'TypeScript'],
     pipelines: [{ nodes: ['Alert', 'Dedupe', 'Route', 'Escalate', 'Resolve', 'Postmortem'] }],
+    pipelineCaption: 'One alert in, the right human paged exactly once.',
     howIBuiltIt: [
       'Escalation timers live in Postgres (next_escalation_at), not in a Celery countdown — wipe Redis mid-incident and it still escalates.',
       'A partial unique index on (service, dedup_key) where not resolved turns eight concurrent identical alerts into one incident, with no lock dance.',

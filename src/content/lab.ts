@@ -12,14 +12,10 @@ export const lab: LabItem[] = [
     repo: 'santheesh73/CraftLyst',
     soloBuild: false,
     cover: {
-      kind: 'terminal',
-      lines: [
-        '$ craft lint ./app',
-        '✗ slop/centered-hero-three-cards',
-        '✗ slop/default-gradient-blob',
-        '✓ contract .craft/direction.md',
-        'no receipt, no claim.',
-      ],
+      kind: 'beforeAfter',
+      before: 'slop/centered-hero-three-cards',
+      after: 'contract .craft/direction.md ✓',
+      illustrative: true,
     },
   },
   {
@@ -33,12 +29,12 @@ export const lab: LabItem[] = [
     repo: 'santheesh73/Orchestrate-skill',
     soloBuild: false,
     cover: {
-      kind: 'code',
-      lines: [
-        'understand  → contract.md',
-        'build       → evidence first',
-        'measure     → before / after',
-        'verify      → selfcheck.json ✓',
+      kind: 'checklist',
+      items: [
+        { step: 'understand', detail: 'contract.md' },
+        { step: 'build', detail: 'evidence first' },
+        { step: 'measure', detail: 'before / after' },
+        { step: 'verify', detail: 'selfcheck.json' },
       ],
     },
   },
@@ -55,14 +51,14 @@ export const lab: LabItem[] = [
     repo: 'santheesh73/GhostData-Orchestrate-Oct-26',
     soloBuild: true,
     cover: {
-      kind: 'terminal',
-      lines: [
-        'ingest   ▸ csv · json · sql · logs · ocr',
-        'resolve  ▸ replay to audit_at',
-        'policy   ▸ deletion_rules.csv',
-        'emit     ▸ steps_json',
-        'model calls: 0',
+      kind: 'timeline',
+      events: [
+        { t: 'T0', label: 'record created' },
+        { t: 'T1', label: 'deletion requested' },
+        { t: 'T2', label: 'copy still in a log', ghost: true },
+        { t: 'audit_at', label: 'replayed → step emitted' },
       ],
+      illustrative: true,
     },
   },
   {
@@ -76,14 +72,10 @@ export const lab: LabItem[] = [
     repo: 'santheesh73/BUYorNOT-Hackerrank',
     soloBuild: true,
     cover: {
-      kind: 'code',
-      lines: [
-        'ask("Can I afford this laptop?")',
-        '  balance      ₹ —',
-        '  recurring    − rent, emi',
-        '  min_balance  hold',
-        '→ decision: WAIT',
-      ],
+      kind: 'chart',
+      points: [62, 58, 64, 70, 66, 61, 55, 57, 52, 49, 51, 46],
+      decision: 'WAIT',
+      illustrative: true,
     },
   },
   {
@@ -97,14 +89,13 @@ export const lab: LabItem[] = [
     repo: 'santheesh73/All-rounder-skill',
     soloBuild: false,
     cover: {
-      kind: 'terminal',
-      lines: [
-        'checks:',
-        '  unit        PASSED',
-        '  e2e         NOT RUN',
-        '  migration   PASSED',
-        'claim only what ran.',
+      kind: 'repoStats',
+      stats: [
+        { value: '16', label: 'playbooks' },
+        { value: '21', label: 'routing eval cases' },
+        { value: '5', label: 'agent CLI adapters' },
       ],
+      source: 'README: 16 playbooks; 21 routing cases; adapters for 5 agent CLIs',
     },
   },
 ];

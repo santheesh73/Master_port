@@ -69,11 +69,16 @@ export const projectSchema = z.object({
   name: text,
   eyebrow: text,
   title: text,
+  /** first half of the story, shown on the card */
   summary: text,
+  /** second half, shown at the top of "How I built it" */
+  detail: text,
   status: statusSchema,
   statusNote: z.string().optional(),
   tags: z.array(text).min(1),
   pipelines: z.array(pipelineSchema).min(1),
+  /** one line under the pipeline diagram */
+  pipelineCaption: text,
   howIBuiltIt: z.array(text).min(1),
   next: z.string().optional(),
   links: z.array(linkSchema),
@@ -90,7 +95,35 @@ export const labItemSchema = z.object({
   links: z.array(linkSchema),
   repo: z.string().optional(),
   soloBuild: z.boolean(),
-  cover: z.object({ kind: z.enum(['terminal', 'code']), lines: z.array(z.string()).min(1) }),
+  /** each card gets a cover that fits the project; `illustrative` marks made-up example data */
+  cover: z.discriminatedUnion('kind', [
+    z.object({
+      kind: z.literal('beforeAfter'),
+      before: text,
+      after: text,
+      illustrative: z.boolean(),
+    }),
+    z.object({
+      kind: z.literal('checklist'),
+      items: z.array(z.object({ step: text, detail: text })).min(2),
+    }),
+    z.object({
+      kind: z.literal('timeline'),
+      events: z.array(z.object({ t: text, label: text, ghost: z.boolean().optional() })).min(2),
+      illustrative: z.boolean(),
+    }),
+    z.object({
+      kind: z.literal('chart'),
+      points: z.array(z.number()).min(4),
+      decision: text,
+      illustrative: z.literal(true),
+    }),
+    z.object({
+      kind: z.literal('repoStats'),
+      stats: z.array(z.object({ value: text, label: text })).min(2),
+      source: text,
+    }),
+  ]),
 });
 
 export const milestoneSchema = z.object({

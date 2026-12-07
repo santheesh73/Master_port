@@ -11,7 +11,7 @@ export function Work() {
   const reduced = useReducedMotion();
   const desktop = useMediaQuery('(min-width: 768px)');
 
-  // as the next card slides over, the previous one scales to ~0.94 and dims
+  // as the next card slides over, the previous one scales to 0.92 and dims
   useEffect(() => {
     if (reduced || !desktop) return;
     const ctx = gsap.context(() => {
@@ -20,7 +20,7 @@ export function Work() {
         const inner = card?.querySelector('[data-card]');
         if (!next || !inner) return;
         gsap.to(inner, {
-          scale: 0.94,
+          scale: 0.92,
           filter: 'brightness(0.55)',
           ease: 'none',
           scrollTrigger: { trigger: next, start: 'top 65%', end: 'top top+=120', scrub: true },

@@ -32,6 +32,18 @@ from your repos that you should confirm. Search the codebase for `TODO(santheesh
 - [ ] **Sticky note attribution** — "கற்றது கைமண் அளவு" attributed to Avvaiyar in the English tooltip; edit if you prefer no attribution.
 - [ ] **Hero / about copy** — the sub-headline, body and footer sign-off are your drafts from the brief; edit freely in `profile.ts`.
 
+## Headings & covers (refinement pass)
+
+- [ ] **Shorter heading options** (H2/H3 should stay ≤ 2 lines). Current copy is unchanged; swap in `sections.ts` / `projects.ts` if you prefer:
+  - Work: "Four systems I’m building end to end." → "Four systems, end to end."
+  - Journey: "From curious student to AI engineer." → "Student to AI engineer."
+  - Pulse title: "When production breaks, the right person knows in seconds." → "The right person paged, in seconds."
+  - ClaimPilot title: "Fighting claim rejections with an agent." → "An agent that appeals rejections."
+- [ ] **Lab covers** (`lab.ts`) — the CraftLyst before/after thumbnail, GHOSTTRACE timeline and Buy or Wait price chart are **illustrative** (labelled as such on the card), not screenshots or real data. Replace with real captures if you have them.
+- [ ] **Orchestrate-skill checklist** — the four steps (understand / build / measure / verify) paraphrase its README; confirm wording.
+- [ ] **All-rounder repo stats** — 16 playbooks, 21 routing cases, 5 agent CLI adapters (README/CHANGELOG); re-check after new releases.
+- [ ] **Work pipeline captions** (`projects.ts → pipelineCaption`) — one-line summaries written from each README; edit freely.
+
 ## Optional
 
 - [ ] `VITE_FORM_ENDPOINT` — set a Formspree/Web3Forms endpoint in Vercel env vars; without it the form opens a prefilled `mailto:`.

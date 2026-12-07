@@ -10,16 +10,24 @@ export const ProjectCard = forwardRef<
   HTMLElement,
   { project: Project; index: number; total: number }
 >(function ProjectCard({ project: p, index, total }, outer) {
-  const [open, setOpen] = useState(false);
+  // the first card opens "How I built it" by default on desktop, to show there is depth
+  const [open, setOpen] = useState(
+    () => index === 0 && typeof window !== 'undefined' && matchMedia('(min-width: 1024px)').matches,
+  );
   const [lit, setLit] = useState(false);
+  const [active, setActive] = useState(false);
   const inner = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = inner.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => e?.isIntersecting && setLit(true), {
-      threshold: 0.45,
-    });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e?.isIntersecting) setLit(true);
+        setActive(Boolean(e?.isIntersecting));
+      },
+      { threshold: 0.45 },
+    );
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -38,6 +46,11 @@ export const ProjectCard = forwardRef<
         data-card
         className="panel relative origin-top overflow-hidden p-6 shadow-[0_-24px_60px_-30px_rgb(0_0_0/0.55)] md:min-h-[78vh] md:p-10 lg:p-12"
       >
+        {/* 1px top highlight */}
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-8 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(var(--${ember ? 'ember' : 'accent'})/0.8),transparent)] transition-opacity duration-500 ${active ? 'opacity-100' : 'opacity-0'}`}
+        />
         {/* corner index + glow */}
         <span
           aria-hidden="true"
@@ -62,12 +75,14 @@ export const ProjectCard = forwardRef<
             >
               {p.title}
             </h3>
-            <p className="mt-5 max-w-2xl text-[1.02rem] leading-relaxed text-muted">{p.summary}</p>
+            <p className="mt-5 max-w-[65ch] text-[1.0625rem] leading-relaxed text-muted">
+              {p.summary}
+            </p>
             {p.statusNote && (
               <p className="mt-3 font-mono text-[0.72rem] text-muted">— {p.statusNote}</p>
             )}
             {p.next && (
-              <p className="mt-5 max-w-2xl rounded-xl border border-dashed border-line px-4 py-3 text-sm leading-relaxed text-muted">
+              <p className="mt-5 max-w-[65ch] rounded-xl border border-dashed border-line px-4 py-3 text-base leading-relaxed text-muted">
                 <span className="mr-2 rounded bg-raised px-1.5 py-0.5 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-ember-ink">
                   Next
                 </span>
@@ -108,7 +123,7 @@ export const ProjectCard = forwardRef<
               </button>
               <AnimatePresence initial={false}>
                 {open && (
-                  <motion.ul
+                  <motion.div
                     id={`how-${p.id}`}
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
@@ -116,18 +131,26 @@ export const ProjectCard = forwardRef<
                     transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                     className="overflow-hidden"
                   >
-                    {p.howIBuiltIt.map((b, i) => (
-                      <li key={i} className="flex gap-3 py-2 text-sm leading-relaxed text-muted">
-                        <span
-                          aria-hidden="true"
-                          className="font-mono text-[0.7rem] text-accent-ink"
+                    <p className="max-w-[65ch] pb-2 pt-1 text-base leading-relaxed text-ink/90">
+                      {p.detail}
+                    </p>
+                    <ul>
+                      {p.howIBuiltIt.map((b, i) => (
+                        <li
+                          key={i}
+                          className="flex max-w-[65ch] gap-3 py-2 text-[0.95rem] leading-relaxed text-muted"
                         >
-                          {String(i + 1).padStart(2, '0')}
-                        </span>
-                        {b}
-                      </li>
-                    ))}
-                  </motion.ul>
+                          <span
+                            aria-hidden="true"
+                            className="font-mono text-[0.7rem] text-accent-ink"
+                          >
+                            {String(i + 1).padStart(2, '0')}
+                          </span>
+                          {b}
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
                 )}
               </AnimatePresence>
             </div>
@@ -136,20 +159,33 @@ export const ProjectCard = forwardRef<
             </div>
           </div>
 
-          <div className="flex flex-col gap-10 rounded-2xl border border-line bg-bg/60 p-6 kolam-bg">
+          <div className="kolam-bg flex flex-col rounded-2xl border border-line bg-bg/60 p-6">
             <div className="flex items-center justify-between font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted">
               <span>pipeline</span>
               <span>
                 {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
               </span>
             </div>
-            <div
-              className={`my-auto grid gap-8 ${p.pipelines.length > 1 ? 'sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2' : ''}`}
-            >
-              {p.pipelines.map((pl, i) => (
-                <Pipeline key={i} pipeline={pl} lit={lit} hue={p.hue} delay={i * 500} />
-              ))}
-            </div>
+            {/* centred in the panel, with a one-line caption beneath */}
+            <figure className="flex flex-1 flex-col justify-center gap-6 py-8">
+              <div
+                className={`grid gap-8 ${p.pipelines.length > 1 ? 'sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2' : ''}`}
+              >
+                {p.pipelines.map((pl, i) => (
+                  <Pipeline
+                    key={i}
+                    pipeline={pl}
+                    lit={lit}
+                    active={active}
+                    hue={p.hue}
+                    delay={i * 500}
+                  />
+                ))}
+              </div>
+              <figcaption className="border-t border-line pt-4 text-[0.95rem] leading-snug text-ink/85">
+                {p.pipelineCaption}
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
