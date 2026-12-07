@@ -54,7 +54,7 @@ function BeforeAfter({ c }: { c: Extract<LabItem['cover'], { kind: 'beforeAfter'
 function Checklist({ c }: { c: Extract<LabItem['cover'], { kind: 'checklist' }> }) {
   return (
     <div className={frame}>
-      <p className="mb-2 text-[0.6rem] uppercase tracking-[0.16em] text-[#6f7891]">
+      <p className="mb-2 text-[0.6rem] uppercase tracking-[0.16em] text-[#7d87a0]">
         orchestrate · run sheet
       </p>
       <ul className="space-y-1.5">
@@ -77,7 +77,7 @@ function Checklist({ c }: { c: Extract<LabItem['cover'], { kind: 'checklist' }> 
 function Timeline({ c }: { c: Extract<LabItem['cover'], { kind: 'timeline' }> }) {
   return (
     <div className={frame}>
-      <p className="mb-3 text-[0.6rem] uppercase tracking-[0.16em] text-[#6f7891]">
+      <p className="mb-3 text-[0.6rem] uppercase tracking-[0.16em] text-[#7d87a0]">
         deletion audit · replay
       </p>
       <ol className="relative ml-1.5 space-y-2 border-l border-[#26304c] pl-4">
@@ -86,7 +86,7 @@ function Timeline({ c }: { c: Extract<LabItem['cover'], { kind: 'timeline' }> })
             <span
               className={`absolute -left-[1.32rem] top-1 h-2 w-2 rounded-full ${e.ghost ? 'bg-[#ff8a3d] shadow-[0_0_8px_#ff8a3d]' : 'bg-[#2ee6c5]'}`}
             />
-            <span className="mr-2 text-[#6f7891]">{e.t}</span>
+            <span className="mr-2 text-[#7d87a0]">{e.t}</span>
             <span className={e.ghost ? 'text-[#ff8a3d]' : 'text-[#e8ecf5]'}>{e.label}</span>
           </li>
         ))}
@@ -110,7 +110,7 @@ function Chart({ c }: { c: Extract<LabItem['cover'], { kind: 'chart' }> }) {
   return (
     <div className={frame}>
       <div className="mb-1 flex items-center justify-between">
-        <span className="text-[0.6rem] uppercase tracking-[0.16em] text-[#6f7891]">
+        <span className="text-[0.6rem] uppercase tracking-[0.16em] text-[#7d87a0]">
           price · 12 weeks
         </span>
         <span className="rounded bg-[#ff8a3d]/15 px-1.5 py-0.5 text-[0.62rem] font-medium text-[#ff8a3d]">
@@ -139,7 +139,7 @@ function Chart({ c }: { c: Extract<LabItem['cover'], { kind: 'chart' }> }) {
 function RepoStats({ c }: { c: Extract<LabItem['cover'], { kind: 'repoStats' }> }) {
   return (
     <div className={`${frame} flex flex-col`}>
-      <p className="mb-3 text-[0.6rem] uppercase tracking-[0.16em] text-[#6f7891]">
+      <p className="mb-3 text-[0.6rem] uppercase tracking-[0.16em] text-[#7d87a0]">
         repo · at a glance
       </p>
       <div className="grid flex-1 grid-cols-3 gap-2">
@@ -153,7 +153,7 @@ function RepoStats({ c }: { c: Extract<LabItem['cover'], { kind: 'repoStats' }> 
           </div>
         ))}
       </div>
-      <p className="mt-2 truncate text-[0.58rem] text-[#6f7891]">{c.source}</p>
+      <p className="mt-2 truncate text-[0.58rem] text-[#7d87a0]">{c.source}</p>
     </div>
   );
 }

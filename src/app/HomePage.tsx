@@ -10,7 +10,6 @@ import { EasterEgg } from '@/components/ui/EasterEgg';
 import { Hero, useHeroMode } from '@/sections/Hero/Hero';
 import { Stats } from '@/sections/Stats/Stats';
 import { Work } from '@/sections/Work/Work';
-import { Contact } from '@/sections/Contact/Contact';
 import { Footer } from '@/sections/Footer/Footer';
 import { useLenis } from '@/hooks/useLenis';
 import { useActiveSection } from '@/hooks/useActiveSection';
@@ -22,6 +21,9 @@ const Lab = lazy(() => import('@/sections/Lab/Lab').then((m) => ({ default: m.La
 const AgentRun = lazy(() => import('@/game/AgentRun'));
 const DossierReader = lazy(() => import('@/sections/Dossier/DossierReader'));
 const PowerMenu = lazy(() => import('@/sections/Power/PowerMenu'));
+const Contact = lazy(() =>
+  import('@/sections/Contact/Contact').then((m) => ({ default: m.Contact })),
+);
 const Journey = lazy(() =>
   import('@/sections/Journey/Journey').then((m) => ({ default: m.Journey })),
 );
@@ -61,8 +63,8 @@ export function HomePage() {
         <Suspense fallback={<div className="min-h-screen" />}>
           <Lab />
           <Journey />
+          <Contact />
         </Suspense>
-        <Contact />
       </main>
       <Footer />
       <PillNav />

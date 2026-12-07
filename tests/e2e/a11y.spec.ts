@@ -25,3 +25,25 @@ for (const theme of ['dark', 'light'] as const) {
     expect(summary).toEqual([]);
   });
 }
+
+for (const [name, cmd, dialog] of [
+  ['dossier reader', 'Open résumé', 'Dossier reader'],
+  ['power menu', 'Power menu', 'Power menu'],
+  ['agent run', 'Play Agent Run', 'Agent Run game'],
+] as const) {
+  test(`no axe violations in the ${name}`, async ({ page }) => {
+    await prime(page);
+    await page.goto('/?still');
+    await page.locator('html[data-ready="1"]').waitFor({ state: 'attached' });
+    await page.keyboard.press('ControlOrMeta+k');
+    await page.getByRole('combobox').fill(cmd);
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('dialog', { name: dialog })).toBeVisible();
+    await page.waitForTimeout(1200);
+    const results = await new AxeBuilder({ page: page as never })
+      .include('[role="dialog"]')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    expect(results.violations.map((v) => `${v.id}: ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);
+  });
+}

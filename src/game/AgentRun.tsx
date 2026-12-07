@@ -204,7 +204,7 @@ export default function AgentRun() {
             </span>
             <span>◆ {hud.tokens} tokens</span>
             <span className="tabular-nums">⏱ {secs}s</span>
-            {best !== null && <span className="text-[#6f7891]">best {best}s</span>}
+            {best !== null && <span className="text-[#7d87a0]">best {best}s</span>}
           </p>
           <button
             type="button"
@@ -235,7 +235,7 @@ export default function AgentRun() {
                 <p className="font-display text-2xl font-bold text-[#e8ecf5] md:text-3xl">
                   Task complete in {finalTime} s
                 </p>
-                <p className="mt-1 font-mono text-[0.75rem] text-[#6f7891]">
+                <p className="mt-1 font-mono text-[0.75rem] text-[#7d87a0]">
                   {hud.tokens} tokens · best {best ?? finalTime} s · Space to run again
                 </p>
                 <button

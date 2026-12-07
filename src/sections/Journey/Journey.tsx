@@ -328,7 +328,7 @@ function Vertical() {
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           </span>
           <p
-            className={`font-display text-[clamp(2.2rem,10vw,3.6rem)] font-extrabold leading-none tracking-tight ${yearGradient}`}
+            className={`whitespace-nowrap font-display text-[clamp(1.3rem,5.6vw,3.6rem)] font-extrabold leading-none tracking-tight ${yearGradient}`}
           >
             {m.when}
           </p>

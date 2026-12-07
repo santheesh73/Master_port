@@ -32,10 +32,19 @@ test.describe('smoke', () => {
     });
   });
 
-  test('scroll fly-through drives hero progress forwards and back', async ({ page }) => {
+  test('scroll fly-through drives hero progress forwards and back', async ({ page, isMobile }) => {
     await prime(page);
     await page.goto('/');
     await page.locator('#home canvas').waitFor({ state: 'attached' });
+    if (isMobile) {
+      // phones get the framed scene card above the copy instead of a scroll pin
+      const card = page.locator('[data-hero-card]');
+      await expect(card).toBeVisible();
+      const box = (await card.boundingBox())!;
+      expect(box.height).toBeLessThan(page.viewportSize()!.height * 0.6);
+      await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+      return;
+    }
     const progress = () =>
       page.evaluate(
         () =>

@@ -107,7 +107,7 @@ export default function PowerMenu() {
         animate={{ opacity: 1 }}
         transition={{ delay: reduced ? 0 : 0.5, duration: 0.3 }}
       >
-        <p className="font-mono text-[0.72rem] uppercase tracking-[0.24em] text-[#6f7891]">
+        <p className="font-mono text-[0.72rem] uppercase tracking-[0.24em] text-[#7d87a0]">
           <span className="text-[#ff8a3d]">●</span> lab powered down · pick a destination
         </p>
         <ol className="pointer-events-auto mt-6 w-fit">
@@ -124,7 +124,7 @@ export default function PowerMenu() {
                 onClick={() => pick(it.run)}
                 className="group flex items-baseline gap-5 py-1 text-left outline-none md:gap-8"
               >
-                <span className="w-8 font-mono text-[0.8rem] text-[#6f7891] group-hover:text-[#2ee6c5] group-focus-visible:text-[#2ee6c5]">
+                <span className="w-8 font-mono text-[0.8rem] text-[#7d87a0] group-hover:text-[#2ee6c5] group-focus-visible:text-[#2ee6c5]">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span className="font-display text-[clamp(1.9rem,5.4vw,4.4rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#e8ecf5] transition-colors group-hover:text-[#2ee6c5] group-focus-visible:text-[#2ee6c5] group-focus-visible:underline">

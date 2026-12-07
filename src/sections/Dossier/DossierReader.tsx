@@ -28,7 +28,10 @@ function Page({ page, n }: { page: DossierPage | undefined; n: number }) {
     case 'cover':
       return (
         <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#d9b46a] p-8 text-[#2a1d05] md:p-10">
-          <span className="absolute -right-10 top-10 rotate-12 rounded border-[3px] border-[#8b2c0e]/60 px-3 py-1 font-display text-lg font-bold uppercase text-[#8b2c0e]/70">
+          <span
+            aria-hidden="true"
+            className="absolute -right-10 top-10 rotate-12 rounded border-[3px] border-[#8b2c0e]/70 px-3 py-1 font-display text-lg font-bold uppercase text-[#7a2409]"
+          >
             Classified
           </span>
           <p className="font-mono text-[0.66rem] uppercase tracking-[0.22em] text-[#5b3d0b]">
