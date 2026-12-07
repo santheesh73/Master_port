@@ -37,19 +37,15 @@ function Page({ page, n }: { page: DossierPage | undefined; n: number }) {
           <p className="font-mono text-[0.66rem] uppercase tracking-[0.22em] text-[#5b3d0b]">
             Dossier · {profile.location.city}
           </p>
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <h3 className="font-display text-[clamp(2rem,3.6vw,3rem)] font-extrabold leading-none">
-                {profile.name}
-              </h3>
-              <p className="mt-3 max-w-[16rem] text-sm text-[#5b3d0b]">
-                {profile.roles.join(' · ')}
-              </p>
-            </div>
+          <div>
+            <h3 className="font-display text-[clamp(2rem,3.6vw,3rem)] font-extrabold leading-none">
+              {profile.name}
+            </h3>
+            <p className="mt-3 max-w-[18rem] text-sm text-[#5b3d0b]">{profile.roles.join(' · ')}</p>
             <div
               role="img"
               aria-label={`${profile.name} — signature`}
-              className="sig-mark h-40 shrink-0 text-[#2a1d05] md:h-52"
+              className="sig-mark mt-6 w-[min(70%,17rem)] text-[#2a1d05]"
             />
           </div>
         </div>

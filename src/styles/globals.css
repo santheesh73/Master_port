@@ -142,18 +142,18 @@
 
 @keyframes sig-reveal {
   from {
-    clip-path: inset(0 0 100% 0);
+    clip-path: inset(0 100% 0 0);
   }
   to {
     clip-path: inset(0 0 0 0);
   }
 }
-/* the handwritten signature, drawn top to bottom like a pen stroke */
+/* the handwritten signature, revealed left to right like a pen stroke */
 .sig-mark {
   background-color: currentColor;
   -webkit-mask: url('/signature.svg') center / contain no-repeat;
   mask: url('/signature.svg') center / contain no-repeat;
-  aspect-ratio: 285 / 885;
+  aspect-ratio: 885 / 285;
 }
 .sig-mark[data-draw] {
   animation: sig-reveal 0.9s cubic-bezier(0.6, 0.1, 0.2, 1) both;

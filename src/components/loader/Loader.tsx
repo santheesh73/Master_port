@@ -92,7 +92,7 @@ export function Loader({ ready }: { ready: boolean }) {
               data-draw
               role="img"
               aria-label={`${profile.name} — signature`}
-              className="sig-mark h-[min(36vh,300px)] text-ink"
+              className="sig-mark w-[min(78vw,440px)] text-ink"
             />
             <div className="flex h-14 items-center">
               <AnimatePresence mode="wait">
