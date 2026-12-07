@@ -19,6 +19,7 @@ import { useUI } from '@/store/ui';
 import { profile } from '@/content';
 
 const Lab = lazy(() => import('@/sections/Lab/Lab').then((m) => ({ default: m.Lab })));
+const AgentRun = lazy(() => import('@/game/AgentRun'));
 const Journey = lazy(() =>
   import('@/sections/Journey/Journey').then((m) => ({ default: m.Journey })),
 );
@@ -27,6 +28,7 @@ export function HomePage() {
   const reduced = useReducedMotion();
   const theme = useUI((s) => s.theme);
   const sceneReady = useUI((s) => s.sceneReady);
+  const gameOn = useUI((s) => s.gameOn);
   const { statsInHero } = useHeroMode();
   useLenis(!reduced);
   useActiveSection();
@@ -63,6 +65,11 @@ export function HomePage() {
       <CommandPalette />
       <Toasts />
       <EasterEgg />
+      {gameOn && (
+        <Suspense fallback={null}>
+          <AgentRun />
+        </Suspense>
+      )}
       <Cursor />
     </>
   );

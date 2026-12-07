@@ -57,6 +57,7 @@ export function CameraRig({ mobile }: { mobile: boolean }) {
   );
   const fit = useRef<FrameFit>({ zoom: 1, dx: 0, dy: 0 });
   const solved = useRef('');
+  const focus = useRef(0);
 
   useFrame((s, dt) => {
     // re-solve the opening framing when the canvas size or the copy's position changes
@@ -79,7 +80,13 @@ export function CameraRig({ mobile }: { mobile: boolean }) {
     }
 
     // the move completes at 80% of the pin (terminal fills the frame), then holds for the dissolve
-    const p = ease(THREE.MathUtils.clamp(useUI.getState().heroProgress / 0.8, 0, 1));
+    // the Agent Run game pulls the camera into the monitor wherever the scroll is
+    const ui = useUI.getState();
+    focus.current += ((ui.gameOn ? 1 : 0) - focus.current) * (1 - Math.exp(-dt * 3.5));
+    const p = Math.max(
+      ease(THREE.MathUtils.clamp(ui.heroProgress / 0.8, 0, 1)),
+      ease(focus.current),
+    );
     path.getPoint(p, pos);
     targets.getPoint(p, look);
     // pointer parallax fades out as we fly in

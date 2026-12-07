@@ -41,6 +41,13 @@ export function buildCommands(): Command[] {
       run: () => scrollToId(`project-${p.id}`),
     })),
     {
+      id: 'play',
+      group: 'Actions',
+      label: 'Play Agent Run',
+      hint: 'mini-game on the terminal',
+      run: () => useUI.getState().setGameOn(true),
+    },
+    {
       id: 'copy-email',
       group: 'Actions',
       label: 'Copy email',

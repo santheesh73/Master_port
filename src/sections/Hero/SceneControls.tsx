@@ -63,6 +63,17 @@ export function SceneControls({
           >
             spin the server
           </button>
+          <span aria-hidden="true" className="px-1">
+            ·
+          </span>
+          <button
+            type="button"
+            onClick={() => ui.getState().setGameOn(true)}
+            className="rounded px-1 py-1 text-accent-ink hover:text-ink"
+            data-cursor="play"
+          >
+            play agent run ▸
+          </button>
         </>
       )}
     </div>
