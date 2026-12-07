@@ -2,13 +2,18 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { mats } from '../materials/palette';
+import { rbox } from '../geo';
+import { sceneState } from '../hooks/sceneState';
 import { play } from '@/lib/sound';
 
 const ROWS = ['1234567890-=', 'qwertyuiop[]', "asdfghjkl;'", 'zxcvbnm,./'];
 const K = 0.052; // key pitch
 const dummy = new THREE.Object3D();
 
-/** Mechanical keyboard; keys depress on the visitor's real keypresses while the hero is in view. */
+/**
+ * Mechanical keyboard with rounded caps and a teal underglow; keys depress on the visitor's real
+ * keypresses while the hero is in view.
+ */
 export function Keyboard({ active }: { active: boolean }) {
   const keys = useMemo(() => {
     const list: { x: number; z: number; ch: string; w: number }[] = [];
@@ -25,6 +30,18 @@ export function Keyboard({ active }: { active: boolean }) {
   const index = useMemo(() => new Map(keys.map((k, i) => [k.ch, i])), [keys]);
   const depress = useRef(new Float32Array(keys.length));
   const ref = useRef<THREE.InstancedMesh>(null);
+  const glow = useMemo(
+    () =>
+      new THREE.MeshBasicMaterial({
+        color: '#2ee6c5',
+        transparent: true,
+        opacity: 0.5,
+        toneMapped: false,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      }),
+    [],
+  );
 
   useEffect(() => {
     if (!active) return;
@@ -41,36 +58,46 @@ export function Keyboard({ active }: { active: boolean }) {
   }, [active, index, keys.length]);
 
   useFrame((_, dt) => {
+    glow.opacity = (1 - sceneState.dayness) * 0.55 * sceneState.power;
     const m = ref.current;
     if (!m) return;
+    let moving = false;
+    const d = depress.current;
     keys.forEach((k, i) => {
-      const d = depress.current;
+      if ((d[i] ?? 0) <= 0 && m.userData.ready) return;
+      moving = true;
       d[i] = Math.max(0, (d[i] ?? 0) - dt * 6);
-      dummy.position.set(k.x, 0.03 - (d[i] ?? 0) * 0.012, k.z);
+      dummy.position.set(k.x, 0.034 - (d[i] ?? 0) * 0.012, k.z);
       dummy.scale.set(k.w, 1, 1);
       dummy.updateMatrix();
       m.setMatrixAt(i, dummy.matrix);
     });
-    m.instanceMatrix.needsUpdate = true;
+    m.userData.ready = true;
+    if (moving) m.instanceMatrix.needsUpdate = true;
   });
 
   return (
     <group position={[0, 0.75, 0.3]} rotation={[0.04, 0, 0]}>
-      <mesh position={[0, 0.012, 0]} material={mats.dark} castShadow receiveShadow>
-        <boxGeometry args={[0.78, 0.024, 0.3]} />
-      </mesh>
-      <instancedMesh
-        ref={ref}
-        args={[undefined, undefined, keys.length]}
-        material={mats.key}
+      <mesh
+        position={[0, 0.014, 0]}
+        geometry={rbox(0.8, 0.028, 0.31, 0.012)}
+        material={mats.dark}
         castShadow
-      >
-        <boxGeometry args={[K * 0.86, 0.02, K * 0.86]} />
+        receiveShadow
+      />
+      {/* underglow plate visible between the caps */}
+      <mesh position={[0, 0.0285, 0]} rotation={[-Math.PI / 2, 0, 0]} material={glow}>
+        <planeGeometry args={[0.74, 0.25]} />
+      </mesh>
+      <instancedMesh ref={ref} args={[undefined, mats.key, keys.length]} castShadow>
+        <primitive object={rbox(K * 0.84, 0.022, K * 0.84, 0.006)} attach="geometry" />
       </instancedMesh>
       {/* accent escape key */}
-      <mesh position={[-6.6 * K, 0.03, -1.5 * K]} material={mats.keyAccent}>
-        <boxGeometry args={[K * 0.86, 0.02, K * 0.86]} />
-      </mesh>
+      <mesh
+        position={[-6.6 * K, 0.034, -1.5 * K]}
+        geometry={rbox(K * 0.84, 0.022, K * 0.84, 0.006)}
+        material={mats.keyAccent}
+      />
     </group>
   );
 }

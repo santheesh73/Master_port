@@ -3,11 +3,15 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { mats } from '../materials/palette';
 import { useDeskDrag } from '../hooks/useDeskDrag';
+import { merge } from '../geo';
+import { rim } from '../hooks/hover';
 
 export function Plant() {
   const ref = useRef<THREE.Group>(null);
   const leaves = useRef<THREE.Group>(null);
-  const { handlers, dragging } = useDeskDrag(ref, 0.09);
+  const { handlers, dragging } = useDeskDrag(ref, 0.09, 'Drag the plant', (on) =>
+    rim(ref.current, on),
+  );
   const spec = useMemo(
     () =>
       Array.from({ length: 9 }, (_, i) => ({
@@ -16,6 +20,17 @@ export function Plant() {
         len: 0.16 + (i % 4) * 0.035,
       })),
     [],
+  );
+  const leafGeo = useMemo(
+    () =>
+      merge(
+        spec.map((l) => ({
+          g: new THREE.ConeGeometry(0.028, l.len, 8),
+          p: [0, l.len / 2, 0] as [number, number, number],
+          r: [Math.sin(l.a) * l.tilt, l.a, Math.cos(l.a) * l.tilt] as [number, number, number],
+        })),
+      ),
+    [spec],
   );
   useFrame((s, dt) => {
     if (!ref.current) return;
@@ -30,20 +45,10 @@ export function Plant() {
   return (
     <group ref={ref} position={[-1.3, 0.75, -0.3]} {...handlers} name="plant">
       <mesh position={[0, 0.06, 0]} material={mats.pot} castShadow receiveShadow>
-        <cylinderGeometry args={[0.075, 0.058, 0.12, 7]} />
+        <cylinderGeometry args={[0.075, 0.058, 0.12, 20]} />
       </mesh>
       <group ref={leaves} position={[0, 0.11, 0]}>
-        {spec.map((l, i) => (
-          <mesh
-            key={i}
-            rotation={[Math.sin(l.a) * l.tilt, l.a, Math.cos(l.a) * l.tilt]}
-            position={[0, l.len / 2, 0]}
-            material={mats.leaf}
-            castShadow
-          >
-            <coneGeometry args={[0.028, l.len, 4]} />
-          </mesh>
-        ))}
+        <mesh geometry={leafGeo} material={mats.leaf} castShadow />
       </group>
     </group>
   );

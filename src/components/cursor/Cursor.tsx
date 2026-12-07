@@ -63,7 +63,12 @@ export function Cursor() {
 
   if (!enabled) return null;
   return (
-    <div ref={ring} className="pointer-events-none fixed left-0 top-0 z-[100]" aria-hidden="true">
+    <div
+      ref={ring}
+      data-cursor-ring
+      className="pointer-events-none fixed left-0 top-0 z-[100]"
+      aria-hidden="true"
+    >
       <div
         className={`-translate-x-1/2 -translate-y-1/2 grid place-items-center rounded-full border transition-[width,height,background-color,border-color] duration-300 ease-out ${
           hot

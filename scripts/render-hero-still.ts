@@ -22,7 +22,8 @@ async function main() {
     await page.goto(url);
     await page.addStyleTag({
       content:
-        'header, nav, [data-hero-ui], .grain::before, .grain::after { visibility: hidden !important; display: none !important; }',
+        // keep the copy in layout (visibility only) so the camera frames the set beside it
+        'header, nav, [data-hero-ui], [data-cursor-ring], .grain::before, .grain::after { visibility: hidden !important; }',
     });
     await page.mouse.move(960, 540);
     await page.waitForTimeout(9000); // let typing finish

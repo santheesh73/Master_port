@@ -25,7 +25,7 @@ export function TopBar() {
         className={`mx-auto flex items-center justify-between transition-all duration-500 ease-out ${
           glass
             ? 'pointer-events-auto max-w-7xl rounded-full border border-line/70 bg-surface/70 px-4 py-2 shadow-[0_16px_40px_-24px_rgb(0_0_0/0.6)] backdrop-blur-xl md:px-5'
-            : 'max-w-none border border-transparent bg-[linear-gradient(rgb(var(--bg))_0%,rgb(var(--bg)/0.85)_55%,rgb(var(--bg)/0))] px-5 py-4 md:px-10 md:py-6'
+            : 'max-w-none border-0 bg-[linear-gradient(rgb(var(--bg))_0%,rgb(var(--bg)/0.85)_55%,rgb(var(--bg)/0))] px-5 py-4 md:px-10 md:py-6'
         }`}
       >
         <a

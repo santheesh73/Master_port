@@ -3,6 +3,7 @@ import { Html } from '@react-three/drei';
 import * as THREE from 'three';
 import { profile } from '@/content';
 import { canvasTexture } from '../materials/textures';
+import { setHover as setSceneHover, clearHover } from '../hooks/hover';
 
 /** Tamil sticky note on the monitor bezel, with an English tooltip on hover/focus. */
 export function StickyNote() {
@@ -39,11 +40,11 @@ export function StickyNote() {
         onPointerOver={(e) => {
           e.stopPropagation();
           setHover(true);
-          document.body.dataset.sceneHover = 'read';
+          setSceneHover('read', 'Read the note');
         }}
         onPointerOut={() => {
           setHover(false);
-          delete document.body.dataset.sceneHover;
+          clearHover();
         }}
       >
         <planeGeometry args={[0.12, 0.12]} />

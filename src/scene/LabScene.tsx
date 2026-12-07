@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { PerformanceMonitor, useProgress } from '@react-three/drei';
 import { Bloom, EffectComposer, Noise, Vignette } from '@react-three/postprocessing';
 import type { BloomEffect } from 'postprocessing';
 import * as THREE from 'three';
 import { useUI } from '@/store/ui';
-import { LightRig } from './lights/LightRig';
+import { LightRig, type Tier } from './lights/LightRig';
 import { CameraRig } from './camera/CameraRig';
 import { sceneState } from './hooks/sceneState';
 import { Room } from './props/Room';
@@ -32,21 +32,23 @@ export interface LabSceneProps {
   mobile: boolean;
 }
 
+/** Bloom only picks up emissives (they are not tone-mapped and exceed the threshold). */
 function Post() {
   const bloom = useRef<BloomEffect>(null);
   useFrame(() => {
-    if (bloom.current) bloom.current.intensity = 0.9 * (1 - sceneState.dayness);
+    if (bloom.current)
+      bloom.current.intensity = 1.1 * (1 - sceneState.dayness) * (0.3 + 0.7 * sceneState.power);
   });
   return (
     <EffectComposer multisampling={0}>
       <Bloom
         ref={bloom as never}
         mipmapBlur
-        luminanceThreshold={0.55}
-        luminanceSmoothing={0.2}
-        intensity={0.9}
+        luminanceThreshold={0.92}
+        luminanceSmoothing={0.12}
+        intensity={1.1}
       />
-      <Vignette eskil={false} offset={0.25} darkness={0.55} />
+      <Vignette eskil={false} offset={0.3} darkness={0.5} />
       <Noise opacity={0.035} />
     </EffectComposer>
   );
@@ -63,44 +65,75 @@ function Progress() {
 function ReadySignal() {
   const frames = useRef(0);
   const setReady = useUI((s) => s.setSceneReady);
-  useFrame(() => {
+  const debug = useRef(new URLSearchParams(location.search).has('stats'));
+  useFrame(({ gl }) => {
     frames.current++;
     if (frames.current === 3) setReady();
+    // `?stats` exposes renderer counters for QA (draw calls, triangles)
+    if (debug.current) {
+      // totals of the previous frame across all passes (scene + post)
+      gl.info.autoReset = false;
+      (window as unknown as { __gl?: object }).__gl = {
+        calls: gl.info.render.calls,
+        triangles: gl.info.render.triangles,
+        geometries: gl.info.memory.geometries,
+        textures: gl.info.memory.textures,
+      };
+      gl.info.reset();
+    }
   });
   return null;
 }
 
+/** Steps shadows down with the quality tier (the Canvas `shadows` flag only applies at mount). */
+function TierShadows({ tier }: { tier: Tier }) {
+  const { gl, scene } = useThree();
+  useEffect(() => {
+    const on = tier !== 'low';
+    if (gl.shadowMap.enabled === on) return;
+    gl.shadowMap.enabled = on;
+    scene.traverse((o) => {
+      const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
+      if (Array.isArray(m)) m.forEach((x) => (x.needsUpdate = true));
+      else if (m) m.needsUpdate = true;
+    });
+  }, [tier, gl, scene]);
+  return null;
+}
+
+/**
+ * Quality tiers. high: soft shadows, bloom, haze, dust. medium: cheaper shadows, bloom, no haze.
+ * low: no post, no shadows, no particles. Phones and low-power devices start at medium;
+ * PerformanceMonitor steps down when the frame rate dips.
+ */
 export default function LabScene({ active, lite, mobile }: LabSceneProps) {
-  const [quality, setQuality] = useState<'high' | 'low'>(lite ? 'low' : 'high');
-  const high = quality === 'high' && !lite;
+  const [tier, setTier] = useState<Tier>(lite || mobile ? 'medium' : 'high');
+  const down = () => setTier((t) => (t === 'high' ? 'medium' : 'low'));
   return (
     <Canvas
       frameloop={active ? 'always' : 'never'}
-      dpr={lite ? [1, 1.5] : [1, 1.75]}
-      shadows={high ? 'soft' : false}
-      camera={{ fov: 38, near: 0.01, far: 40, position: [2.1, 2.0, 3.9] }}
+      dpr={mobile || lite ? [1, 1.5] : [1, 1.75]}
+      shadows={tier === 'high' ? 'soft' : tier === 'medium'}
+      camera={{ fov: 38, near: 0.05, far: 40, position: [2.1, 2.0, 3.9] }}
       gl={{
-        antialias: !high,
+        antialias: tier !== 'high',
         powerPreference: 'high-performance',
         toneMapping: THREE.ACESFilmicToneMapping,
         preserveDrawingBuffer: false,
       }}
       onCreated={({ scene }) => {
-        scene.background = new THREE.Color('#05070f');
-        scene.fog = new THREE.Fog('#05070f', 6, 14);
+        scene.background = new THREE.Color('#070a16');
+        scene.fog = new THREE.Fog('#070a16', 7, 16);
       }}
       style={{ touchAction: 'pan-y' }}
     >
-      <PerformanceMonitor
-        onDecline={() => setQuality('low')}
-        flipflops={2}
-        onFallback={() => setQuality('low')}
-      />
+      <PerformanceMonitor onDecline={down} flipflops={2} onFallback={() => setTier('low')} />
       <Progress />
       <ReadySignal />
-      <LightRig shadows={high} />
+      <TierShadows tier={tier} />
+      <LightRig tier={tier} />
       <CameraRig mobile={mobile} />
-      <Room lite={lite} />
+      <Room lite={mobile} haze={tier === 'high'} />
       <Desk />
       <Monitor />
       <Keyboard active={active} />
@@ -109,12 +142,12 @@ export default function LabScene({ active, lite, mobile }: LabSceneProps) {
       <ServerTower />
       <Lever />
       <HoloPanels />
-      <DeskLamp />
+      <DeskLamp haze={tier === 'high'} />
       <StickyNote />
-      {!lite && <Plant />}
-      {!lite && <Notebook />}
-      <Dust count={high ? 260 : 70} />
-      {high && <Post />}
+      <Plant />
+      <Notebook />
+      {tier !== 'low' && <Dust count={tier === 'high' ? 220 : 80} />}
+      {tier !== 'low' && <Post />}
     </Canvas>
   );
 }

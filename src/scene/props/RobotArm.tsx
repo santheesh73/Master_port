@@ -4,6 +4,8 @@ import * as THREE from 'three';
 import { mats } from '../materials/palette';
 import { useUI } from '@/store/ui';
 import { play } from '@/lib/sound';
+import { rbox } from '../geo';
+import { useHoverable } from '../hooks/hover';
 
 const BASE = new THREE.Vector3(-0.95, 0.75, 0.05);
 const L1 = 0.3;
@@ -152,9 +154,10 @@ export function RobotArm() {
     }
   });
 
+  const hov = useHoverable('grab', 'Pick up the cube');
   const hover = {
-    onPointerOver: () => (document.body.dataset.sceneHover = 'grab'),
-    onPointerOut: () => delete document.body.dataset.sceneHover,
+    onPointerOver: hov.over,
+    onPointerOut: hov.out,
     onClick: (e: { stopPropagation: () => void }) => {
       e.stopPropagation();
       start();
@@ -163,35 +166,47 @@ export function RobotArm() {
 
   return (
     <group>
-      <group position={BASE} name="robot-arm" {...hover}>
+      <group ref={hov.ref} position={BASE} name="robot-arm" {...hover}>
         <mesh position={[0, 0.02, 0]} material={mats.dark} castShadow receiveShadow>
-          <cylinderGeometry args={[0.09, 0.1, 0.04, 16]} />
+          <cylinderGeometry args={[0.09, 0.1, 0.04, 28]} />
         </mesh>
         <group ref={yaw}>
           <mesh position={[0, 0.08, 0]} material={mats.robot} castShadow>
-            <cylinderGeometry args={[0.05, 0.065, 0.1, 12]} />
+            <cylinderGeometry args={[0.05, 0.065, 0.1, 24]} />
           </mesh>
           <group ref={shoulder} position={[0, 0.14, 0]}>
             <mesh rotation={[0, 0, Math.PI / 2]} material={mats.joint}>
               <cylinderGeometry args={[0.035, 0.035, 0.1, 12]} />
             </mesh>
-            <mesh position={[0, L1 / 2, 0]} material={mats.robot} castShadow>
-              <boxGeometry args={[0.05, L1, 0.05]} />
-            </mesh>
+            <mesh
+              position={[0, L1 / 2, 0]}
+              geometry={rbox(0.05, L1, 0.05, 0.018, 3)}
+              material={mats.robot}
+              castShadow
+            />
             <group ref={elbow} position={[0, L1, 0]}>
               <mesh rotation={[0, 0, Math.PI / 2]} material={mats.joint}>
                 <cylinderGeometry args={[0.028, 0.028, 0.08, 12]} />
               </mesh>
-              <mesh position={[0, L2 / 2, 0]} material={mats.robot} castShadow>
-                <boxGeometry args={[0.04, L2, 0.04]} />
-              </mesh>
+              <mesh
+                position={[0, L2 / 2, 0]}
+                geometry={rbox(0.04, L2, 0.04, 0.014, 3)}
+                material={mats.robot}
+                castShadow
+              />
               <group ref={fingers} position={[0, L2, 0]}>
-                <mesh position={[0.05, 0.03, 0]} material={mats.metal} castShadow>
-                  <boxGeometry args={[0.012, 0.06, 0.03]} />
-                </mesh>
-                <mesh position={[-0.05, 0.03, 0]} material={mats.metal} castShadow>
-                  <boxGeometry args={[0.012, 0.06, 0.03]} />
-                </mesh>
+                <mesh
+                  position={[0.05, 0.03, 0]}
+                  geometry={rbox(0.012, 0.06, 0.03, 0.004)}
+                  material={mats.metal}
+                  castShadow
+                />
+                <mesh
+                  position={[-0.05, 0.03, 0]}
+                  geometry={rbox(0.012, 0.06, 0.03, 0.004)}
+                  material={mats.metal}
+                  castShadow
+                />
                 <object3D ref={tipRef} position={[0, 0.045, 0]} />
               </group>
             </group>
@@ -202,9 +217,13 @@ export function RobotArm() {
           <cylinderGeometry args={[0.16, 0.16, 0.6, 8]} />
         </mesh>
       </group>
-      <mesh ref={cube} material={mats.cube} castShadow name="glow-cube">
-        <boxGeometry args={[0.06, 0.06, 0.06]} />
-      </mesh>
+      <mesh
+        ref={cube}
+        geometry={rbox(0.06, 0.06, 0.06, 0.008)}
+        material={mats.cube}
+        castShadow
+        name="glow-cube"
+      />
     </group>
   );
 }

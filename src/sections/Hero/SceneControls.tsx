@@ -27,7 +27,7 @@ export function SceneControls({
   ];
   return (
     <div
-      className={`flex flex-wrap items-center gap-x-1 gap-y-0.5 font-mono text-[0.7rem] tracking-[0.1em] text-muted ${align === 'end' ? 'justify-end' : 'justify-start'}`}
+      className={`flex flex-wrap items-center gap-x-1 gap-y-0.5 font-mono text-[0.7rem] tracking-[0.1em] text-muted ${align === 'end' ? 'justify-end rounded-2xl border border-line/70 bg-bg/75 px-2.5 py-1 backdrop-blur-md' : 'justify-start'}`}
     >
       {items.map((it, i) => (
         <span key={it.label} className="flex items-center">

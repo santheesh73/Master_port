@@ -7,26 +7,18 @@ import { formatIST } from '@/hooks/useIST';
 import { play } from '@/lib/sound';
 import { mats } from '../materials/palette';
 import { canvasTexture } from '../materials/textures';
+import { curvedPlane, rbox } from '../geo';
+import { sceneState } from '../hooks/sceneState';
+import { useHoverable } from '../hooks/hover';
 import { drawTerminal, SCREEN_H, SCREEN_W, type TerminalState } from './terminalCanvas';
 
 export const SCREEN = { w: 1.5, h: 0.6, y: 1.24, z: -0.38, bend: 2.4 };
 
-/** A plane bent into a gentle cylinder (concave toward the viewer). */
-function curvedPlane(w: number, h: number, radius: number, segs = 48) {
-  const g = new THREE.PlaneGeometry(w, h, segs, 1);
-  const p = g.attributes.position!;
-  for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i);
-    p.setZ(i, (x * x) / (2 * radius));
-  }
-  g.computeVertexNormals();
-  return g;
-}
-
 export function Monitor({ typingSpeed = 38 }: { typingSpeed?: number }) {
   const { texture, ctx } = useMemo(() => canvasTexture(SCREEN_W, SCREEN_H, () => {}), []);
   const screenGeo = useMemo(() => curvedPlane(SCREEN.w, SCREEN.h, SCREEN.bend), []);
-  const bezelGeo = useMemo(() => curvedPlane(SCREEN.w + 0.06, SCREEN.h + 0.06, SCREEN.bend), []);
+  const bezelGeo = useMemo(() => curvedPlane(SCREEN.w + 0.05, SCREEN.h + 0.07, SCREEN.bend), []);
+  const backGeo = useMemo(() => curvedPlane(SCREEN.w + 0.05, SCREEN.h + 0.07, SCREEN.bend, 32), []);
   const screenMat = useMemo(
     () => new THREE.MeshBasicMaterial({ map: texture, toneMapped: false }),
     [texture],
@@ -73,7 +65,9 @@ export function Monitor({ typingSpeed = 38 }: { typingSpeed?: number }) {
     return () => q.forEach(clearTimeout);
   }, [agentRuns, total, setLines]);
 
+  const hov = useHoverable('run', 'Run the agent');
   useFrame((_, dt) => {
+    screenMat.color.setScalar(sceneState.power);
     const st = state.current;
     if (st.typed < total) {
       acc.current += dt * typingSpeed;
@@ -96,14 +90,33 @@ export function Monitor({ typingSpeed = 38 }: { typingSpeed?: number }) {
 
   return (
     <group position={[0, 0.75, -0.38]}>
-      {/* stand */}
-      <mesh position={[0, 0.2, -0.06]} material={mats.metal} castShadow>
-        <boxGeometry args={[0.06, 0.4, 0.04]} />
-      </mesh>
-      <mesh position={[0, 0.012, -0.02]} material={mats.metal} castShadow receiveShadow>
-        <boxGeometry args={[0.42, 0.024, 0.22]} />
-      </mesh>
-      {/* bezel + screen */}
+      {/* stand: weighted base + tilted neck */}
+      <mesh
+        position={[0, 0.012, -0.03]}
+        geometry={rbox(0.46, 0.022, 0.25, 0.01)}
+        material={mats.metal}
+        castShadow
+        receiveShadow
+      />
+      <mesh
+        position={[0, 0.22, -0.1]}
+        rotation={[-0.12, 0, 0]}
+        geometry={rbox(0.08, 0.42, 0.03, 0.012)}
+        material={mats.metal}
+        castShadow
+      />
+      <mesh
+        position={[0, 0.46, -0.075]}
+        geometry={rbox(0.16, 0.08, 0.05, 0.01)}
+        material={mats.dark}
+      />
+      {/* bezel, back shell + screen */}
+      <mesh
+        geometry={backGeo}
+        position={[0, SCREEN.y - 0.75, -0.035]}
+        material={mats.dark}
+        castShadow
+      />
       <mesh
         geometry={bezelGeo}
         position={[0, SCREEN.y - 0.75, -0.012]}
@@ -111,21 +124,24 @@ export function Monitor({ typingSpeed = 38 }: { typingSpeed?: number }) {
         castShadow
       />
       <mesh
-        geometry={screenGeo}
-        position={[0, SCREEN.y - 0.75, 0]}
-        material={screenMat}
-        name="screen"
-        onClick={(e) => {
-          e.stopPropagation();
-          useUI.getState().runAgent();
-        }}
-        onPointerOver={() => (document.body.dataset.sceneHover = 'run')}
-        onPointerOut={() => delete document.body.dataset.sceneHover}
+        position={[0, SCREEN.y - 0.75 - SCREEN.h / 2 - 0.03, 0.01]}
+        geometry={rbox(0.12, 0.012, 0.01, 0.004, 1)}
+        material={mats.keyAccent}
       />
-      {/* back shell */}
-      <mesh position={[0, SCREEN.y - 0.75, -0.05]} material={mats.dark}>
-        <boxGeometry args={[SCREEN.w * 0.8, SCREEN.h * 0.8, 0.06]} />
-      </mesh>
+      <group ref={hov.ref}>
+        <mesh
+          geometry={screenGeo}
+          position={[0, SCREEN.y - 0.75, 0]}
+          material={screenMat}
+          name="screen"
+          onClick={(e) => {
+            e.stopPropagation();
+            useUI.getState().runAgent();
+          }}
+          onPointerOver={hov.over}
+          onPointerOut={hov.out}
+        />
+      </group>
     </group>
   );
 }

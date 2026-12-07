@@ -23,6 +23,12 @@ export const FRAME_POINTS: THREE.Vector3[] = [
   [2.3, 1.15, -0.1],
   // lamp
   [-1.3, 1.25, -0.3],
+  // wall shelf
+  [-1.64, 1.3, -1.25],
+  [-1.64, 1.62, -1.25],
+  // window frame
+  [2.25, 2.4, -1.38],
+  [2.25, 1.1, -1.38],
 ].map(([x, y, z]) => new THREE.Vector3(x, y, z));
 
 const v = new THREE.Vector3();

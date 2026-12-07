@@ -4,12 +4,15 @@ import * as THREE from 'three';
 import { mats } from '../materials/palette';
 import { useUI } from '@/store/ui';
 import { play } from '@/lib/sound';
+import { rbox } from '../geo';
+import { useHoverable } from '../hooks/hover';
 
 /** Wall breaker switch. Click or drag it down to flip the theme; mirrors the nav toggle. */
 export function Lever() {
   const handle = useRef<THREE.Group>(null);
   const theme = useUI((s) => s.theme);
   const startY = useRef<number | null>(null);
+  const hov = useHoverable('pull', theme === 'dark' ? 'Lights on' : 'Lights off');
   const flip = () => {
     useUI.getState().toggleTheme();
     play('clunk');
@@ -22,7 +25,8 @@ export function Lever() {
   });
   return (
     <group
-      position={[1.55, 1.55, -1.38]}
+      ref={hov.ref}
+      position={[1.45, 0.97, -1.38]}
       name="lever"
       onPointerDown={(e: ThreeEvent<PointerEvent>) => {
         e.stopPropagation();
@@ -33,18 +37,18 @@ export function Lever() {
         if (startY.current !== null) flip();
         startY.current = null;
       }}
-      onPointerOver={() => (document.body.dataset.sceneHover = 'pull')}
+      onPointerOver={hov.over}
       onPointerOut={() => {
         startY.current = null;
-        delete document.body.dataset.sceneHover;
+        hov.out();
       }}
     >
-      <mesh material={mats.dark} castShadow>
-        <boxGeometry args={[0.22, 0.34, 0.04]} />
-      </mesh>
-      <mesh position={[0, 0.12, 0.025]} material={mats.ember}>
-        <boxGeometry args={[0.16, 0.025, 0.01]} />
-      </mesh>
+      <mesh geometry={rbox(0.2, 0.3, 0.04, 0.014)} material={mats.dark} castShadow />
+      <mesh
+        position={[0, 0.11, 0.022]}
+        geometry={rbox(0.14, 0.022, 0.01, 0.004, 1)}
+        material={mats.ember}
+      />
       <group ref={handle} position={[0, -0.02, 0.03]}>
         <mesh
           position={[0, 0, 0.06]}
@@ -54,9 +58,11 @@ export function Lever() {
         >
           <cylinderGeometry args={[0.012, 0.012, 0.12, 8]} />
         </mesh>
-        <mesh position={[0, 0, 0.13]} material={mats.joint}>
-          <boxGeometry args={[0.1, 0.035, 0.035]} />
-        </mesh>
+        <mesh
+          position={[0, 0, 0.13]}
+          geometry={rbox(0.1, 0.035, 0.035, 0.012)}
+          material={mats.joint}
+        />
       </group>
       {/* generous hit area */}
       <mesh position={[0, 0, 0.08]} visible={false}>

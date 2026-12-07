@@ -23,6 +23,9 @@ export function arcSlot(i: number, n: number, spread = 1, out = new THREE.Vector
 function panelTexture(name: string, eyebrow: string, ember: boolean) {
   return canvasTexture(TEX_W, TEX_H, (ctx, w, h) => {
     const col = ember ? '255,138,61' : '46,230,197';
+    // dark glass backing: invisible under additive blending at night, gives contrast by day
+    ctx.fillStyle = 'rgba(6,10,22,0.82)';
+    ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = `rgba(${col},0.10)`;
     ctx.fillRect(0, 0, w, h);
     ctx.strokeStyle = `rgba(${col},0.9)`;
@@ -97,7 +100,7 @@ function Panel({ i, n, name, eyebrow, id, ember, spread, meshes }: PanelProps) {
     m.scale.setScalar(THREE.MathUtils.damp(m.scale.x, k, 10, dt));
     // in daylight additive blending washes out; switch to normal blending
     mat.blending = sceneState.dayness > 0.5 ? THREE.NormalBlending : THREE.AdditiveBlending;
-    const target = (hover ? 1 : 0.8) * sceneState.power;
+    const target = (hover ? 1 : sceneState.dayness > 0.5 ? 0.92 : 0.8) * sceneState.power;
     mat.opacity = THREE.MathUtils.damp(mat.opacity, target, 8, dt);
     m.visible = mat.opacity > 0.02;
   });

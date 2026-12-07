@@ -38,6 +38,15 @@ interface UIState {
   heroProgress: number;
   /** floating label naming the action of the hovered 3D prop */
   sceneLabel: string | null;
+  /** the server's power button: lab dimmed + full-screen menu open */
+  powerOff: boolean;
+  /** the book-style dossier reader */
+  readerOpen: boolean;
+  setReaderOpen: (o: boolean) => void;
+  /** the Agent Run mini-game on the terminal */
+  gameOn: boolean;
+  setGameOn: (o: boolean) => void;
+  togglePower: (off?: boolean) => void;
   loadProgress: number;
   setLoadProgress: (p: number) => void;
   agentRuns: number;
@@ -71,6 +80,12 @@ export const useUI = create<UIState>((set, get) => ({
   sceneReady: false,
   heroProgress: 0,
   sceneLabel: null,
+  powerOff: false,
+  readerOpen: false,
+  setReaderOpen: (readerOpen) => set({ readerOpen }),
+  gameOn: false,
+  setGameOn: (gameOn) => set({ gameOn }),
+  togglePower: (off) => set({ powerOff: off ?? !get().powerOff }),
   loadProgress: 0,
   setLoadProgress: (loadProgress) => set({ loadProgress }),
   agentRuns: 0,
