@@ -6,3 +6,6 @@ playwright-report
 test-results
 *.log
 .DS_Store
+qa/baseline
+qa/after
+qa/shots
