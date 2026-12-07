@@ -5,7 +5,8 @@
  */
 import { useUI } from '@/store/ui';
 
-export type SoundName = 'tick' | 'key' | 'clunk' | 'fan' | 'pop' | 'whoosh' | 'success';
+export type SoundName =
+  'tick' | 'key' | 'clunk' | 'fan' | 'pop' | 'whoosh' | 'success' | 'spindown';
 
 let ctx: AudioContext | null = null;
 function ac(): AudioContext | null {
@@ -66,6 +67,9 @@ export function play(name: SoundName) {
       return blip(520, 0.09, 'sine', 0.12, 880);
     case 'whoosh':
       return noise(0.5, 0.06, 900, 0.2);
+    case 'spindown':
+      blip(240, 1.3, 'sawtooth', 0.025, 38);
+      return noise(1.3, 0.05, 300);
     case 'success':
       blip(660, 0.12, 'sine', 0.08);
       setTimeout(() => blip(990, 0.18, 'sine', 0.08), 90);

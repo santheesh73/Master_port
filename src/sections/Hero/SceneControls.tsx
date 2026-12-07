@@ -68,6 +68,17 @@ export function SceneControls({
           </span>
           <button
             type="button"
+            onClick={() => ui.getState().togglePower(true)}
+            className="rounded px-1 py-1 hover:text-accent-ink"
+            data-cursor="power"
+          >
+            press power
+          </button>
+          <span aria-hidden="true" className="px-1">
+            ·
+          </span>
+          <button
+            type="button"
             onClick={() => ui.getState().setGameOn(true)}
             className="rounded px-1 py-1 text-accent-ink hover:text-ink"
             data-cursor="play"

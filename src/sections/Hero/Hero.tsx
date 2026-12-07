@@ -121,8 +121,17 @@ function ScrollHint() {
   );
 }
 
+/** True while the element is near the viewport and the tab is visible (drives the render loop). */
 function useOnScreen(ref: React.RefObject<HTMLElement | null>) {
   const [on, setOn] = useState(true);
+  const [visible, setVisible] = useState(
+    () => typeof document === 'undefined' || document.visibilityState !== 'hidden',
+  );
+  useEffect(() => {
+    const onVis = () => setVisible(document.visibilityState !== 'hidden');
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -132,7 +141,7 @@ function useOnScreen(ref: React.RefObject<HTMLElement | null>) {
     io.observe(el);
     return () => io.disconnect();
   }, [ref]);
-  return on;
+  return on && visible;
 }
 
 /** < 768 px: the scene sits in its own framed card above the copy; no scroll pin. */

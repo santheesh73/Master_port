@@ -48,6 +48,13 @@ export function buildCommands(): Command[] {
       run: () => useUI.getState().setGameOn(true),
     },
     {
+      id: 'power',
+      group: 'Actions',
+      label: 'Power menu',
+      hint: 'the server’s power button',
+      run: () => useUI.getState().togglePower(true),
+    },
+    {
       id: 'copy-email',
       group: 'Actions',
       label: 'Copy email',
