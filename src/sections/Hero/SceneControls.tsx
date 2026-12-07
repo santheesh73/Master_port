@@ -4,7 +4,13 @@ import { play } from '@/lib/sound';
 /**
  * The interaction hint doubles as keyboard/touch-friendly controls for every scene interaction.
  */
-export function SceneControls({ interactive }: { interactive: boolean }) {
+export function SceneControls({
+  interactive,
+  align = 'end',
+}: {
+  interactive: boolean;
+  align?: 'start' | 'end';
+}) {
   const ui = useUI;
   const items: { label: string; run: () => void; verb: string }[] = [
     { label: 'click the screen', verb: 'run', run: () => ui.getState().runAgent() },
@@ -20,7 +26,9 @@ export function SceneControls({ interactive }: { interactive: boolean }) {
     { label: 'drag the mug', verb: 'drag', run: () => ui.getState().trigger('mug') },
   ];
   return (
-    <div className="flex flex-wrap items-center justify-end gap-x-1 gap-y-1 font-mono text-[0.7rem] tracking-[0.12em] text-muted">
+    <div
+      className={`flex flex-wrap items-center gap-x-1 gap-y-0.5 font-mono text-[0.7rem] tracking-[0.1em] text-muted ${align === 'end' ? 'justify-end' : 'justify-start'}`}
+    >
       {items.map((it, i) => (
         <span key={it.label} className="flex items-center">
           {i > 0 && (

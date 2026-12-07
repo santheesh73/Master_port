@@ -36,6 +36,8 @@ interface UIState {
   loaderDone: boolean;
   sceneReady: boolean;
   heroProgress: number;
+  /** floating label naming the action of the hovered 3D prop */
+  sceneLabel: string | null;
   loadProgress: number;
   setLoadProgress: (p: number) => void;
   agentRuns: number;
@@ -68,6 +70,7 @@ export const useUI = create<UIState>((set, get) => ({
   loaderDone: false,
   sceneReady: false,
   heroProgress: 0,
+  sceneLabel: null,
   loadProgress: 0,
   setLoadProgress: (loadProgress) => set({ loadProgress }),
   agentRuns: 0,

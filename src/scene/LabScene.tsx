@@ -28,8 +28,8 @@ export interface LabSceneProps {
   active: boolean;
   /** Simplified scene for phones / low-power devices. */
   lite: boolean;
-  /** Horizontal frame shift (fraction of width) so the desk clears the hero copy. */
-  offsetX: number;
+  /** Phone layout: the scene lives in a framed card above the copy. */
+  mobile: boolean;
 }
 
 function Post() {
@@ -70,7 +70,7 @@ function ReadySignal() {
   return null;
 }
 
-export default function LabScene({ active, lite, offsetX }: LabSceneProps) {
+export default function LabScene({ active, lite, mobile }: LabSceneProps) {
   const [quality, setQuality] = useState<'high' | 'low'>(lite ? 'low' : 'high');
   const high = quality === 'high' && !lite;
   return (
@@ -99,7 +99,7 @@ export default function LabScene({ active, lite, offsetX }: LabSceneProps) {
       <Progress />
       <ReadySignal />
       <LightRig shadows={high} />
-      <CameraRig offsetX={offsetX} mobile={lite} />
+      <CameraRig mobile={mobile} />
       <Room lite={lite} />
       <Desk />
       <Monitor />
