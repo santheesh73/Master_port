@@ -19,7 +19,7 @@ export function SceneLabel() {
       aria-hidden="true"
       className={`pointer-events-none fixed left-0 top-0 z-50 transition-opacity duration-200 ${label ? 'opacity-100' : 'opacity-0'}`}
     >
-      <span className="block whitespace-nowrap rounded-full border border-line bg-surface/90 px-2.5 py-1 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-ink shadow-lg backdrop-blur-md">
+      <span className="block whitespace-nowrap rounded-full border border-line bg-surface/90 px-2.5 py-1 font-display text-[0.8rem] font-semibold text-ink shadow-lg backdrop-blur-md">
         {label}
       </span>
     </div>

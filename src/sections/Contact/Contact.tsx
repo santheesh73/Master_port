@@ -41,9 +41,7 @@ export function Contact() {
                   key={r.k}
                   className="grid grid-cols-[4.5rem_1fr] items-center gap-3 py-4 sm:grid-cols-[6.5rem_1fr] sm:gap-4"
                 >
-                  <dt className="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-muted">
-                    {r.k}
-                  </dt>
+                  <dt className="font-display text-[0.875rem] font-semibold text-muted">{r.k}</dt>
                   <dd className="min-w-0">
                     {r.action ? (
                       <button
@@ -53,7 +51,7 @@ export function Contact() {
                         data-cursor="copy"
                       >
                         <span className="truncate">{r.v}</span>
-                        <span className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted group-hover:text-accent-ink">
+                        <span className="font-display text-[0.8rem] font-semibold text-muted group-hover:text-accent-ink">
                           {r.hint}
                         </span>
                       </button>
@@ -78,7 +76,7 @@ export function Contact() {
                 </div>
               ))}
             </dl>
-            <p className="mt-6 flex items-center gap-2 font-mono text-[0.72rem] text-muted">
+            <p className="mt-6 flex items-center gap-2 font-display text-[0.72rem] text-muted">
               <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
               {profile.status.detail}
             </p>
@@ -88,7 +86,7 @@ export function Contact() {
           </div>
         </div>
         <div className="mt-24">
-          <p className="mb-5 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-muted">
+          <p className="mb-5 font-display text-[0.875rem] font-semibold text-muted">
             <span className="text-accent-ink">▸</span> The workbench — pick anything up
           </p>
           <Workbench onOpenResume={() => useUI.getState().setReaderOpen(true)} />

@@ -20,9 +20,9 @@ export function LabCard({ item, index, total }: { item: LabItem; index: number; 
     >
       <LabCover item={item} />
       <div className="flex items-center justify-between gap-3">
-        <p className="eyebrow !text-[0.66rem]">{item.eyebrow}</p>
+        <p className="eyebrow !text-[0.85rem]">{item.eyebrow}</p>
         {item.soloBuild && (
-          <span className="shrink-0 rounded-full bg-ember/15 px-2 py-0.5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-ember-ink">
+          <span className="shrink-0 rounded-full bg-ember/15 px-2 py-0.5 font-display text-[0.8rem] font-semibold text-ember-ink">
             Solo build
           </span>
         )}
@@ -31,13 +31,16 @@ export function LabCard({ item, index, total }: { item: LabItem; index: number; 
       <p className="text-[0.95rem] leading-relaxed text-muted">{item.oneLiner}</p>
       <ul className="flex flex-wrap gap-1.5" aria-label="Tags">
         {item.tags.map((t) => (
-          <li key={t} className="rounded-md bg-raised px-2 py-1 font-mono text-[0.66rem] text-ink">
+          <li
+            key={t}
+            className="rounded-md bg-raised px-2 py-1 font-display font-medium text-[0.66rem] text-ink"
+          >
             {t}
           </li>
         ))}
       </ul>
       {meta && (
-        <p className="font-mono text-[0.68rem] text-muted">
+        <p className="font-display font-medium text-[0.68rem] text-muted">
           {meta.language && <span>{meta.language} · </span>}★ {meta.stars} · updated{' '}
           {ago(meta.updatedAt)}
         </p>

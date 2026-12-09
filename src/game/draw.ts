@@ -1,15 +1,15 @@
 import { GROUND, LEVELS, VIEW, type Entity, type Game } from './engine';
 
 const C = {
-  bg: '#060a16',
+  bg: '#131B23',
   grid: '#0e1630',
   far: '#0b1226',
-  ground: '#121a30',
-  groundTop: '#2ee6c5',
-  ink: '#e8ecf5',
-  muted: '#6f7891',
-  teal: '#2ee6c5',
-  ember: '#ff8a3d',
+  ground: '#212C38',
+  groundTop: '#FF9F45',
+  ink: '#E6EEF2',
+  muted: '#8A9AA8',
+  teal: '#FF9F45',
+  ember: '#FF6B5E',
   violet: '#9b7bff',
   red: '#ff5470',
   paper: '#f4f1ea',
@@ -80,9 +80,9 @@ const SPRITES = {
 };
 const PAL: Record<string, string> = {
   t: C.teal,
-  k: '#0b1124',
+  k: '#1A242E',
   w: '#ffffff',
-  i: '#c9d1e6',
+  i: '#C3D0D9',
   v: C.violet,
   p: C.paper,
   r: C.red,
@@ -107,7 +107,7 @@ function drawToken(ctx: CanvasRenderingContext2D, g: Game, e: Entity, x: number,
   const bob = Math.round(Math.sin(t * 4 + e.x) * 1.5);
   const y = e.y + bob;
   if (g.def.theme === 'kural') {
-    ctx.fillStyle = 'rgba(46,230,197,0.18)';
+    ctx.fillStyle = 'rgba(255,159,69,0.18)';
     ctx.fillRect(x - 1, y - 1, 12, 12);
     ctx.fillStyle = C.teal;
     ctx.font = 'bold 10px "Noto Sans Tamil", system-ui, sans-serif';
@@ -146,7 +146,7 @@ function drawFlag(ctx: CanvasRenderingContext2D, e: Entity, x: number, t: number
   const wave = Math.round(Math.sin(t * 6) * 1.5);
   ctx.fillStyle = C.teal;
   ctx.fillRect(x + 2, e.y + 2 + wave, 16, 10);
-  ctx.fillStyle = '#05070f';
+  ctx.fillStyle = '#10171E';
   ctx.font = 'bold 7px ui-monospace, monospace';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
@@ -231,6 +231,6 @@ export function drawGame(ctx: CanvasRenderingContext2D, g: Game, t: number) {
     }
   }
   // scanlines
-  ctx.fillStyle = 'rgba(46,230,197,0.035)';
+  ctx.fillStyle = 'rgba(255,159,69,0.035)';
   for (let y = 0; y < h; y += 3) ctx.fillRect(0, y, w, 1);
 }

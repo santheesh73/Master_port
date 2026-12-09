@@ -23,11 +23,11 @@ async function main() {
     await page.addStyleTag({
       content:
         // keep the copy in layout (visibility only) so the camera frames the set beside it
-        'header, nav, [data-hero-ui], [data-cursor-ring], .grain::before, .grain::after { visibility: hidden !important; }',
+        'header, nav, [data-hero-ui], [data-rain-glass], [data-cursor-ring], .grain::before, .grain::after { visibility: hidden !important; }',
     });
     await page.mouse.move(960, 540);
     await page.waitForTimeout(9000); // let typing finish
-    const png = await page.locator('canvas').first().screenshot({ type: 'png' });
+    const png = await page.locator('canvas:not([data-rain])').first().screenshot({ type: 'png' });
     const webp = await page.evaluate(async (b64) => {
       const img = new Image();
       img.src = `data:image/png;base64,${b64}`;

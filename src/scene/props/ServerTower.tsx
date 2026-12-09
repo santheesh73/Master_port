@@ -11,9 +11,9 @@ import { sceneState } from '../hooks/sceneState';
 const COLS = 4;
 const ROWS = 8;
 const dummy = new THREE.Object3D();
-const on = new THREE.Color('#2ee6c5');
-const hot = new THREE.Color('#ff8a3d');
-const off = new THREE.Color('#13203a');
+const on = new THREE.Color('#FF9F45');
+const hot = new THREE.Color('#8FC3D6');
+const off = new THREE.Color('#1E2833');
 
 export function ServerTower() {
   const leds = useRef<THREE.InstancedMesh>(null);

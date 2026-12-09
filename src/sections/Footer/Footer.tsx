@@ -18,7 +18,7 @@ export function Footer() {
           <p className="mt-4 text-muted">{profile.footer.signoff}</p>
         </div>
         <div className="flex flex-col gap-4 md:items-end">
-          <ul className="flex gap-5 font-mono text-[0.72rem] uppercase tracking-[0.16em]">
+          <ul className="flex gap-5 font-display text-[0.875rem] font-semibold">
             <li>
               <a
                 href={profile.links.github}
@@ -45,7 +45,7 @@ export function Footer() {
               </a>
             </li>
           </ul>
-          <p className="font-mono text-[0.68rem] text-muted">
+          <p className="font-display font-medium text-[0.68rem] text-muted">
             {profile.footer.copyright} · Last updated <time dateTime={__BUILD_TIME__}>{built}</time>
           </p>
           <button

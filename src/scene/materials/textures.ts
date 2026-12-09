@@ -27,13 +27,13 @@ export function rng(seed: number) {
 export function drawCity(ctx: CanvasRenderingContext2D, w: number, h: number, night: boolean) {
   const g = ctx.createLinearGradient(0, 0, 0, h);
   if (night) {
-    g.addColorStop(0, '#03050c');
-    g.addColorStop(0.7, '#0b1530');
-    g.addColorStop(1, '#13233f');
+    g.addColorStop(0, '#0C1218');
+    g.addColorStop(0.7, '#1A2530');
+    g.addColorStop(1, '#3A3330');
   } else {
-    g.addColorStop(0, '#bcd6e6');
-    g.addColorStop(0.75, '#f3e6cf');
-    g.addColorStop(1, '#f6dcb6');
+    g.addColorStop(0, '#B9C5CC');
+    g.addColorStop(0.75, '#CDD6DB');
+    g.addColorStop(1, '#D8DEE2');
   }
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
@@ -56,14 +56,14 @@ export function drawCity(ctx: CanvasRenderingContext2D, w: number, h: number, ni
       const bw = 26 + r() * 50;
       const bh = h * (layer ? 0.22 + r() * 0.3 : 0.35 + r() * 0.35);
       const y = h - bh;
-      ctx.fillStyle = night ? (layer ? '#0d1730' : '#081022') : layer ? '#9fb2bf' : '#7f93a3';
+      ctx.fillStyle = night ? (layer ? '#18222C' : '#121A22') : layer ? '#A3AFB7' : '#8A969E';
       ctx.fillRect(x, y, bw, bh);
       if (night) {
         for (let wy = y + 8; wy < h - 6; wy += 9) {
           for (let wx = x + 5; wx < x + bw - 5; wx += 8) {
             const p = r();
             if (p > 0.72) {
-              ctx.fillStyle = p > 0.96 ? '#2ee6c5' : p > 0.92 ? '#ff8a3d' : '#ffd9a0';
+              ctx.fillStyle = p > 0.96 ? '#FF9F45' : p > 0.92 ? '#8FC3D6' : '#ffd9a0';
               ctx.globalAlpha = 0.5 + r() * 0.5;
               ctx.fillRect(wx, wy, 3.5, 4);
               ctx.globalAlpha = 1;

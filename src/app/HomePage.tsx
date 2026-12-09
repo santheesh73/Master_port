@@ -46,11 +46,11 @@ export function HomePage() {
     <>
       <Helmet>
         <title>{`${profile.name} · AI Software Engineer`}</title>
-        <meta name="theme-color" content={theme === 'dark' ? '#05070F' : '#F4F1EA'} />
+        <meta name="theme-color" content={theme === 'dark' ? '#10171E' : '#F4F1EA'} />
       </Helmet>
       <a
         href="#main"
-        className="sr-only-focusable fixed left-4 top-4 z-[130] rounded-full bg-accent-ink px-4 py-2 font-mono text-xs text-on-accent"
+        className="sr-only-focusable fixed left-4 top-4 z-[130] rounded-full bg-accent-ink px-4 py-2 font-display font-medium text-xs text-on-accent"
       >
         Skip to content
       </a>

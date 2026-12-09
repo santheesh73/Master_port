@@ -18,7 +18,7 @@ export function clearHover() {
 
 /** Additive fresnel shell: a subtle teal rim glow drawn over a hovered prop. */
 export const rimMat = new THREE.ShaderMaterial({
-  uniforms: { color: { value: new THREE.Color('#2ee6c5') }, strength: { value: 1.4 } },
+  uniforms: { color: { value: new THREE.Color('#FF9F45') }, strength: { value: 1.4 } },
   vertexShader: /* glsl */ `
     varying vec3 vN; varying vec3 vV;
     void main() {

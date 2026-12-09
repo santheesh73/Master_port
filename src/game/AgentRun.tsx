@@ -179,7 +179,7 @@ export default function AgentRun() {
       data-lenis-prevent
     >
       <motion.div
-        className="absolute inset-0 bg-[#03050c]"
+        className="absolute inset-0 bg-[#0C1218]"
         initial={{ opacity: 0 }}
         animate={{ opacity: shown ? 0.94 : 0.25 }}
         transition={{ duration: reduced ? 0 : 0.5 }}
@@ -193,30 +193,30 @@ export default function AgentRun() {
         transition={{ type: 'spring', stiffness: 160, damping: 22 }}
       >
         {/* HUD */}
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-3 font-mono text-[0.78rem] text-[#c9d1e6]">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3 font-mono text-[0.78rem] text-[#C3D0D9]">
           <p className="flex items-center gap-4" aria-live="polite">
-            <span className="text-[#2ee6c5]">
+            <span className="text-[#FF9F45]">
               agent.run ▸ L{hud.level + 1}/{LEVELS.length} {LEVELS[hud.level]!.name}
             </span>
             <span aria-label={`${hud.lives} lives`}>
               <span className="text-[#ff5470]">{'♥'.repeat(Math.max(0, hud.lives))}</span>
-              <span className="text-[#3a4563]">{'♥'.repeat(3 - Math.max(0, hud.lives))}</span>
+              <span className="text-[#3D4C5B]">{'♥'.repeat(3 - Math.max(0, hud.lives))}</span>
             </span>
             <span>◆ {hud.tokens} tokens</span>
             <span className="tabular-nums">⏱ {secs}s</span>
-            {best !== null && <span className="text-[#7d87a0]">best {best}s</span>}
+            {best !== null && <span className="text-[#8A9AA8]">best {best}s</span>}
           </p>
           <button
             type="button"
             onClick={close}
-            className="rounded-full border border-[#3a4563] bg-[#0b1124] px-3.5 py-1.5 text-[0.72rem] uppercase tracking-[0.14em] text-[#e8ecf5] hover:border-[#2ee6c5]"
+            className="rounded-full border border-[#3D4C5B] bg-[#1A242E] px-3.5 py-1.5 text-[0.72rem] uppercase tracking-[0.14em] text-[#E6EEF2] hover:border-[#FF9F45]"
           >
             Exit · Esc
           </button>
         </div>
 
         {/* the terminal */}
-        <div className="relative overflow-hidden rounded-xl border border-[#1f2944] bg-[#060a16] shadow-[0_0_0_6px_#0b0f1c,0_40px_120px_-30px_rgba(46,230,197,0.35)]">
+        <div className="relative overflow-hidden rounded-xl border border-[#2B3846] bg-[#131B23] shadow-[0_0_0_6px_#0b0f1c,0_40px_120px_-30px_rgba(255,159,69,0.35)]">
           <canvas
             ref={canvas}
             className="block aspect-[384/176] w-full [image-rendering:pixelated]"
@@ -224,18 +224,18 @@ export default function AgentRun() {
             role="img"
           />
           {hud.status === 'ready' && (
-            <div className="absolute inset-x-0 bottom-4 text-center font-mono text-[0.78rem] text-[#c9d1e6]">
+            <div className="absolute inset-x-0 bottom-4 text-center font-mono text-[0.78rem] text-[#C3D0D9]">
               <span className="hidden sm:inline">← → / A D to run · Space / ↑ to jump · </span>
-              <span className="text-[#2ee6c5]">press Space to start</span>
+              <span className="text-[#FF9F45]">press Space to start</span>
             </div>
           )}
           {hud.status === 'won' && (
-            <div className="absolute inset-0 grid place-items-center bg-[#060a16]/85 p-6 text-center">
+            <div className="absolute inset-0 grid place-items-center bg-[#131B23]/85 p-6 text-center">
               <div>
-                <p className="font-display text-2xl font-bold text-[#e8ecf5] md:text-3xl">
+                <p className="font-display text-2xl font-bold text-[#E6EEF2] md:text-3xl">
                   Task complete in {finalTime} s
                 </p>
-                <p className="mt-1 font-mono text-[0.75rem] text-[#7d87a0]">
+                <p className="mt-1 font-mono text-[0.75rem] text-[#8A9AA8]">
                   {hud.tokens} tokens · best {best ?? finalTime} s · Space to run again
                 </p>
                 <button
@@ -244,7 +244,7 @@ export default function AgentRun() {
                     close();
                     window.setTimeout(() => scrollToId('work'), 80);
                   }}
-                  className="mt-5 rounded-full bg-[#2ee6c5] px-5 py-2.5 font-mono text-[0.78rem] uppercase tracking-[0.12em] text-[#05070f]"
+                  className="mt-5 rounded-full bg-[#FF9F45] px-5 py-2.5 font-mono text-[0.78rem] uppercase tracking-[0.12em] text-[#10171E]"
                 >
                   See how I build real agents →
                 </button>
@@ -252,15 +252,15 @@ export default function AgentRun() {
             </div>
           )}
           {hud.status === 'lost' && (
-            <div className="absolute inset-0 grid place-items-center bg-[#060a16]/85 p-6 text-center">
+            <div className="absolute inset-0 grid place-items-center bg-[#131B23]/85 p-6 text-center">
               <div>
-                <p className="font-display text-2xl font-bold text-[#ff8a3d] md:text-3xl">
+                <p className="font-display text-2xl font-bold text-[#FF6B5E] md:text-3xl">
                   Agent failed
                 </p>
                 <button
                   type="button"
                   onClick={restart}
-                  className="mt-4 rounded-full border border-[#ff8a3d] px-5 py-2.5 font-mono text-[0.78rem] uppercase tracking-[0.12em] text-[#ff8a3d]"
+                  className="mt-4 rounded-full border border-[#FF6B5E] px-5 py-2.5 font-mono text-[0.78rem] uppercase tracking-[0.12em] text-[#FF6B5E]"
                 >
                   Retry (Space)
                 </button>
@@ -276,7 +276,7 @@ export default function AgentRun() {
               type="button"
               aria-label="Run left"
               {...hold('left')}
-              className="grid h-16 w-16 touch-none select-none place-items-center rounded-2xl border border-[#3a4563] bg-[#0b1124] text-2xl text-[#e8ecf5] active:bg-[#16203a]"
+              className="grid h-16 w-16 touch-none select-none place-items-center rounded-2xl border border-[#3D4C5B] bg-[#1A242E] text-2xl text-[#E6EEF2] active:bg-[#26323F]"
             >
               ◀
             </button>
@@ -284,7 +284,7 @@ export default function AgentRun() {
               type="button"
               aria-label="Run right"
               {...hold('right')}
-              className="grid h-16 w-16 touch-none select-none place-items-center rounded-2xl border border-[#3a4563] bg-[#0b1124] text-2xl text-[#e8ecf5] active:bg-[#16203a]"
+              className="grid h-16 w-16 touch-none select-none place-items-center rounded-2xl border border-[#3D4C5B] bg-[#1A242E] text-2xl text-[#E6EEF2] active:bg-[#26323F]"
             >
               ▶
             </button>
@@ -293,7 +293,7 @@ export default function AgentRun() {
             type="button"
             aria-label="Jump"
             {...hold('jump')}
-            className="grid h-16 w-20 touch-none select-none place-items-center rounded-2xl border border-[#2ee6c5] bg-[#0b1124] text-2xl text-[#2ee6c5] active:bg-[#0f2a2a]"
+            className="grid h-16 w-20 touch-none select-none place-items-center rounded-2xl border border-[#FF9F45] bg-[#1A242E] text-2xl text-[#FF9F45] active:bg-[#0f2a2a]"
           >
             ⤒
           </button>

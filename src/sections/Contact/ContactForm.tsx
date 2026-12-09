@@ -24,7 +24,7 @@ export function mailtoHref(v: { name: string; email: string; message: string }) 
 }
 
 const field =
-  'w-full rounded-xl border border-line bg-bg px-4 py-3 text-ink placeholder:text-muted/80 focus:border-accent focus:outline-none focus-visible:outline-none';
+  'w-full rounded-pane border border-line/70 bg-bg/55 px-4 py-3 text-ink placeholder:text-muted/80 focus:border-accent focus:outline-none focus-visible:outline-none';
 
 export function ContactForm() {
   const endpoint = import.meta.env.VITE_FORM_ENDPOINT?.trim();
@@ -83,13 +83,13 @@ export function ContactForm() {
         <h3 id="form-title" className="font-display text-xl font-bold text-ink">
           Or leave a message
         </h3>
-        <span className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted">
+        <span className="font-display text-[0.8rem] font-semibold text-muted">
           {endpoint ? 'goes to my inbox' : 'opens your mail app'}
         </span>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">
+          <span className="mb-1.5 block font-display text-[0.875rem] font-semibold text-muted">
             Name
           </span>
           <input
@@ -108,7 +108,7 @@ export function ContactForm() {
           )}
         </label>
         <label className="block">
-          <span className="mb-1.5 block font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">
+          <span className="mb-1.5 block font-display text-[0.875rem] font-semibold text-muted">
             Email
           </span>
           <input
@@ -129,7 +129,7 @@ export function ContactForm() {
         </label>
       </div>
       <label className="block">
-        <span className="mb-1.5 block font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">
+        <span className="mb-1.5 block font-display text-[0.875rem] font-semibold text-muted">
           Message
         </span>
         <textarea
@@ -166,7 +166,7 @@ export function ContactForm() {
         >
           {status === 'sending' ? 'Sending…' : 'Send'} <span aria-hidden="true">→</span>
         </button>
-        <p role="status" aria-live="polite" className="font-mono text-xs">
+        <p role="status" aria-live="polite" className="font-display font-medium text-xs">
           {status === 'sent' && (
             <span className="text-accent-ink">
               ✓{' '}

@@ -4,7 +4,7 @@ export const projects: Project[] = [
   {
     id: 'kural',
     name: 'Kural',
-    eyebrow: '01 · Voice AI · Accessibility',
+    eyebrow: 'Voice AI, accessibility',
     title: 'Websites that listen in Tamil.',
     summary:
       'Ask “என் கரண்ட் பில் எவ்வளவு?” and hear the answer. Kural maps a spoken Tamil or English request to a compiled, signed browser skill and speaks the result back.',
@@ -36,7 +36,7 @@ export const projects: Project[] = [
   {
     id: 'claimpilot',
     name: 'ClaimPilot',
-    eyebrow: '02 · Agentic AI · Health insurance',
+    eyebrow: 'Agentic AI, health insurance',
     title: 'Fighting claim rejections with an agent.',
     summary:
       'Claim rejections in India are opaque, and checking an insurer’s clause against eighty pages of policy wording is where most people give up.',
@@ -68,7 +68,7 @@ export const projects: Project[] = [
   {
     id: 'codesentra',
     name: 'CodeSentra',
-    eyebrow: '03 · Developer tools · Code intelligence',
+    eyebrow: 'Developer tools, code intelligence',
     title: 'A second opinion for any codebase.',
     summary:
       'Two systems in one app. Scan reads a zip or a public repo and tells you what the project is, what is done, what is left and what is broken.',
@@ -101,7 +101,7 @@ export const projects: Project[] = [
   {
     id: 'pulse',
     name: 'Pulse',
-    eyebrow: '04 · Platform · Incident response',
+    eyebrow: 'Platform, incident response',
     title: 'When production breaks, the right person knows in seconds.',
     summary:
       'An incident orchestration platform in the spirit of PagerDuty: alerts in, the right human paged exactly once, every action on the record.',

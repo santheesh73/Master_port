@@ -107,8 +107,8 @@ export default function PowerMenu() {
         animate={{ opacity: 1 }}
         transition={{ delay: reduced ? 0 : 0.5, duration: 0.3 }}
       >
-        <p className="font-mono text-[0.72rem] uppercase tracking-[0.24em] text-[#7d87a0]">
-          <span className="text-[#ff8a3d]">●</span> lab powered down · pick a destination
+        <p className="font-mono text-[0.72rem] uppercase tracking-[0.24em] text-[#8A9AA8]">
+          <span className="text-[#FF6B5E]">●</span> lab powered down · pick a destination
         </p>
         <ol className="pointer-events-auto mt-6 w-fit">
           {POWER_ITEMS.map((it, i) => (
@@ -124,10 +124,10 @@ export default function PowerMenu() {
                 onClick={() => pick(it.run)}
                 className="group flex items-baseline gap-5 py-1 text-left outline-none md:gap-8"
               >
-                <span className="w-8 font-mono text-[0.8rem] text-[#7d87a0] group-hover:text-[#2ee6c5] group-focus-visible:text-[#2ee6c5]">
+                <span className="w-8 font-mono text-[0.8rem] text-[#8A9AA8] group-hover:text-[#FF9F45] group-focus-visible:text-[#FF9F45]">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <span className="font-display text-[clamp(1.9rem,5.4vw,4.4rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#e8ecf5] transition-colors group-hover:text-[#2ee6c5] group-focus-visible:text-[#2ee6c5] group-focus-visible:underline">
+                <span className="font-display text-[clamp(1.9rem,5.4vw,4.4rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#E6EEF2] transition-colors group-hover:text-[#FF9F45] group-focus-visible:text-[#FF9F45] group-focus-visible:underline">
                   {it.label}
                 </span>
               </button>
@@ -137,9 +137,9 @@ export default function PowerMenu() {
         <button
           type="button"
           onClick={close}
-          className="pointer-events-auto absolute right-6 top-6 flex items-center gap-2 rounded-full border border-[#3a4563] px-4 py-2 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-[#e8ecf5] hover:border-[#2ee6c5] md:right-10 md:top-8"
+          className="pointer-events-auto absolute right-6 top-6 flex items-center gap-2 rounded-full border border-[#3D4C5B] px-4 py-2 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-[#E6EEF2] hover:border-[#FF9F45] md:right-10 md:top-8"
         >
-          <span className="text-[#2ee6c5]" aria-hidden="true">
+          <span className="text-[#FF9F45]" aria-hidden="true">
             ⏻
           </span>
           Power on · Esc

@@ -5,7 +5,7 @@ test('scene controls run the agent and pull the lever', async ({ page, isMobile 
   test.skip(isMobile, 'controls row is desktop-only; touch uses the scene directly');
   await prime(page, 'dark');
   await page.goto('/');
-  await page.locator('#home canvas').waitFor({ state: 'attached' });
+  await page.locator('#home canvas:not([data-rain])').waitFor({ state: 'attached' });
   await page.getByRole('button', { name: 'click the screen' }).click();
   await expect(page.locator('[data-terminal-mirror]')).toContainText('ready for your task.', {
     timeout: 8000,

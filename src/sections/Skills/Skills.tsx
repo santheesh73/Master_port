@@ -8,14 +8,16 @@ export function Skills() {
         <div>
           <p className="eyebrow">{s.eyebrow}</p>
           <h2 id="skills-title" className="mt-4 font-display text-h3 font-bold text-ink">
-            {s.heading}{' '}
-            <span className="font-serif font-normal italic text-accent-ink">{s.accentWord}</span>
+            {s.heading} {s.accentWord}
           </h2>
         </div>
-        <div className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2">
+        <div className="glass grid gap-px overflow-hidden rounded-card sm:grid-cols-2">
           {skills.map((g) => (
-            <div key={g.group} className="bg-surface p-6">
-              <h3 className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-accent-ink">
+            <div
+              key={g.group}
+              className="p-6 [&:nth-child(n+2)]:border-line/50 sm:[&:nth-child(n+3)]:border-t sm:[&:nth-child(even)]:border-l max-sm:[&:nth-child(n+2)]:border-t"
+            >
+              <h3 className="font-display text-[0.95rem] font-semibold text-accent-ink">
                 {g.group}
               </h3>
               <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2">

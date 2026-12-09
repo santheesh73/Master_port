@@ -53,24 +53,36 @@
 
 @layer components {
   .eyebrow {
-    @apply font-mono text-[0.72rem] uppercase tracking-[0.22em] text-accent-ink;
+    @apply font-display text-[0.95rem] font-semibold tracking-[-0.005em] text-accent-ink;
   }
   .btn {
-    @apply inline-flex items-center gap-2 rounded-full px-5 py-3 font-mono text-[0.8rem] uppercase tracking-[0.14em] transition-[transform,background-color,color,box-shadow] duration-300 ease-out;
+    @apply inline-flex items-center gap-2 rounded-full px-6 py-3 font-display text-[0.98rem] font-semibold tracking-[-0.01em] transition-[transform,background-color,color,box-shadow,border-color] duration-300 ease-out;
   }
   .btn-primary {
     @apply btn bg-accent-ink text-on-accent hover:-translate-y-0.5;
-    box-shadow: 0 10px 30px -12px rgb(var(--accent) / 0.7);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      0 14px 34px -14px rgb(var(--accent) / 0.75);
   }
   .btn-ghost {
-    @apply btn border border-line text-ink hover:border-accent hover:text-accent-ink;
+    @apply btn glass text-ink hover:text-accent-ink;
+  }
+  .glass {
+    background: rgb(var(--glass) / var(--glass-alpha));
+    border: 1px solid rgb(var(--line) / 0.55);
+    box-shadow: inset 0 1px 0 rgb(var(--glass) / var(--glass-edge));
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    backdrop-filter: blur(18px) saturate(1.2);
   }
   .panel {
-    @apply rounded-card border border-line/70 bg-surface;
+    @apply glass rounded-card;
   }
   .kolam-bg {
-    background-image: radial-gradient(rgb(var(--muted) / 0.22) 1px, transparent 1.4px);
-    background-size: 22px 22px;
+    background-image: repeating-linear-gradient(
+      102deg,
+      transparent 0 26px,
+      rgb(var(--ember) / 0.07) 26px 27px
+    );
   }
   .sr-only-focusable:not(:focus) {
     @apply sr-only;
@@ -173,11 +185,11 @@
 
 /* The terminal's last frame: the hero dissolves into this, and the Stats band wears it. */
 .terminal-band {
-  background-color: #060a16;
+  background-color: #131b23;
   background-image:
-    repeating-linear-gradient(0deg, rgb(46 230 197 / 0.025) 0 1px, transparent 1px 4px),
-    linear-gradient(rgb(46 230 197 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(46 230 197 / 0.05) 1px, transparent 1px);
+    repeating-linear-gradient(0deg, rgb(255 159 69 / 0.025) 0 1px, transparent 1px 4px),
+    linear-gradient(rgb(255 159 69 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 159 69 / 0.05) 1px, transparent 1px);
   background-size:
     auto,
     48px 48px,
@@ -214,5 +226,25 @@
   .lab-fade {
     -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 3rem), transparent 100%);
     mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 3rem), transparent 100%);
+  }
+}
+
+/* Journey: a drop lands on the current stop */
+.journey-ripple {
+  fill: none;
+  stroke: rgb(var(--accent));
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: journey-ripple 2.2s ease-out infinite;
+}
+@keyframes journey-ripple {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
   }
 }

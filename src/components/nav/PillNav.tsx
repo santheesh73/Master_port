@@ -51,7 +51,7 @@ export function PillNav() {
       onFocusCapture={() => setHidden(false)}
       className="pointer-events-none fixed inset-x-0 bottom-3 z-50 flex justify-center px-2 md:bottom-6"
     >
-      <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-line/80 bg-surface/80 p-1.5 shadow-[0_20px_50px_-20px_rgb(0_0_0/0.6)] backdrop-blur-xl">
+      <div className="pointer-events-auto flex items-center gap-1 glass rounded-full p-1.5 shadow-[0_20px_50px_-20px_rgb(0_0_0/0.6)]">
         <ul className="flex items-center">
           {ITEMS.map((it) => {
             const on = active === it.id;
@@ -66,7 +66,7 @@ export function PillNav() {
                     if (it.id === 'home') scrollToY(0);
                     else scrollToId(it.id);
                   }}
-                  className={`relative block rounded-full px-2.5 py-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] transition-colors sm:px-3.5 sm:text-[0.72rem] ${on ? 'text-on-accent' : 'text-muted hover:text-ink'}`}
+                  className={`relative block rounded-full px-2.5 py-2 font-display text-[0.875rem] font-semibold transition-colors sm:px-3.5 sm:text-[0.72rem] ${on ? 'text-on-accent' : 'text-muted hover:text-ink'}`}
                 >
                   {on && (
                     <motion.span
@@ -83,7 +83,7 @@ export function PillNav() {
         </ul>
         <span className="mx-1 hidden h-6 w-px bg-line sm:block" aria-hidden="true" />
         <span
-          className="hidden items-center gap-2 px-2 font-mono text-[0.72rem] text-muted lg:flex"
+          className="hidden items-center gap-2 px-2 font-display font-medium text-[0.72rem] text-muted lg:flex"
           aria-label={`Local time in Coimbatore: ${time}`}
         >
           <span className="relative flex h-2 w-2" aria-hidden="true">

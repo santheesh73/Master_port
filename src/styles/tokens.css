@@ -1,36 +1,46 @@
-/* Theme tokens. Channels are space-separated RGB so Tailwind can apply alpha. */
+/*
+ * Monsoon Glass. A rainy Coimbatore night seen through a window: wet slate, frosted glass,
+ * mist-white type and one warm sodium street light. Light theme is the overcast morning after.
+ * Channels are space-separated RGB so Tailwind can apply alpha.
+ */
 :root,
 [data-theme='dark'] {
-  --bg: 5 7 15; /* #05070F */
-  --surface: 11 16 32; /* #0B1020 */
-  --raised: 18 26 48; /* #121A30 */
-  --ink: 232 236 245; /* #E8ECF5 */
-  --muted: 138 147 168; /* #8A93A8 */
-  --line: 38 48 76;
-  --accent: 46 230 197; /* #2EE6C5 */
-  --accent-ink: 46 230 197; /* text-safe accent */
-  --ember: 255 138 61; /* #FF8A3D */
-  --ember-ink: 255 138 61;
-  --on-accent: 5 7 15;
-  --grain-opacity: 0.07;
+  --bg: 24 33 43; /* #18212B wet slate */
+  --surface: 31 42 53; /* #1F2A35 */
+  --raised: 39 52 66; /* #273442 */
+  --ink: 230 238 242; /* #E6EEF2 mist */
+  --muted: 154 170 184; /* #9AAAB8 rain grey */
+  --line: 52 66 79; /* #34424F */
+  --accent: 255 159 69; /* #FF9F45 sodium street light */
+  --accent-ink: 255 174 99; /* #FFAE63 text-safe */
+  --ember: 143 195 214; /* #8FC3D6 rain blue, the cool counterpart */
+  --ember-ink: 143 195 214;
+  --on-accent: 26 18 8; /* #1A1208 */
+  --glass: 230 238 242;
+  --glass-alpha: 0.055;
+  --glass-edge: 0.16;
+  --grain-opacity: 0.05;
   --nav-h: 4rem;
-  --vignette: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.55) 100%);
+  --vignette: radial-gradient(ellipse at center, transparent 55%, rgb(8 12 16 / 0.5) 100%);
   color-scheme: dark;
 }
 
 [data-theme='light'] {
-  --bg: 244 241 234; /* #F4F1EA */
-  --surface: 255 253 248;
-  --raised: 232 226 212;
-  --ink: 14 18 34; /* #0E1222 */
-  --muted: 72 79 98; /* #484F62 — 7:1 on paper */
-  --line: 188 179 160; /* defined card borders and rules */
-  --accent: 12 122 107; /* #0C7A6B — passes AA as text and as a 3:1 UI colour on paper */
-  --accent-ink: 10 108 95; /* #0A6C5F — AA on paper for small text */
-  --ember: 224 100 30; /* #E0641E */
-  --ember-ink: 168 70 14; /* #A8460E — AA on paper */
+  --bg: 220 228 232; /* #DCE4E8 overcast */
+  --surface: 238 243 245; /* #EEF3F5 */
+  --raised: 203 214 220; /* #CBD6DC */
+  --ink: 21 32 43; /* #15202B */
+  --muted: 68 82 96; /* #445260 */
+  --line: 168 183 194; /* #A8B7C2 */
+  --accent: 180 86 15; /* #B4560F wet sodium */
+  --accent-ink: 148 70 11; /* #94460B AA as small text */
+  --ember: 47 111 134; /* #2F6F86 */
+  --ember-ink: 39 94 114; /* #275E72 */
   --on-accent: 255 255 255;
-  --grain-opacity: 0.035;
-  --vignette: radial-gradient(ellipse at center, transparent 70%, rgb(80 60 20 / 0.08) 100%);
+  --glass: 255 255 255;
+  --glass-alpha: 0.5;
+  --glass-edge: 0.9;
+  --grain-opacity: 0.03;
+  --vignette: radial-gradient(ellipse at center, transparent 70%, rgb(40 60 80 / 0.08) 100%);
   color-scheme: light;
 }

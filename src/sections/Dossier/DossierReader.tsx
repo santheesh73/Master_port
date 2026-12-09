@@ -9,7 +9,7 @@ import { dossierFacts, dossierPages, pageTitle, type DossierPage } from './pages
 
 const { profile, projects, journey, skills } = dossierFacts;
 const paper = 'bg-[#fbf8f1] text-[#16192a]';
-const label = 'font-mono text-[0.62rem] uppercase tracking-[0.2em] text-[#0a6c5f]';
+const label = 'font-mono text-[0.62rem] uppercase tracking-[0.2em] text-[#9A4A0D]';
 
 function Page({ page, n }: { page: DossierPage | undefined; n: number }) {
   if (!page) return <div className={`h-full w-full ${paper}`} />;
@@ -87,14 +87,14 @@ function Page({ page, n }: { page: DossierPage | undefined; n: number }) {
           <ul className="mt-4 space-y-1.5 text-[0.8rem] leading-snug text-[#3d4357]">
             {p.howIBuiltIt.slice(0, 3).map((h) => (
               <li key={h} className="flex gap-2">
-                <span className="text-[#0a6c5f]" aria-hidden="true">
+                <span className="text-[#9A4A0D]" aria-hidden="true">
                   ▸
                 </span>
                 {h}
               </li>
             ))}
           </ul>
-          <p className="mt-4 border-l-2 border-[#0a6c5f] pl-3 text-[0.82rem] italic text-[#3d4357]">
+          <p className="mt-4 border-l-2 border-[#9A4A0D] pl-3 text-[0.82rem] italic text-[#3d4357]">
             {p.pipelineCaption}
           </p>
           <p className="mt-4 font-mono text-[0.68rem] text-[#5b6275]">
@@ -142,7 +142,7 @@ function Page({ page, n }: { page: DossierPage | undefined; n: number }) {
           <a
             href={profile.resumePath}
             download
-            className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-[#0a6c5f] px-5 py-2.5 font-mono text-[0.74rem] uppercase tracking-[0.12em] text-[#ffffff]"
+            className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-[#9A4A0D] px-5 py-2.5 font-mono text-[0.74rem] uppercase tracking-[0.12em] text-[#ffffff]"
           >
             Download PDF <span aria-hidden="true">↓</span>
           </a>
@@ -295,7 +295,7 @@ export default function DossierReader() {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[96] grid place-items-center bg-[#05070f]/85 p-3 backdrop-blur-sm md:p-8"
+      className="fixed inset-0 z-[96] grid place-items-center bg-[#10171E]/85 p-3 backdrop-blur-sm md:p-8"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       onMouseDown={(e) => e.target === e.currentTarget && close()}
@@ -310,15 +310,15 @@ export default function DossierReader() {
         data-at={at}
         className="flex w-full max-w-[1100px] flex-col items-center gap-4"
       >
-        <div className="flex w-full items-center justify-between gap-3 font-mono text-[0.72rem] text-[#c9d1e6]">
+        <div className="flex w-full items-center justify-between gap-3 font-mono text-[0.72rem] text-[#C3D0D9]">
           <p aria-live="polite">
-            <span className="text-[#2ee6c5]">dossier ▸</span> {title}
+            <span className="text-[#FF9F45]">dossier ▸</span> {title}
           </p>
           <div className="flex items-center gap-2">
             <a
               href={profile.resumePath}
               download
-              className="rounded-full border border-[#3a4563] px-3.5 py-1.5 uppercase tracking-[0.12em] hover:border-[#2ee6c5]"
+              className="rounded-full border border-[#3D4C5B] px-3.5 py-1.5 uppercase tracking-[0.12em] hover:border-[#FF9F45]"
             >
               Download PDF
             </a>
@@ -326,7 +326,7 @@ export default function DossierReader() {
               type="button"
               onClick={close}
               data-autofocus
-              className="rounded-full border border-[#3a4563] px-3.5 py-1.5 uppercase tracking-[0.12em] hover:border-[#2ee6c5]"
+              className="rounded-full border border-[#3D4C5B] px-3.5 py-1.5 uppercase tracking-[0.12em] hover:border-[#FF9F45]"
             >
               Close · Esc
             </button>
@@ -394,13 +394,13 @@ export default function DossierReader() {
           )}
         </div>
 
-        <div className="flex items-center gap-4 font-mono text-[0.78rem] text-[#c9d1e6]">
+        <div className="flex items-center gap-4 font-mono text-[0.78rem] text-[#C3D0D9]">
           <button
             type="button"
             onClick={() => go(-1)}
             disabled={at === 0}
             aria-label="Previous page"
-            className="grid h-11 w-11 place-items-center rounded-full border border-[#3a4563] hover:border-[#2ee6c5] disabled:opacity-35"
+            className="grid h-11 w-11 place-items-center rounded-full border border-[#3D4C5B] hover:border-[#FF9F45] disabled:opacity-35"
           >
             ←
           </button>
@@ -412,7 +412,7 @@ export default function DossierReader() {
             onClick={() => go(1)}
             disabled={at >= total - 1}
             aria-label="Next page"
-            className="grid h-11 w-11 place-items-center rounded-full border border-[#3a4563] hover:border-[#2ee6c5] disabled:opacity-35"
+            className="grid h-11 w-11 place-items-center rounded-full border border-[#3D4C5B] hover:border-[#FF9F45] disabled:opacity-35"
           >
             →
           </button>

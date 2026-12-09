@@ -53,7 +53,7 @@ export const profile: Profile = {
     english: '“What we have learned is a handful of sand.” — Avvaiyar',
   },
   contact: {
-    eyebrow: '04 / Contact',
+    eyebrow: 'Contact',
     heading: "Let's build",
     accentWord: 'something.',
     line: 'Everything about me is on this workbench. Pick things up, open the dossier, copy my card.',

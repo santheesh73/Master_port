@@ -47,7 +47,10 @@ export function Lab() {
             intro={s.intro}
           />
           <div className="flex items-center gap-2">
-            <p className="mr-2 font-mono text-[0.78rem] tabular-nums text-muted" aria-live="polite">
+            <p
+              className="mr-2 font-display font-medium text-[0.78rem] tabular-nums text-muted"
+              aria-live="polite"
+            >
               <span className="text-ink">{current + 1}</span> / {lab.length}
             </p>
             <button

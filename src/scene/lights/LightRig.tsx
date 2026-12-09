@@ -6,12 +6,12 @@ import { applyDayness } from '../materials/palette';
 import { sceneState } from '../hooks/sceneState';
 
 const lerp = THREE.MathUtils.lerp;
-const fogNight = new THREE.Color('#070a16');
-const fogDay = new THREE.Color('#e9ece6');
-const ambNight = new THREE.Color('#8fa6ff');
-const ambDay = new THREE.Color('#fff3e2');
-const windowNight = new THREE.Color('#4fd8c4');
-const windowDay = new THREE.Color('#fff0d2');
+const fogNight = new THREE.Color('#131B23');
+const fogDay = new THREE.Color('#D5DDE2');
+const ambNight = new THREE.Color('#9FB4C4');
+const ambDay = new THREE.Color('#EEF3F6');
+const windowNight = new THREE.Color('#FFB066');
+const windowDay = new THREE.Color('#DFE8EE');
 
 export type Tier = 'high' | 'medium' | 'low';
 
@@ -71,10 +71,10 @@ export function LightRig({ tier }: { tier: Tier }) {
 
   return (
     <>
-      <ambientLight ref={amb} color="#8fa6ff" />
+      <ambientLight ref={amb} color="#9FB4C4" />
       {/* sky above, warm floor bounce below */}
-      <hemisphereLight ref={hemi} args={['#dfe8ff', '#8a5a32', 0.4]} />
-      {/* window light: teal rim at night, sun by day; the one shadow caster */}
+      <hemisphereLight ref={hemi} args={['#DBE6EE', '#4A5058', 0.4]} />
+      {/* window light: sodium street light at night, overcast sky by day; the one shadow caster */}
       <directionalLight
         ref={win}
         position={[2.6, 3.6, -3.2]}
@@ -93,13 +93,13 @@ export function LightRig({ tier }: { tier: Tier }) {
       {/* monitor key light */}
       <pointLight
         ref={screen}
-        color="#8ff5e0"
+        color="#FFB066"
         position={[0, 1.25, 0.25]}
         distance={2.8}
         decay={1.4}
       />
       {/* soft front fill so the set never goes muddy */}
-      <directionalLight ref={fill} color="#c9d6ff" position={[1.5, 2.5, 4]} />
+      <directionalLight ref={fill} color="#C8D6E0" position={[1.5, 2.5, 4]} />
     </>
   );
 }

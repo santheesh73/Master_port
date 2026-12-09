@@ -11,6 +11,7 @@ import { setHeroFrame } from '@/scene/hooks/sceneState';
 import { HeroStill } from './HeroStill';
 import { SceneControls } from './SceneControls';
 import { SceneLabel } from './SceneLabel';
+import { RainGlass } from './RainGlass';
 import { StatsGrid, statsSummary } from '@/sections/Stats/Stats';
 
 const LabScene = lazy(() => import('@/scene/LabScene'));
@@ -33,7 +34,7 @@ const HeroCopy = forwardRef<HTMLDivElement, { nameRef?: React.Ref<HTMLSpanElemen
     const time = useIST();
     return (
       <div ref={ref} className="pointer-events-auto max-w-[40rem] lg:max-w-[min(40rem,46vw)]">
-        <p className="mb-5 inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border border-line bg-surface/70 px-3.5 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted backdrop-blur-md md:mb-6 md:rounded-full md:text-[0.7rem]">
+        <p className="mb-5 inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 glass rounded-2xl px-3.5 py-1.5 font-display text-[0.875rem] font-semibold text-muted backdrop-blur-md md:mb-6 md:rounded-full md:text-[0.7rem]">
           <span className="relative flex h-2 w-2" aria-hidden="true">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
@@ -74,7 +75,7 @@ const HeroCopy = forwardRef<HTMLDivElement, { nameRef?: React.Ref<HTMLSpanElemen
           </a>
           <a
             href={profile.resumePath}
-            className="btn-ghost bg-bg/40 backdrop-blur-md"
+            className="btn-ghost bg-bg/40"
             aria-haspopup="dialog"
             onClick={(e) => {
               e.preventDefault();
@@ -84,7 +85,7 @@ const HeroCopy = forwardRef<HTMLDivElement, { nameRef?: React.Ref<HTMLSpanElemen
             {profile.hero.secondaryCta} <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <p className="mt-6 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[0.75rem] tracking-[0.12em] text-muted md:mt-8">
+        <p className="mt-6 flex flex-wrap gap-x-3 gap-y-1 font-display text-[0.75rem] tracking-[0.12em] text-muted md:mt-8">
           <span className="sr-only">Stack: {profile.hero.ticker.join(', ')}</span>
           {profile.hero.ticker.map((t) => (
             <span key={t} className="whitespace-nowrap" aria-hidden="true">
@@ -100,7 +101,7 @@ const HeroCopy = forwardRef<HTMLDivElement, { nameRef?: React.Ref<HTMLSpanElemen
 function ScrollHint() {
   return (
     <p
-      className="inline-flex items-center gap-2.5 rounded-full border border-line/80 bg-bg/70 px-3.5 py-2 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-ink backdrop-blur-md"
+      className="inline-flex items-center gap-2.5 glass rounded-full px-3.5 py-2 font-display text-[0.875rem] font-semibold text-ink"
       aria-hidden="true"
     >
       {profile.hero.scrollHint}
@@ -159,7 +160,7 @@ function MobileHero({ use3D }: { use3D: boolean }) {
     >
       <div
         data-hero-card
-        className="relative h-[45svh] min-h-[300px] overflow-hidden rounded-card border border-line bg-surface shadow-[0_30px_60px_-40px_rgb(0_0_0/0.8)]"
+        className="relative h-[45svh] min-h-[300px] overflow-hidden glass rounded-card shadow-[0_30px_60px_-40px_rgb(0_0_0/0.8)]"
         role="img"
         aria-label={SCENE_LABEL}
       >
@@ -170,6 +171,7 @@ function MobileHero({ use3D }: { use3D: boolean }) {
         ) : (
           <HeroStill />
         )}
+        <RainGlass active={onScreen} />
       </div>
       <div className="mt-2 px-1">
         <SceneControls interactive={use3D} align="start" />
@@ -191,6 +193,8 @@ function PinnedHero({ use3D, lite }: { use3D: boolean; lite: boolean }) {
   const name = useRef<HTMLSpanElement>(null);
   const hints = useRef<HTMLDivElement>(null);
   const dissolve = useRef<HTMLDivElement>(null);
+  const rain = useRef<HTMLDivElement>(null);
+  const heroOn = useUI((s) => s.heroProgress < 0.6);
   const statsRef = useRef<HTMLDivElement>(null);
   const [statsRun, setStatsRun] = useState(false);
   const onScreen = useOnScreen(section);
@@ -239,6 +243,7 @@ function PinnedHero({ use3D, lite }: { use3D: boolean; lite: boolean }) {
       // (same colour, same grid) cross-dissolves into the Stats band below — no empty frame
       tl.to(copyWrap.current, { yPercent: -18, opacity: 0, filter: 'blur(8px)', duration: 0.3 }, 0)
         .to(hints.current, { opacity: 0, duration: 0.12 }, 0)
+        .to(rain.current, { opacity: 0, duration: 0.45 }, 0.15)
         .fromTo(dissolve.current, { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.74)
         .fromTo(
           statsRef.current,
@@ -283,6 +288,14 @@ function PinnedHero({ use3D, lite }: { use3D: boolean; lite: boolean }) {
           data-hero-ui
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgb(var(--bg)/0.96)_0%,rgb(var(--bg)/0.82)_48%,rgb(var(--bg)/0.25)_78%,transparent_100%)] lg:bg-[linear-gradient(90deg,rgb(var(--bg)/0.9)_0%,rgb(var(--bg)/0.6)_38%,transparent_56%)]"
         />
+
+        {/* rain on the window: fades out across the copy so the text stays crisp */}
+        <div
+          ref={rain}
+          className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(90deg,transparent_18%,black_62%)] lg:[mask-image:linear-gradient(90deg,transparent_30%,black_52%)]"
+        >
+          <RainGlass active={onScreen && heroOn} />
+        </div>
 
         <div
           ref={copyWrap}

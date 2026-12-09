@@ -9,39 +9,23 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { Skills } from '@/sections/Skills/Skills';
 
-// A PCB-style trace: horizontal runs joined by 45° bends.
+// A rain trail: the path a drop takes as it runs across the window, pausing at each stop.
 const TRACE =
-  'M20 150 H170 L210 110 H360 L400 150 H520 L560 190 H700 L740 150 H860 L900 110 H1020 L1060 150 H1180';
-// bend points (for vias) and decorative side branches, each ending in a via or a pad
-const BENDS: [number, number][] = [
-  [170, 150],
-  [210, 110],
-  [360, 110],
-  [400, 150],
-  [520, 150],
-  [560, 190],
-  [700, 190],
-  [740, 150],
-  [860, 150],
-  [900, 110],
-  [1020, 110],
-  [1060, 150],
-];
-const BRANCHES = [
-  'M290 110 V70 L310 50 H350',
-  'M290 110 V150 L270 170 V215',
-  'M630 190 V235 L650 255 H700',
-  'M800 150 V100 L820 80 H880',
-  'M960 110 V60',
-  'M1120 150 V200 L1140 220',
-];
-const BRANCH_ENDS: [number, number][] = [
-  [350, 50],
-  [270, 215],
-  [700, 255],
-  [880, 80],
-  [960, 60],
-  [1140, 220],
+  'M20 150 C120 140 150 108 230 112 S360 168 450 160 S560 196 650 186 S760 128 850 132 S980 104 1060 132 S1150 152 1180 148';
+// beads of water stuck to the pane around the trail (x, y, r)
+const BEADS: [number, number, number][] = [
+  [92, 92, 4],
+  [160, 206, 3],
+  [300, 66, 5],
+  [330, 222, 3],
+  [512, 98, 3.5],
+  [590, 246, 4.5],
+  [700, 92, 3],
+  [780, 232, 3.5],
+  [905, 70, 4.5],
+  [960, 206, 3],
+  [1110, 86, 3.5],
+  [1150, 214, 4],
 ];
 const TAIL = 140; // px of glowing tail behind the signal
 
@@ -49,9 +33,9 @@ function Chip({ type }: { type: Milestone['type'] }) {
   const ember = type === 'HACKATHON' || type === 'NEXT';
   return (
     <span
-      className={`rounded-full border px-2.5 py-1 font-mono text-[0.66rem] tracking-[0.18em] ${ember ? 'border-ember/50 text-ember-ink' : 'border-accent/50 text-accent-ink'}`}
+      className={`rounded-full border px-2.5 py-1 font-display text-[0.85rem] font-semibold ${ember ? 'border-ember/50 text-ember-ink' : 'border-accent/50 text-accent-ink'}`}
     >
-      {type}
+      {type.charAt(0) + type.slice(1).toLowerCase()}
     </span>
   );
 }
@@ -61,7 +45,7 @@ function MilestoneBody({ m, i, n }: { m: Milestone; i: number; n: number }) {
     <>
       <div className="flex items-center gap-3">
         <Chip type={m.type} />
-        <span className="font-mono text-[0.7rem] text-muted">
+        <span className="font-display font-medium text-[0.7rem] text-muted">
           {String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
         </span>
       </div>
@@ -130,124 +114,88 @@ function Pinned() {
         <div className="mx-auto w-full max-w-7xl">
           <svg viewBox="0 0 1200 270" className="w-full overflow-visible" aria-hidden="true">
             <defs>
-              <filter id="pcb-glow" x="-50%" y="-50%" width="200%" height="200%">
+              <filter id="rain-glow" x="-50%" y="-50%" width="200%" height="200%">
                 <feGaussianBlur stdDeviation="4" />
               </filter>
             </defs>
-            {/* decorative side branches + their end vias */}
-            {BRANCHES.map((d, i) => (
-              <path
-                key={i}
-                d={d}
-                fill="none"
-                stroke="rgb(var(--line))"
-                strokeWidth="4"
-                strokeLinejoin="round"
-              />
+            {/* beads on the glass */}
+            {BEADS.map(([x, y, r], i) => (
+              <g key={i}>
+                <circle cx={x} cy={y} r={r} fill="rgb(var(--ember) / 0.16)" />
+                <circle
+                  cx={x - r * 0.3}
+                  cy={y - r * 0.35}
+                  r={r * 0.28}
+                  fill="rgb(var(--ink) / 0.5)"
+                />
+              </g>
             ))}
-            {BRANCH_ENDS.map(([x, y], i) => (
-              <circle
-                key={i}
-                cx={x}
-                cy={y}
-                r="6"
-                fill="rgb(var(--bg))"
-                stroke="rgb(var(--line))"
-                strokeWidth="3"
-              />
-            ))}
-            {/* main trace: copper underlay + lit overlay */}
+            {/* the wet track, then the lit part of the trail */}
             <path
               d={TRACE}
               fill="none"
-              stroke="rgb(var(--line))"
-              strokeWidth="7"
-              strokeLinejoin="round"
+              stroke="rgb(var(--ember) / 0.22)"
+              strokeWidth="10"
+              strokeLinecap="round"
             />
             <path
               ref={path}
               d={TRACE}
               fill="none"
               stroke="rgb(var(--accent))"
-              strokeWidth="5"
-              strokeLinejoin="round"
+              strokeWidth="4"
+              strokeLinecap="round"
               strokeDasharray={len}
               strokeDashoffset={len * (1 - p)}
             />
-            {/* vias at every bend */}
-            {BENDS.map(([x, y], i) => {
-              const lit = path.current ? i / BENDS.length <= p : false;
-              return (
-                <g key={i}>
-                  <circle
-                    cx={x}
-                    cy={y}
-                    r="5.5"
-                    fill="rgb(var(--bg))"
-                    stroke={lit ? 'rgb(var(--accent))' : 'rgb(var(--line))'}
-                    strokeWidth="2.5"
-                  />
-                  <circle
-                    cx={x}
-                    cy={y}
-                    r="1.8"
-                    fill={lit ? 'rgb(var(--accent))' : 'rgb(var(--line))'}
-                  />
-                </g>
-              );
-            })}
-            {/* chip-like pads at each stop */}
+            {/* a ripple at each stop; the current one keeps rippling */}
             {nodes.map((pt, i) => {
               const on = p * (n - 1) >= i - 0.02;
               const cur = i === active;
-              const w = cur ? 44 : 34;
+              const r = cur ? 20 : 15;
               return (
                 <g key={i} style={{ transition: 'all .3s' }}>
-                  {[-1, 1].map((side) =>
-                    [-0.5, 0, 0.5].map((k) => (
-                      <rect
-                        key={`${side}${k}`}
-                        x={pt.x + k * (w * 0.55) - 2.5}
-                        y={pt.y + side * (w / 2 + 2) - (side < 0 ? 7 : 0)}
-                        width="5"
-                        height="7"
-                        rx="1"
-                        fill={on ? 'rgb(var(--accent))' : 'rgb(var(--line))'}
+                  {cur && (
+                    <>
+                      <circle cx={pt.x} cy={pt.y} r={r} className="journey-ripple" />
+                      <circle
+                        cx={pt.x}
+                        cy={pt.y}
+                        r={r}
+                        className="journey-ripple"
+                        style={{ animationDelay: '1.1s' }}
                       />
-                    )),
+                    </>
                   )}
-                  <rect
-                    x={pt.x - w / 2}
-                    y={pt.y - w / 2}
-                    width={w}
-                    height={w}
-                    rx="6"
-                    fill="rgb(var(--surface))"
-                    stroke={on ? 'rgb(var(--accent))' : 'rgb(var(--line))'}
-                    strokeWidth="3"
+                  <circle
+                    cx={pt.x}
+                    cy={pt.y}
+                    r={r + 7}
+                    fill="none"
+                    stroke={on ? 'rgb(var(--accent) / 0.45)' : 'rgb(var(--line))'}
+                    strokeWidth="1.5"
                   />
                   <circle
-                    cx={pt.x - w / 2 + 7}
-                    cy={pt.y - w / 2 + 7}
-                    r="2"
-                    fill={on ? 'rgb(var(--accent))' : 'rgb(var(--line))'}
+                    cx={pt.x}
+                    cy={pt.y}
+                    r={r}
+                    fill={on ? 'rgb(var(--accent))' : 'rgb(var(--surface))'}
+                    stroke={on ? 'rgb(var(--accent))' : 'rgb(var(--line))'}
+                    strokeWidth="2"
+                  />
+                  <circle
+                    cx={pt.x - r * 0.35}
+                    cy={pt.y - r * 0.4}
+                    r={r * 0.22}
+                    fill="rgb(255 255 255 / 0.55)"
                   />
                   <text
                     x={pt.x}
-                    y={pt.y + 4}
+                    y={pt.y + (i % 2 ? -36 : 46)}
                     textAnchor="middle"
-                    className="font-mono"
-                    fontSize="11"
-                    fill={on ? 'rgb(var(--ink))' : 'rgb(var(--muted))'}
-                  >
-                    {String(i + 1).padStart(2, '0')}
-                  </text>
-                  <text
-                    x={pt.x}
-                    y={pt.y + (i % 2 ? -42 : 52)}
-                    textAnchor="middle"
-                    className="font-mono"
-                    fontSize="13"
+                    className="font-display"
+                    fontWeight="600"
+                    fontSize="15"
                     fill="rgb(var(--muted))"
                   >
                     {journey[i]!.when}
@@ -260,11 +208,11 @@ function Pinned() {
               d={TRACE}
               fill="none"
               stroke="rgb(var(--accent))"
-              strokeWidth="9"
+              strokeWidth="7"
               strokeLinecap="round"
               strokeDasharray={`${Math.min(TAIL, head)} ${len * 2}`}
               strokeDashoffset={-Math.max(0, head - TAIL)}
-              filter="url(#pcb-glow)"
+              filter="url(#rain-glow)"
               opacity="0.9"
             />
             <circle cx={signal.x} cy={signal.y} r="16" fill="rgb(var(--accent))" opacity="0.2" />

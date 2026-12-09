@@ -49,12 +49,12 @@ function panelTexture(name: string, eyebrow: string, ember: boolean) {
     while (ctx.measureText(eb).width > max && eb.length > 4) eb = eb.slice(0, -2);
     ctx.fillText(eb, pad, 66);
     // the title always fits on one line: shrink the font until it does
-    ctx.fillStyle = '#e8ecf5';
+    ctx.fillStyle = '#E6EEF2';
     let size = 76;
-    ctx.font = `700 ${size}px Syne, sans-serif`;
+    ctx.font = `700 ${size}px Urbanist, sans-serif`;
     while (ctx.measureText(name).width > max && size > 30) {
       size -= 2;
-      ctx.font = `700 ${size}px Syne, sans-serif`;
+      ctx.font = `700 ${size}px Urbanist, sans-serif`;
     }
     ctx.fillText(name, pad, 180);
     ctx.font = '400 24px "JetBrains Mono", monospace';

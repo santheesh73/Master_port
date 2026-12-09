@@ -33,7 +33,7 @@ export function Keyboard({ active }: { active: boolean }) {
   const glow = useMemo(
     () =>
       new THREE.MeshBasicMaterial({
-        color: '#2ee6c5',
+        color: '#FF9F45',
         transparent: true,
         opacity: 0.5,
         toneMapped: false,

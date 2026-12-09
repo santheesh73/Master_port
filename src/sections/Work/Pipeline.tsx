@@ -19,7 +19,7 @@ export function Pipeline({
   return (
     <figure className="w-full">
       {pipeline.label && (
-        <figcaption className="mb-3 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted">
+        <figcaption className="mb-3 font-display text-[0.875rem] font-semibold text-muted">
           {pipeline.label}
         </figcaption>
       )}

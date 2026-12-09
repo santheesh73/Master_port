@@ -26,7 +26,7 @@ test.describe('smoke', () => {
   test('3D scene mounts a canvas and the loader hands over', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('progressbar', { name: 'Loading the lab' })).toBeVisible();
-    await expect(page.locator('#home canvas')).toBeAttached({ timeout: 20_000 });
+    await expect(page.locator('#home canvas:not([data-rain])')).toBeAttached({ timeout: 20_000 });
     await expect(page.getByRole('progressbar', { name: 'Loading the lab' })).toBeHidden({
       timeout: 20_000,
     });
@@ -35,7 +35,7 @@ test.describe('smoke', () => {
   test('scroll fly-through drives hero progress forwards and back', async ({ page, isMobile }) => {
     await prime(page);
     await page.goto('/');
-    await page.locator('#home canvas').waitFor({ state: 'attached' });
+    await page.locator('#home canvas:not([data-rain])').waitFor({ state: 'attached' });
     if (isMobile) {
       // phones get the framed scene card above the copy instead of a scroll pin
       const card = page.locator('[data-hero-card]');
@@ -116,7 +116,7 @@ test.describe('fallbacks', () => {
     await prime(page);
     await page.goto('/');
     await expect(page.locator('#home img[src*="hero-still-dark"]')).toBeVisible();
-    await expect(page.locator('#home canvas')).toHaveCount(0);
+    await expect(page.locator('#home canvas:not([data-rain])')).toHaveCount(0);
     await ctx.close();
   });
 

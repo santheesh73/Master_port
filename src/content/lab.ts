@@ -4,7 +4,7 @@ export const lab: LabItem[] = [
   {
     id: 'craftlyst',
     name: 'CraftLyst',
-    eyebrow: 'Open source · Dev tools',
+    eyebrow: 'Open source, dev tools',
     oneLiner:
       'Frontend Craft: an installable skill that pushes AI coding agents (Claude Code first) toward distinctive, production-quality frontends — with a design contract, executable “Slop Lint” checks and proof reports.',
     tags: ['Agent skill', 'Claude Code', 'CLI', 'TypeScript'],
@@ -21,7 +21,7 @@ export const lab: LabItem[] = [
   {
     id: 'orchestrate-skill',
     name: 'Orchestrate-skill',
-    eyebrow: 'Claude skill · Hackathon tooling',
+    eyebrow: 'Claude skill, hackathon tooling',
     oneLiner:
       'A community toolkit for HackerRank Orchestrate: understand the challenge contract, direct your coding assistant, measure changes and check a submission before upload.',
     tags: ['Claude skill', 'Python', 'Evals'],
@@ -41,7 +41,7 @@ export const lab: LabItem[] = [
   {
     id: 'ghosttrace',
     name: 'GHOSTTRACE',
-    eyebrow: 'HackerRank Orchestrate · Oct 2026',
+    eyebrow: 'HackerRank Orchestrate, Oct 2026',
     oneLiner:
       'A proof-carrying, temporal, policy-aware deletion auditor for the “ghost data still exists” challenge: replays evidence to the audit time, applies deletion rules and emits contract-exact steps — deterministically, with zero model calls in the final run.',
     tags: ['Python', 'Temporal identity graph', 'OCR', 'Validation'],
@@ -64,7 +64,7 @@ export const lab: LabItem[] = [
   {
     id: 'buy-or-wait',
     name: 'Buy or Wait',
-    eyebrow: 'HackerRank Orchestrate · Sep 2026',
+    eyebrow: 'HackerRank Orchestrate, Sep 2026',
     oneLiner:
       'A financial agent that decides whether someone can safely afford an expense — pay in full, pay partially, use instalments, wait, or don’t — after forecasting recurring costs, pending payments and income.',
     tags: ['Python', 'Agents', 'Forecasting'],
@@ -81,7 +81,7 @@ export const lab: LabItem[] = [
   {
     id: 'all-rounder',
     name: 'All-rounder',
-    eyebrow: 'Open source · Agent skill',
+    eyebrow: 'Open source, agent skill',
     oneLiner:
       'An evidence-driven engineering workflow for AI coding agents: pick the right depth, follow the playbook that owns the decision, stay inside its authority and claim only what was verified.',
     tags: ['Agent Skills spec', 'Security policy', 'Evals'],

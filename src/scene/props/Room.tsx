@@ -18,12 +18,12 @@ export const WINDOW = { x: 1.52, y: 1.78, w: 1.3, h: 1.12, z: -1.405 };
 
 const BOOKS = [
   // [width, height, depth, colour] — a few spines on the wall shelf
-  [0.035, 0.21, 0.15, '#2ee6c5'],
-  [0.028, 0.19, 0.14, '#e8ecf5'],
-  [0.04, 0.23, 0.16, '#ff8a3d'],
-  [0.03, 0.2, 0.15, '#3a4563'],
+  [0.035, 0.21, 0.15, '#FF9F45'],
+  [0.028, 0.19, 0.14, '#E6EEF2'],
+  [0.04, 0.23, 0.16, '#8FC3D6'],
+  [0.03, 0.2, 0.15, '#3D4C5B'],
   [0.034, 0.18, 0.14, '#ffd36b'],
-  [0.026, 0.21, 0.15, '#7fc8ff'],
+  [0.026, 0.21, 0.15, '#8FC3D6'],
   [0.038, 0.17, 0.15, '#c45f2a'],
 ] as const;
 
@@ -58,10 +58,10 @@ export function Room({ lite, haze }: { lite: boolean; haze: boolean }) {
       day: basic(t.day),
       shadow: basic(t.rect, { color: '#000000', opacity: 0.55 }),
       blob: basic(t.blob, { color: '#000000', opacity: 0.45 }),
-      ledPool: basic(t.blob, { color: '#2ee6c5', blending: THREE.AdditiveBlending, opacity: 0.5 }),
+      ledPool: basic(t.blob, { color: '#FF9F45', blending: THREE.AdditiveBlending, opacity: 0.5 }),
       stripes: basic(t.stripes, { blending: THREE.AdditiveBlending, opacity: 0 }),
       shaft: basic(t.beam, {
-        color: '#5fe9d1',
+        color: '#FFB066',
         blending: THREE.AdditiveBlending,
         opacity: 0.12,
         side: THREE.DoubleSide,
@@ -180,7 +180,7 @@ export function Room({ lite, haze }: { lite: boolean; haze: boolean }) {
     const pw = sceneState.power;
     m.night.color.setScalar(0.35 + 0.65 * pw);
     m.day.opacity = d;
-    m.stripes.opacity = d * 0.55;
+    m.stripes.opacity = d * 0.16; // overcast: only a faint wash through the blinds
     m.ledPool.opacity = (1 - d) * 0.45 * pw;
     m.shaft.opacity = (1 - d) * 0.1 * pw;
     m.shadow.opacity = 0.35 + d * 0.25;

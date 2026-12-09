@@ -48,22 +48,22 @@ export function EasterEgg() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 10 }}
-          className="fixed bottom-24 left-1/2 z-[95] w-[min(92vw,34rem)] -translate-x-1/2 rounded-2xl border border-line bg-[#060a16] p-5 font-mono text-sm shadow-2xl"
+          className="fixed bottom-24 left-1/2 z-[95] w-[min(92vw,34rem)] -translate-x-1/2 rounded-2xl border border-line bg-[#131B23] p-5 font-mono text-sm shadow-2xl"
           role="status"
           aria-live="assertive"
         >
-          <p className="text-[#8a93a8]">
-            <span className="text-[#2ee6c5]">visitor@santheesh</span> ~ % {trigger}
+          <p className="text-[#93A3B1]">
+            <span className="text-[#FF9F45]">visitor@santheesh</span> ~ % {trigger}
           </p>
           {lines.slice(0, shown).map((l, i) => (
             <p
               key={i}
               className={
                 l.startsWith('✓')
-                  ? 'text-[#2ee6c5]'
+                  ? 'text-[#FF9F45]'
                   : l.startsWith('→')
-                    ? 'text-[#ff8a3d]'
-                    : 'text-[#e8ecf5]'
+                    ? 'text-[#FF6B5E]'
+                    : 'text-[#E6EEF2]'
               }
             >
               {l}

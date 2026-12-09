@@ -16,7 +16,7 @@ export function Toasts() {
             initial={{ y: -12, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -8, opacity: 0 }}
-            className="panel px-4 py-2.5 font-mono text-xs text-ink shadow-xl"
+            className="panel px-4 py-2.5 font-display font-medium text-xs text-ink shadow-xl"
           >
             <span className="mr-2 text-accent-ink">✓</span>
             {t.message}

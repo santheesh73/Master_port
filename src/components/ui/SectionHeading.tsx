@@ -53,10 +53,7 @@ export function SectionHeading({ eyebrow, heading, accentWord, intro, id, classN
           </span>
         ))}
         {accentWord && (
-          <span
-            data-word
-            className="inline-block font-serif font-normal italic tracking-normal text-accent-ink"
-          >
+          <span data-word className="inline-block will-change-transform">
             {accentWord}
           </span>
         )}

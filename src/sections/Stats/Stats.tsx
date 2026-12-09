@@ -38,7 +38,7 @@ export function statsSummary() {
 export function StatsGrid({ run }: { run: boolean }) {
   return (
     <div className="mx-auto w-full max-w-7xl">
-      <p className="mb-6 flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
+      <p className="mb-6 flex items-center gap-2 font-display text-[0.875rem] font-semibold text-muted">
         <span className="text-accent-ink">agent.log</span>
         <span aria-hidden="true">▸</span> outcomes, measured in each repo
       </p>
@@ -48,9 +48,7 @@ export function StatsGrid({ run }: { run: boolean }) {
             key={s.label}
             className={`group relative flex flex-col gap-4 px-1 py-7 sm:px-6 md:py-9 ${i > 0 ? 'border-t border-line sm:border-t-0' : ''} ${i % 2 ? 'sm:border-l' : ''} ${i > 1 ? 'sm:border-t lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l' : ''}`}
           >
-            <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-accent-ink">
-              {s.label}
-            </p>
+            <p className="font-display text-[0.875rem] font-semibold text-accent-ink">{s.label}</p>
             <p className="font-display text-[clamp(3.2rem,6vw,5.5rem)] font-bold leading-[0.9] tracking-tight text-ink">
               <span className="sr-only">
                 {s.value}
@@ -68,7 +66,7 @@ export function StatsGrid({ run }: { run: boolean }) {
                 e.preventDefault();
                 scrollToId(s.href);
               }}
-              className="mt-auto inline-flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted transition-colors hover:text-accent-ink"
+              className="mt-auto inline-flex items-center gap-1.5 font-display text-[0.875rem] font-semibold text-muted transition-colors hover:text-accent-ink"
             >
               {s.linkLabel} <span aria-hidden="true">→</span>
             </a>

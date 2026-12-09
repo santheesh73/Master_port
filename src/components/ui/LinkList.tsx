@@ -8,7 +8,7 @@ export function LinkList({ links }: { links: Link[] }) {
       {links.map((l) =>
         isTodo(l.href) ? (
           <li key={l.label}>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-line px-3.5 py-2 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-line px-3.5 py-2 font-display text-[0.875rem] font-semibold text-muted">
               {l.label} · soon
             </span>
           </li>
@@ -18,7 +18,7 @@ export function LinkList({ links }: { links: Link[] }) {
               href={l.href}
               target={l.href.startsWith('http') ? '_blank' : undefined}
               rel="noopener"
-              className="inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-2 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink transition-colors hover:border-accent hover:text-accent-ink"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-2 font-display text-[0.875rem] font-semibold text-ink transition-colors hover:border-accent hover:text-accent-ink"
             >
               {l.label} <span aria-hidden="true">↗</span>
             </a>

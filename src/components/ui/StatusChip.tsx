@@ -4,7 +4,7 @@ export function StatusChip({ status, note }: { status: ProjectStatus; note?: str
   const live = status === 'Shipped';
   return (
     <span
-      className="inline-flex items-center gap-2 rounded-full border border-line px-2.5 py-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink"
+      className="inline-flex items-center gap-2 rounded-full border border-line px-2.5 py-1 font-display text-[0.875rem] font-semibold text-ink"
       title={note}
     >
       <span

@@ -18,7 +18,7 @@ export function Dust({ count = 260 }: { count?: number }) {
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     const m = new THREE.PointsMaterial({
       size: 0.012,
-      color: '#9ef0dc',
+      color: '#FFD3A3',
       transparent: true,
       opacity: 0.5,
       depthWrite: false,
@@ -30,7 +30,7 @@ export function Dust({ count = 260 }: { count?: number }) {
     if (!ref.current) return;
     ref.current.rotation.y = s.clock.elapsedTime * 0.01;
     ref.current.position.y = Math.sin(s.clock.elapsedTime * 0.2) * 0.05;
-    mat.color.set(sceneState.dayness > 0.5 ? '#fff2d6' : '#9ef0dc');
+    mat.color.set(sceneState.dayness > 0.5 ? '#E6EEF2' : '#FFD3A3');
     mat.opacity = 0.5 - sceneState.dayness * 0.2;
   });
   return <points ref={ref} geometry={geo} material={mat} />;

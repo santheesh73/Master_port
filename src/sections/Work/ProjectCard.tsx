@@ -60,7 +60,7 @@ export const ProjectCard = forwardRef<
           <div className="flex flex-col">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p
-                className={`font-mono text-[0.72rem] uppercase tracking-[0.2em] ${ember ? 'text-ember-ink' : 'text-accent-ink'}`}
+                className={`font-display text-[0.875rem] font-semibold ${ember ? 'text-ember-ink' : 'text-accent-ink'}`}
               >
                 {p.eyebrow}
               </p>
@@ -79,11 +79,11 @@ export const ProjectCard = forwardRef<
               {p.summary}
             </p>
             {p.statusNote && (
-              <p className="mt-3 font-mono text-[0.72rem] text-muted">— {p.statusNote}</p>
+              <p className="mt-3 font-display text-[0.72rem] text-muted">— {p.statusNote}</p>
             )}
             {p.next && (
               <p className="mt-5 max-w-[65ch] rounded-xl border border-dashed border-line px-4 py-3 text-base leading-relaxed text-muted">
-                <span className="mr-2 rounded bg-raised px-1.5 py-0.5 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-ember-ink">
+                <span className="mr-2 rounded bg-raised px-1.5 py-0.5 font-display text-[0.8rem] font-semibold text-ember-ink">
                   Next
                 </span>
                 {p.next.replace(/^Next:\s*/, '')}
@@ -93,7 +93,7 @@ export const ProjectCard = forwardRef<
               {p.tags.map((t) => (
                 <li
                   key={t}
-                  className="rounded-md bg-raised px-2 py-1 font-mono text-[0.7rem] text-ink"
+                  className="rounded-md bg-raised px-2 py-1 font-display text-[0.7rem] text-ink"
                 >
                   {t}
                 </li>
@@ -109,7 +109,7 @@ export const ProjectCard = forwardRef<
                   setOpen((o) => !o);
                   play('tick');
                 }}
-                className="flex w-full items-center justify-between py-2 text-left font-mono text-[0.78rem] uppercase tracking-[0.14em] text-ink hover:text-accent-ink"
+                className="flex w-full items-center justify-between py-2 text-left font-display text-[0.95rem] font-semibold text-ink hover:text-accent-ink"
                 data-cursor={open ? 'close' : 'open'}
               >
                 How I built it
@@ -142,7 +142,7 @@ export const ProjectCard = forwardRef<
                         >
                           <span
                             aria-hidden="true"
-                            className="font-mono text-[0.7rem] text-accent-ink"
+                            className="font-display text-[0.7rem] text-accent-ink"
                           >
                             {String(i + 1).padStart(2, '0')}
                           </span>
@@ -160,7 +160,7 @@ export const ProjectCard = forwardRef<
           </div>
 
           <div className="kolam-bg flex flex-col rounded-2xl border border-line bg-bg/60 p-6">
-            <div className="flex items-center justify-between font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted">
+            <div className="flex items-center justify-between font-display text-[0.875rem] font-semibold text-muted">
               <span>pipeline</span>
               <span>
                 {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}

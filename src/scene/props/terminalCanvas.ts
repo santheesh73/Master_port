@@ -4,21 +4,21 @@ export const SCREEN_W = 2048;
 export const SCREEN_H = 820;
 
 const C = {
-  bg: '#060a16',
-  bar: '#0b1124',
-  line: '#1a2340',
-  ink: '#e8ecf5',
-  muted: '#6f7891',
-  teal: '#2ee6c5',
-  ember: '#ff8a3d',
-  str: '#9ef0dc',
-  key: '#c9d1e6',
+  bg: '#131B23',
+  bar: '#1A242E',
+  line: '#26323F',
+  ink: '#E6EEF2',
+  muted: '#8A9AA8',
+  teal: '#FF9F45',
+  ember: '#8FC3D6',
+  str: '#FFD3A3',
+  key: '#C3D0D9',
 };
 
 const TAG_COLOR: Record<string, string> = {
   info: C.muted,
   plan: '#b7a4ff',
-  tool: '#7fc8ff',
+  tool: '#8FC3D6',
   act: C.ember,
   verify: C.teal,
   done: C.teal,
@@ -61,7 +61,7 @@ export function drawTerminal(
   // title bar
   ctx.fillStyle = C.bar;
   ctx.fillRect(0, 0, W, 64);
-  [C.ember, '#3a4563', C.teal].forEach((c, i) => {
+  [C.ember, '#3D4C5B', C.teal].forEach((c, i) => {
     ctx.fillStyle = c;
     ctx.beginPath();
     ctx.arc(40 + i * 30, 32, 9, 0, Math.PI * 2);

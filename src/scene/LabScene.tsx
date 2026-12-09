@@ -122,8 +122,8 @@ export default function LabScene({ active, lite, mobile }: LabSceneProps) {
         preserveDrawingBuffer: false,
       }}
       onCreated={({ scene }) => {
-        scene.background = new THREE.Color('#070a16');
-        scene.fog = new THREE.Fog('#070a16', 7, 16);
+        scene.background = new THREE.Color('#131B23');
+        scene.fog = new THREE.Fog('#131B23', 7, 16);
       }}
       style={{ touchAction: 'pan-y' }}
     >

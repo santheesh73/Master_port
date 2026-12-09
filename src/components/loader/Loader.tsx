@@ -105,7 +105,7 @@ export function Loader({ ready }: { ready: boolean }) {
                   className={
                     greeting
                       ? 'font-display text-3xl font-bold text-ink md:text-4xl'
-                      : 'font-mono text-sm uppercase tracking-[0.2em] text-muted'
+                      : 'font-display text-base font-semibold text-muted'
                   }
                   lang={greeting && phase === 0 ? 'ta' : 'en'}
                 >

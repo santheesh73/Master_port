@@ -104,7 +104,7 @@ function QR({ url }: { url: string }) {
     let alive = true;
     import('qrcode').then((q) =>
       q
-        .toString(url, { type: 'svg', margin: 0, color: { dark: '#0e1222', light: '#00000000' } })
+        .toString(url, { type: 'svg', margin: 0, color: { dark: '#16202A', light: '#00000000' } })
         .then((s) => alive && setSvg(s)),
     );
     return () => {
@@ -183,7 +183,7 @@ export function Workbench({ onOpenResume }: { onOpenResume: () => void }) {
             setTidy((t) => t + 1);
             play('whoosh');
           }}
-          className="absolute -top-12 right-0 rounded-full border border-line px-3.5 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted hover:border-accent hover:text-ink"
+          className="absolute -top-12 right-0 rounded-full border border-line px-3.5 py-1.5 font-display text-[0.875rem] font-semibold text-muted hover:border-accent hover:text-ink"
           data-tidy
         >
           Tidy up
@@ -235,7 +235,7 @@ export function Workbench({ onOpenResume }: { onOpenResume: () => void }) {
           label="Visitor pass"
           {...common}
         >
-          <div className="w-56 rounded-xl bg-[#f7f4ee] p-3 text-[#0e1222] shadow-lg">
+          <div className="w-56 rounded-xl bg-[#f7f4ee] p-3 text-[#16202A] shadow-lg">
             <div
               className="mx-auto -mt-1 mb-2 h-2 w-10 rounded-full bg-[#c8c2b4]"
               aria-hidden="true"
@@ -252,7 +252,7 @@ export function Workbench({ onOpenResume }: { onOpenResume: () => void }) {
                 />
               ) : (
                 <span
-                  className="grid h-14 w-14 place-items-center rounded-lg bg-[#0a6c5f] font-display text-xl font-bold text-[#ffffff]"
+                  className="grid h-14 w-14 place-items-center rounded-lg bg-[#9A4A0D] font-display text-xl font-bold text-[#ffffff]"
                   aria-hidden="true"
                 >
                   {initials(profile.name)}
@@ -297,25 +297,25 @@ export function Workbench({ onOpenResume }: { onOpenResume: () => void }) {
                 })}
                 aria-hidden={flipped}
                 tabIndex={flipped ? -1 : 0}
-                className="absolute inset-0 flex flex-col justify-between rounded-lg border border-[#3a4563] bg-[#0e1222] p-4 text-left text-[#e8ecf5] shadow-lg [backface-visibility:hidden]"
+                className="absolute inset-0 flex flex-col justify-between rounded-lg border border-[#3D4C5B] bg-[#16202A] p-4 text-left text-[#E6EEF2] shadow-lg [backface-visibility:hidden]"
                 data-cursor="flip"
               >
-                <span className="font-mono text-[0.58rem] uppercase tracking-[0.2em] text-[#2ee6c5]">
+                <span className="font-mono text-[0.58rem] uppercase tracking-[0.2em] text-[#FF9F45]">
                   {profile.location.city} · IN
                 </span>
                 <span>
                   <span className="block whitespace-nowrap font-display text-lg font-bold">
                     {profile.name}
                   </span>
-                  <span className="block text-[0.7rem] text-[#8a93a8]">
+                  <span className="block text-[0.7rem] text-[#93A3B1]">
                     {profile.roles.slice(0, 2).join(' · ')}
                   </span>
                 </span>
-                <span className="font-mono text-[0.58rem] text-[#8a93a8]">flip for contact ↻</span>
+                <span className="font-mono text-[0.58rem] text-[#93A3B1]">flip for contact ↻</span>
               </button>
               <div
                 aria-hidden={!flipped}
-                className="absolute inset-0 flex flex-col justify-between rounded-lg bg-[#2ee6c5] p-4 text-[#05070f] shadow-lg [backface-visibility:hidden] [transform:rotateY(180deg)]"
+                className="absolute inset-0 flex flex-col justify-between rounded-lg bg-[#FF9F45] p-4 text-[#10171E] shadow-lg [backface-visibility:hidden] [transform:rotateY(180deg)]"
               >
                 <span className="font-mono text-[0.58rem] uppercase tracking-[0.2em]">email</span>
                 <span className="break-all font-display text-sm font-bold">{profile.email}</span>
@@ -324,7 +324,7 @@ export function Workbench({ onOpenResume }: { onOpenResume: () => void }) {
                     type="button"
                     tabIndex={flipped ? 0 : -1}
                     onClick={() => void copyText(profile.email, 'Email copied')}
-                    className="rounded-full bg-[#05070f] px-3 py-1 font-mono text-[0.6rem] uppercase text-[#2ee6c5]"
+                    className="rounded-full bg-[#10171E] px-3 py-1 font-mono text-[0.6rem] uppercase text-[#FF9F45]"
                   >
                     copy
                   </button>
@@ -332,7 +332,7 @@ export function Workbench({ onOpenResume }: { onOpenResume: () => void }) {
                     type="button"
                     tabIndex={flipped ? 0 : -1}
                     onClick={() => setFlipped(false)}
-                    className="rounded-full border border-[#05070f] px-3 py-1 font-mono text-[0.6rem] uppercase"
+                    className="rounded-full border border-[#10171E] px-3 py-1 font-mono text-[0.6rem] uppercase"
                   >
                     flip back
                   </button>
@@ -354,7 +354,7 @@ export function Workbench({ onOpenResume }: { onOpenResume: () => void }) {
             target="_blank"
             rel="noopener"
             onClick={(e) => dragged.current && e.preventDefault()}
-            className="flex h-24 w-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-[#3a4563] bg-[#121a30] text-[#e8ecf5] shadow-lg"
+            className="flex h-24 w-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-[#3D4C5B] bg-[#212C38] text-[#E6EEF2] shadow-lg"
           >
             <svg viewBox="0 0 16 16" width="28" height="28" fill="currentColor" aria-hidden="true">
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
@@ -372,7 +372,7 @@ export function Workbench({ onOpenResume }: { onOpenResume: () => void }) {
         >
           <div
             ref={hire}
-            className="relative w-64 rounded-sm bg-[#fffdf8] p-4 text-[#0e1222] shadow-lg"
+            className="relative w-64 rounded-sm bg-[#fffdf8] p-4 text-[#16202A] shadow-lg"
           >
             <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-[#a8460e]">
               Form 04-B
