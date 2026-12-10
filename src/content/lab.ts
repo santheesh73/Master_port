@@ -6,7 +6,7 @@ export const lab: LabItem[] = [
     name: 'CraftLyst',
     eyebrow: 'Open source, dev tools',
     oneLiner:
-      'Frontend Craft: an installable skill that pushes AI coding agents (Claude Code first) toward distinctive, production-quality frontends — with a design contract, executable “Slop Lint” checks and proof reports.',
+      'Frontend Craft: an installable skill that pushes AI coding agents (Claude Code first) toward distinctive, production-quality frontends, using a design contract, executable “Slop Lint” checks and proof reports.',
     tags: ['Agent skill', 'Claude Code', 'CLI', 'TypeScript'],
     links: [{ label: 'GitHub', href: 'https://github.com/santheesh73/CraftLyst' }],
     repo: 'santheesh73/CraftLyst',
@@ -43,7 +43,7 @@ export const lab: LabItem[] = [
     name: 'GHOSTTRACE',
     eyebrow: 'HackerRank Orchestrate, Oct 2026',
     oneLiner:
-      'A proof-carrying, temporal, policy-aware deletion auditor for the “ghost data still exists” challenge: replays evidence to the audit time, applies deletion rules and emits contract-exact steps — deterministically, with zero model calls in the final run.',
+      'A proof-carrying, temporal, policy-aware deletion auditor for the “ghost data still exists” challenge: replays evidence to the audit time, applies deletion rules and emits contract-exact steps, deterministically, with zero model calls in the final run.',
     tags: ['Python', 'Temporal identity graph', 'OCR', 'Validation'],
     links: [
       { label: 'GitHub', href: 'https://github.com/santheesh73/GhostData-Orchestrate-Oct-26' },
@@ -66,7 +66,7 @@ export const lab: LabItem[] = [
     name: 'Buy or Wait',
     eyebrow: 'HackerRank Orchestrate, Sep 2026',
     oneLiner:
-      'A financial agent that decides whether someone can safely afford an expense — pay in full, pay partially, use instalments, wait, or don’t — after forecasting recurring costs, pending payments and income.',
+      'A financial agent that decides whether someone can safely afford an expense (pay in full, pay part, use instalments, wait, or skip it) after forecasting recurring costs, pending payments and income.',
     tags: ['Python', 'Agents', 'Forecasting'],
     links: [{ label: 'GitHub', href: 'https://github.com/santheesh73/BUYorNOT-Hackerrank' }],
     repo: 'santheesh73/BUYorNOT-Hackerrank',

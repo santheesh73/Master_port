@@ -26,7 +26,7 @@ function readGlass(): string {
 }
 
 function makeBeads(w: number, h: number): Bead[] {
-  const n = Math.round((w * h) / 7000);
+  const n = Math.round((w * h) / 18000);
   return Array.from({ length: n }, () => {
     const big = Math.random() < 0.12;
     return {

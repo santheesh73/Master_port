@@ -164,7 +164,7 @@ export function ContactForm() {
           className="btn-primary disabled:opacity-60"
           disabled={status === 'sending'}
         >
-          {status === 'sending' ? 'Sending…' : 'Send'} <span aria-hidden="true">→</span>
+          {status === 'sending' ? 'Sending…' : 'Send'}
         </button>
         <p role="status" aria-live="polite" className="font-display font-medium text-xs">
           {status === 'sent' && (

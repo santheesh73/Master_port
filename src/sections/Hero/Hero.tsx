@@ -34,17 +34,13 @@ const HeroCopy = forwardRef<HTMLDivElement, { nameRef?: React.Ref<HTMLSpanElemen
     const time = useIST();
     return (
       <div ref={ref} className="pointer-events-auto max-w-[40rem] lg:max-w-[min(40rem,46vw)]">
-        <p className="mb-5 inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 glass rounded-2xl px-3.5 py-1.5 font-display text-[0.875rem] font-semibold text-muted backdrop-blur-md md:mb-6 md:rounded-full md:text-[0.7rem]">
-          <span className="relative flex h-2 w-2" aria-hidden="true">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+        <p className="mb-6 flex max-w-full flex-wrap items-baseline gap-x-4 gap-y-1 text-[0.95rem] text-muted md:mb-8">
+          <span className="inline-flex items-center gap-2 font-semibold text-ink">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+            {profile.status.label}
           </span>
-          <span className="text-ink">{profile.status.label}</span>
-          <span aria-hidden="true">·</span>
-          {profile.location.city}, {profile.location.country}
-          <span aria-hidden="true">·</span>
           <span>
-            {time} {profile.location.tzLabel}
+            {profile.location.city}, {time} local time
           </span>
         </p>
         <h1 className="font-display font-extrabold text-ink">
@@ -59,7 +55,7 @@ const HeroCopy = forwardRef<HTMLDivElement, { nameRef?: React.Ref<HTMLSpanElemen
         <p className="mt-4 max-w-xl font-display text-[clamp(1.2rem,2vw,1.75rem)] font-bold leading-tight text-ink md:mt-6">
           {profile.hero.subheadline}
         </p>
-        <p className="mt-3 max-w-lg text-[1rem] leading-relaxed text-muted md:mt-4 md:text-[1.02rem]">
+        <p className="mt-4 max-w-[34rem] text-[1.05rem] leading-[1.65] text-ink/70 md:mt-5 md:text-[1.1rem]">
           {profile.hero.body}
         </p>
         <div className="mt-6 flex flex-wrap gap-3 md:mt-8">
@@ -71,7 +67,7 @@ const HeroCopy = forwardRef<HTMLDivElement, { nameRef?: React.Ref<HTMLSpanElemen
               scrollToId('work');
             }}
           >
-            {profile.hero.primaryCta} <span aria-hidden="true">↓</span>
+            {profile.hero.primaryCta}
           </a>
           <a
             href={profile.resumePath}
@@ -82,17 +78,9 @@ const HeroCopy = forwardRef<HTMLDivElement, { nameRef?: React.Ref<HTMLSpanElemen
               useUI.getState().setReaderOpen(true);
             }}
           >
-            {profile.hero.secondaryCta} <span aria-hidden="true">↗</span>
+            {profile.hero.secondaryCta}
           </a>
         </div>
-        <p className="mt-6 flex flex-wrap gap-x-3 gap-y-1 font-display text-[0.75rem] tracking-[0.12em] text-muted md:mt-8">
-          <span className="sr-only">Stack: {profile.hero.ticker.join(', ')}</span>
-          {profile.hero.ticker.map((t) => (
-            <span key={t} className="whitespace-nowrap" aria-hidden="true">
-              <span className="text-accent-ink">▸</span> {t}
-            </span>
-          ))}
-        </p>
       </div>
     );
   },
@@ -100,24 +88,11 @@ const HeroCopy = forwardRef<HTMLDivElement, { nameRef?: React.Ref<HTMLSpanElemen
 
 function ScrollHint() {
   return (
-    <p
-      className="inline-flex items-center gap-2.5 glass rounded-full px-3.5 py-2 font-display text-[0.875rem] font-semibold text-ink"
-      aria-hidden="true"
-    >
+    <p className="flex items-center gap-3 text-[0.9rem] text-muted" aria-hidden="true">
+      <span className="relative block h-10 w-px overflow-hidden bg-line">
+        <span className="scroll-tick absolute inset-x-0 top-0 h-4 bg-ink/70" />
+      </span>
       {profile.hero.scrollHint}
-      <svg
-        viewBox="0 0 12 12"
-        width="12"
-        height="12"
-        className="animate-chevron text-accent-ink"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M2.5 4.5 6 8l3.5-3.5" />
-      </svg>
     </p>
   );
 }

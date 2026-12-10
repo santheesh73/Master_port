@@ -27,15 +27,11 @@ export function SceneControls({
   ];
   return (
     <div
-      className={`flex flex-wrap items-center gap-x-1 gap-y-0.5 font-display font-medium text-[0.7rem] text-muted ${align === 'end' ? 'justify-end rounded-2xl border border-line/70 bg-bg/75 px-2.5 py-1 backdrop-blur-md' : 'justify-start'}`}
+      className={`flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[0.85rem] text-muted ${align === 'end' ? 'justify-end rounded-xl bg-bg/70 px-3 py-1 backdrop-blur-md' : 'justify-start'}`}
     >
-      {items.map((it, i) => (
+      <span className="text-ink/80">Try it:</span>
+      {items.map((it) => (
         <span key={it.label} className="flex items-center">
-          {i > 0 && (
-            <span aria-hidden="true" className="px-1">
-              ·
-            </span>
-          )}
           {interactive ? (
             <button
               type="button"
@@ -52,9 +48,6 @@ export function SceneControls({
       ))}
       {interactive && (
         <>
-          <span aria-hidden="true" className="px-1">
-            ·
-          </span>
           <button
             type="button"
             onClick={() => ui.getState().trigger('fan')}
@@ -63,9 +56,6 @@ export function SceneControls({
           >
             spin the server
           </button>
-          <span aria-hidden="true" className="px-1">
-            ·
-          </span>
           <button
             type="button"
             onClick={() => ui.getState().togglePower(true)}
@@ -74,16 +64,13 @@ export function SceneControls({
           >
             press power
           </button>
-          <span aria-hidden="true" className="px-1">
-            ·
-          </span>
           <button
             type="button"
             onClick={() => ui.getState().setGameOn(true)}
             className="rounded px-1 py-1 text-accent-ink hover:text-ink"
             data-cursor="play"
           >
-            play agent run ▸
+            play Agent Run
           </button>
         </>
       )}

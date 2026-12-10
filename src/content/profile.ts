@@ -14,7 +14,7 @@ export const profile: Profile = {
   },
   status: {
     label: 'Open to internships',
-    detail: 'Part-time / remote · AI Engineer, Full-Stack · available immediately',
+    detail: 'Part-time or remote AI and full-stack roles. I can start now.',
     available: true,
   },
   education: {
@@ -39,25 +39,25 @@ export const profile: Profile = {
   hero: {
     greeting: "Hi, I'm",
     name: 'Santheesh.',
-    subheadline: 'I build AI agents that do real work — in English and in Tamil.',
-    body: 'AI & Data Science undergrad shipping full-stack products: voice agents, agentic workflows and the platforms that keep them running.',
+    subheadline: 'I build AI agents that do real work, in English and in Tamil.',
+    body: 'I’m studying AI and Data Science in Coimbatore, and I build full-stack products: voice agents, agent workflows, and the platforms they run on.',
     primaryCta: 'See my work',
     secondaryCta: 'Open my résumé',
     ticker: ['TypeScript', 'React', 'Python', 'Django', 'LLMs'],
-    scrollHint: 'scroll to enter the terminal',
-    interactionHint: 'click the screen · grab the arm · pull the lever · drag the mug',
+    scrollHint: 'Scroll',
+    interactionHint: 'Everything on the desk can be clicked or dragged.',
   },
-  loader: { greetings: ['Hello'], booting: 'Booting the lab…' },
+  loader: { greetings: ['Hello'], booting: 'Loading' },
   stickyNote: {
     note: 'a handful of sand',
     quote: '“What we have learned is a handful of sand.” — Avvaiyar',
   },
   contact: {
     eyebrow: 'Contact',
-    heading: "Let's build",
-    accentWord: 'something.',
-    line: 'Everything about me is on this workbench. Pick things up, open the dossier, copy my card.',
-    sticky: 'Open to AI / Full-Stack internships · Remote (India) · Coimbatore',
+    heading: 'Say',
+    accentWord: 'hello.',
+    line: 'Email is the quickest way to reach me. You can also write here, and it will open in your mail app.',
+    sticky: 'Open to AI and full-stack internships. Remote in India, or Coimbatore.',
     hireRequest: 'HIRE REQUEST · AI / Full-Stack intern',
   },
   footer: {

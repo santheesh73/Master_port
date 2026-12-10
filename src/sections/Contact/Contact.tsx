@@ -16,7 +16,7 @@ export function Contact() {
     },
     { k: 'LinkedIn', v: profile.links.linkedinHandle, href: profile.links.linkedin },
     { k: 'GitHub', v: profile.links.githubHandle, href: profile.links.github },
-    { k: 'Base', v: `${profile.location.city} · ${profile.location.tzLabel}` },
+    { k: 'Base', v: `${profile.location.city}, India (${profile.location.tzLabel})` },
   ];
   return (
     <section
@@ -76,7 +76,7 @@ export function Contact() {
                 </div>
               ))}
             </dl>
-            <p className="mt-6 flex items-center gap-2 font-display text-[0.72rem] text-muted">
+            <p className="mt-6 flex items-center gap-2 text-[0.95rem] text-ink/75">
               <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
               {profile.status.detail}
             </p>
@@ -87,7 +87,7 @@ export function Contact() {
         </div>
         <div className="mt-24">
           <p className="mb-5 font-display text-[0.875rem] font-semibold text-muted">
-            <span className="text-accent-ink">▸</span> The workbench — pick anything up
+            Or have a look around my desk. Everything here can be picked up.
           </p>
           <Workbench onOpenResume={() => useUI.getState().setReaderOpen(true)} />
         </div>

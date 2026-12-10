@@ -12,14 +12,14 @@ export const journey: Milestone[] = [
     when: '2026',
     type: 'BUILD',
     title: 'Built my college AI club’s platform',
-    line: 'Applications, a timed assessment engine, member workspace and admin console — React, TypeScript and Postgres with row-level security.',
+    line: 'Applications, a timed assessment engine, member workspace and admin console. Built with React, TypeScript and Postgres row-level security.',
   },
   {
     // TODO(santheesh): name the August 2026 Orchestrate entry (only Sep + Oct repos were found).
     when: 'Aug–Oct 2026',
     type: 'HACKATHON',
     title: 'Three solo HackerRank Orchestrate entries',
-    line: 'Buy or Wait in September, GHOSTTRACE in October — 24 hours each, built alone.',
+    line: 'Buy or Wait in September and GHOSTTRACE in October. 24 hours each, built alone.',
   },
   {
     when: 'Oct 2026',
@@ -31,13 +31,13 @@ export const journey: Milestone[] = [
     when: 'Nov–Dec 2026',
     type: 'BUILD',
     title: 'Building Pulse, ClaimPilot, CodeSentra and Kural',
-    line: 'Four systems end to end — each with its own guarantees, tests and threat model.',
+    line: 'Each one end to end, with its own guarantees, tests and threat model.',
   },
   {
     when: 'Next',
     type: 'NEXT',
     title: 'An AI engineering internship.',
     line: "Let's talk.",
-    cta: { label: 'Open the contact desk', href: '#contact' },
+    cta: { label: 'Get in touch', href: '#contact' },
   },
 ];

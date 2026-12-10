@@ -51,19 +51,10 @@ export const ProjectCard = forwardRef<
           aria-hidden="true"
           className={`pointer-events-none absolute inset-x-8 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(var(--${ember ? 'ember' : 'accent'})/0.8),transparent)] transition-opacity duration-500 ${active ? 'opacity-100' : 'opacity-0'}`}
         />
-        {/* corner index + glow */}
-        <span
-          aria-hidden="true"
-          className={`pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full blur-3xl ${ember ? 'bg-ember/15' : 'bg-accent/15'}`}
-        />
         <div className="relative grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
           <div className="flex flex-col">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p
-                className={`font-display text-[0.875rem] font-semibold ${ember ? 'text-ember-ink' : 'text-accent-ink'}`}
-              >
-                {p.eyebrow}
-              </p>
+              <p className="text-[0.95rem] text-muted">{p.eyebrow}</p>
               <StatusChip status={p.status} note={p.statusNote} />
             </div>
             <p className="mt-8 font-display text-[clamp(1rem,1.4vw,1.2rem)] font-bold text-muted">
@@ -75,12 +66,10 @@ export const ProjectCard = forwardRef<
             >
               {p.title}
             </h3>
-            <p className="mt-5 max-w-[65ch] text-[1.0625rem] leading-relaxed text-muted">
+            <p className="mt-5 max-w-[62ch] text-[1.1rem] leading-[1.65] text-ink/75">
               {p.summary}
             </p>
-            {p.statusNote && (
-              <p className="mt-3 font-display text-[0.72rem] text-muted">— {p.statusNote}</p>
-            )}
+            {p.statusNote && <p className="mt-3 text-[0.9rem] italic text-muted">{p.statusNote}</p>}
             {p.next && (
               <p className="mt-5 max-w-[65ch] rounded-xl border border-dashed border-line px-4 py-3 text-base leading-relaxed text-muted">
                 <span className="mr-2 rounded bg-raised px-1.5 py-0.5 font-display text-[0.8rem] font-semibold text-ember-ink">
@@ -89,12 +78,9 @@ export const ProjectCard = forwardRef<
                 {p.next.replace(/^Next:\s*/, '')}
               </p>
             )}
-            <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Tech">
+            <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-1" aria-label="Tech">
               {p.tags.map((t) => (
-                <li
-                  key={t}
-                  className="rounded-md bg-raised px-2 py-1 font-display text-[0.7rem] text-ink"
-                >
+                <li key={t} className="text-[0.9rem] text-muted">
                   {t}
                 </li>
               ))}

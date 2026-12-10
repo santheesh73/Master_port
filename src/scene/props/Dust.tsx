@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { rng } from '../materials/textures';
 import { sceneState } from '../hooks/sceneState';
 
-export function Dust({ count = 260 }: { count?: number }) {
+export function Dust({ count = 90 }: { count?: number }) {
   const ref = useRef<THREE.Points>(null);
   const { geo, mat } = useMemo(() => {
     const r = rng(11);
@@ -31,7 +31,7 @@ export function Dust({ count = 260 }: { count?: number }) {
     ref.current.rotation.y = s.clock.elapsedTime * 0.01;
     ref.current.position.y = Math.sin(s.clock.elapsedTime * 0.2) * 0.05;
     mat.color.set(sceneState.dayness > 0.5 ? '#E6EEF2' : '#FFD3A3');
-    mat.opacity = 0.5 - sceneState.dayness * 0.2;
+    mat.opacity = 0.32 - sceneState.dayness * 0.14;
   });
   return <points ref={ref} geometry={geo} material={mat} />;
 }

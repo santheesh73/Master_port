@@ -6,8 +6,7 @@ export function Skills() {
     <div className="mx-auto max-w-7xl px-5 pb-28 pt-10 md:px-10" aria-labelledby="skills-title">
       <div className="grid gap-10 border-t border-line pt-12 lg:grid-cols-[1fr_3fr]">
         <div>
-          <p className="eyebrow">{s.eyebrow}</p>
-          <h2 id="skills-title" className="mt-4 font-display text-h3 font-bold text-ink">
+          <h2 id="skills-title" className="font-display text-h3 font-bold text-ink">
             {s.heading} {s.accentWord}
           </h2>
         </div>

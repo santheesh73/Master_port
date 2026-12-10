@@ -64,7 +64,7 @@ function MilestoneBody({ m, i, n }: { m: Milestone; i: number; n: number }) {
           }}
           className="btn-primary mt-6"
         >
-          {m.cta.label} <span aria-hidden="true">→</span>
+          {m.cta.label}
         </a>
       )}
     </>

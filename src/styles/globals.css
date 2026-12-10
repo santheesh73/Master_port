@@ -10,6 +10,16 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
+  /* no one-word last lines in paragraphs; balanced headings */
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
   html.lenis,
   html.lenis body {
     height: auto;
@@ -59,10 +69,7 @@
     @apply inline-flex items-center gap-2 rounded-full px-6 py-3 font-display text-[0.98rem] font-semibold tracking-[-0.01em] transition-[transform,background-color,color,box-shadow,border-color] duration-300 ease-out;
   }
   .btn-primary {
-    @apply btn bg-accent-ink text-on-accent hover:-translate-y-0.5;
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.35),
-      0 14px 34px -14px rgb(var(--accent) / 0.75);
+    @apply btn bg-accent-ink text-on-accent hover:bg-accent;
   }
   .btn-ghost {
     @apply btn glass text-ink hover:text-accent-ink;
@@ -81,7 +88,7 @@
     background-image: repeating-linear-gradient(
       102deg,
       transparent 0 26px,
-      rgb(var(--ember) / 0.07) 26px 27px
+      rgb(var(--ember) / 0.035) 26px 27px
     );
   }
   .sr-only-focusable:not(:focus) {
@@ -188,8 +195,8 @@
   background-color: #131b23;
   background-image:
     repeating-linear-gradient(0deg, rgb(255 159 69 / 0.025) 0 1px, transparent 1px 4px),
-    linear-gradient(rgb(255 159 69 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 159 69 / 0.05) 1px, transparent 1px);
+    linear-gradient(rgb(255 159 69 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 159 69 / 0.03) 1px, transparent 1px);
   background-size:
     auto,
     48px 48px,
@@ -246,5 +253,18 @@
   to {
     transform: scale(2.6);
     opacity: 0;
+  }
+}
+
+/* hero: a quiet scroll cue */
+.scroll-tick {
+  animation: scroll-tick 2.4s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+@keyframes scroll-tick {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(250%);
   }
 }
