@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Signature } from '@/components/ui/Signature';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { profile } from '@/content';
 import { scrollToY } from '@/lib/scroll';
@@ -38,8 +37,10 @@ export function TopBar() {
           aria-label={`${profile.name} — back to top`}
           data-cursor="home"
         >
-          <Signature
-            className={`w-auto transition-[height] duration-500 ${glass ? 'h-7 sm:h-8 md:h-9' : 'h-8 sm:h-9 md:h-11'}`}
+          {/* your handwritten signature (public/signature.svg), tinted with the ink colour */}
+          <span
+            aria-hidden="true"
+            className={`sig-mark block transition-[height] duration-500 ${glass ? 'h-7 sm:h-8 md:h-9' : 'h-8 sm:h-9 md:h-11'}`}
           />
         </a>
         <div className="pointer-events-auto flex items-center gap-2 md:gap-3">
