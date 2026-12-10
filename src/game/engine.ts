@@ -42,7 +42,7 @@ export const LEVELS: LevelDef[] = [
   {
     name: 'Kural',
     theme: 'kural',
-    tagline: 'collect the Tamil letters, dodge hallucinations',
+    tagline: 'collect the letters, dodge hallucinations',
     length: 1500,
     gaps: [
       [560, 40],

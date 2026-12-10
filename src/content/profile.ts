@@ -47,10 +47,10 @@ export const profile: Profile = {
     scrollHint: 'scroll to enter the terminal',
     interactionHint: 'click the screen · grab the arm · pull the lever · drag the mug',
   },
-  loader: { greetings: ['வணக்கம்', 'Hello'], booting: 'Booting the lab…' },
+  loader: { greetings: ['Hello'], booting: 'Booting the lab…' },
   stickyNote: {
-    tamil: 'கற்றது கைமண் அளவு',
-    english: '“What we have learned is a handful of sand.” — Avvaiyar',
+    note: 'a handful of sand',
+    quote: '“What we have learned is a handful of sand.” — Avvaiyar',
   },
   contact: {
     eyebrow: 'Contact',

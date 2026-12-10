@@ -15,7 +15,6 @@ const faces = `
 @font-face{font-family:Urbanist;font-weight:500;src:url(${font('@fontsource/urbanist/files/urbanist-latin-500-normal.woff2')})}
 @font-face{font-family:Urbanist;font-weight:600;src:url(${font('@fontsource/urbanist/files/urbanist-latin-600-normal.woff2')})}
 @font-face{font-family:JBM;font-weight:400;src:url(${font('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2')})}
-@font-face{font-family:Tamil;font-weight:600;src:url(${font('@fontsource/noto-sans-tamil/files/noto-sans-tamil-tamil-600-normal.woff2')})}
 `;
 const favicon = readFileSync(`${root}public/favicon.svg`, 'utf8');
 
@@ -33,13 +32,12 @@ p{font-size:34px;margin-top:26px;max-width:580px;line-height:1.25;color:#C3D0D9}
 .term{position:absolute;right:0;bottom:0;width:440px;border:1px solid rgba(52,66,79,.8);border-radius:28px;background:rgba(230,238,242,.06);box-shadow:inset 0 1px 0 rgba(230,238,242,.16);padding:24px 26px;font-family:JBM;font-size:17px;line-height:1.7;color:#C3D0D9}
 .k{color:#8FC3D6}.s{color:#FFD3A3}.m{color:#8A9AA8}
 .foot{position:absolute;left:0;bottom:0;font-weight:600;font-size:22px;color:#9AAAB8}
-.ta{font-family:Tamil;color:#E6EEF2;margin-right:14px}
 </style></head><body><div class="rain"></div><div class="drop" style="left:880px;top:120px;width:14px;height:16px"></div><div class="drop" style="left:1010px;top:70px;width:9px;height:10px"></div><div class="drop" style="left:760px;top:250px;width:7px;height:8px"></div><div class="drop" style="left:1120px;top:200px;width:12px;height:14px"></div><div class="glow"></div><div class="wrap">
 <div class="eyebrow">AI software engineer, full-stack</div>
 <h1>Santheesh S<span>.</span></h1>
 <p>I build AI agents that do real work — in English and in Tamil.</p>
 <div class="term"><div class="m">// santheesh.agent.ts</div><div><span class="k">const</span> engineer = {</div><div>&nbsp;&nbsp;base: <span class="s">"Coimbatore, IN"</span>,</div><div>&nbsp;&nbsp;building: [<span class="s">"Kural"</span>, <span class="s">"Pulse"</span>…],</div><div>&nbsp;&nbsp;status: <span class="s">"open_to_internships"</span></div><div>};</div></div>
-<div class="foot"><span class="ta">வணக்கம்</span>Coimbatore, India</div>
+<div class="foot">Coimbatore, India</div>
 </div></body></html>`;
 
 const icon = (size: number) =>

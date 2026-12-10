@@ -10,7 +10,7 @@ const GREETING_MS = 650;
 
 /**
  * Full-screen boot loader: Santheesh's handwritten signature draws itself, then
- * வணக்கம் → Hello → "Booting the lab… n%" cycles only while assets are genuinely loading.
+ * Hello → "Booting the lab… n%" cycles only while assets are genuinely loading.
  * Once `ready` (scene drawn, or a fallback in use) it closes within ~1.2 s of the start at most
  * when assets were fast, and it is skipped entirely on repeat visits within the session.
  */

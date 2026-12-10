@@ -5,12 +5,12 @@ import { profile } from '@/content';
 import { canvasTexture } from '../materials/textures';
 import { setHover as setSceneHover, clearHover } from '../hooks/hover';
 
-/** Tamil sticky note on the monitor bezel, with an English tooltip on hover/focus. */
+/** Sticky note on the monitor bezel, with the full quote as a tooltip on hover/focus. */
 export function StickyNote() {
   const [hover, setHover] = useState(false);
   const [fontReady, setFontReady] = useState(false);
   useEffect(() => {
-    document.fonts.load('600 34px "Noto Sans Tamil"', profile.stickyNote.tamil).then(
+    document.fonts.load('700 30px "Urbanist"', profile.stickyNote.note).then(
       () => setFontReady(true),
       () => setFontReady(true),
     );
@@ -23,12 +23,12 @@ export function StickyNote() {
         ctx.fillStyle = 'rgba(0,0,0,0.06)';
         ctx.fillRect(0, 0, w, 34);
         ctx.fillStyle = '#2a1d05';
-        ctx.font = '600 34px "Noto Sans Tamil", "Latha", sans-serif';
+        ctx.font = '700 30px "Urbanist", sans-serif';
         ctx.textAlign = 'center';
-        const words = profile.stickyNote.tamil.split(' ');
-        words.forEach((wd, i) => ctx.fillText(wd, w / 2, 100 + i * 50));
+        const words = profile.stickyNote.note.split(' ');
+        words.forEach((wd, i) => ctx.fillText(wd, w / 2, 84 + i * 44));
       }).texture,
-    // redraw once the Tamil webfont has loaded
+    // redraw once the webfont has loaded
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [fontReady],
   );
@@ -52,7 +52,7 @@ export function StickyNote() {
       {hover && (
         <Html position={[0, 0.11, 0]} center distanceFactor={1.4} zIndexRange={[30, 0]}>
           <p className="panel w-56 px-3 py-2 text-center font-body text-xs text-ink shadow-xl">
-            {profile.stickyNote.english}
+            {profile.stickyNote.quote}
           </p>
         </Html>
       )}

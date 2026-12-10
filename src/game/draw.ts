@@ -101,7 +101,7 @@ function sprite(ctx: CanvasRenderingContext2D, rows: string[], x: number, y: num
   }
 }
 
-const TAMIL = ['அ', 'ஆ', 'இ', 'க', 'ழ', 'ம', 'த', 'ந', 'ப', 'ற'];
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'K', 'L', 'M', 'R', 'T'];
 
 function drawToken(ctx: CanvasRenderingContext2D, g: Game, e: Entity, x: number, t: number) {
   const bob = Math.round(Math.sin(t * 4 + e.x) * 1.5);
@@ -110,10 +110,10 @@ function drawToken(ctx: CanvasRenderingContext2D, g: Game, e: Entity, x: number,
     ctx.fillStyle = 'rgba(255,159,69,0.18)';
     ctx.fillRect(x - 1, y - 1, 12, 12);
     ctx.fillStyle = C.teal;
-    ctx.font = 'bold 10px "Noto Sans Tamil", system-ui, sans-serif';
+    ctx.font = 'bold 10px "JetBrains Mono", system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(TAMIL[e.v % TAMIL.length]!, x + 5, y + 5.5);
+    ctx.fillText(LETTERS[e.v % LETTERS.length]!, x + 5, y + 5.5);
     return;
   }
   // a token chip: diamond with a core

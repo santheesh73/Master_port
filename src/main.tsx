@@ -7,7 +7,6 @@ import '@fontsource/urbanist/700.css';
 import '@fontsource/urbanist/800.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
-import '@fontsource/noto-sans-tamil/600.css';
 import './styles/globals.css';
 import { App } from './app/App';
 

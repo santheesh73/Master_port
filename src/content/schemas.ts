@@ -44,7 +44,7 @@ export const profileSchema = z.object({
     interactionHint: text,
   }),
   loader: z.object({ greetings: z.array(text).min(1), booting: text }),
-  stickyNote: z.object({ tamil: text, english: text }),
+  stickyNote: z.object({ note: text, quote: text }),
   contact: z.object({
     eyebrow: text,
     heading: text,

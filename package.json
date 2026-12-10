@@ -26,7 +26,6 @@
   "homepage": "https://github.com/santheesh73/Master_port#readme",
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.1",
-    "@fontsource/noto-sans-tamil": "^5.3.1",
     "@fontsource/urbanist": "^5.3.1",
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.18.0",

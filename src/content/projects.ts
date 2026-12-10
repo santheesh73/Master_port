@@ -7,7 +7,7 @@ export const projects: Project[] = [
     eyebrow: 'Voice AI, accessibility',
     title: 'Websites that listen in Tamil.',
     summary:
-      'Ask “என் கரண்ட் பில் எவ்வளவு?” and hear the answer. Kural maps a spoken Tamil or English request to a compiled, signed browser skill and speaks the result back.',
+      'Ask “How much is my electricity bill?” and hear the answer. Kural maps a spoken Tamil or English request to a compiled, signed browser skill and speaks the result back.',
     detail:
       'Each skill runs in an isolated Chromium, and Kural never submits anything without your spoken confirmation — enforced with single-use tokens rather than trust in an LLM.',
     status: 'Prototype',
