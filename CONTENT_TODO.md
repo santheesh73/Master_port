@@ -6,7 +6,7 @@ from your repos that you should confirm. Search the codebase for `TODO(santheesh
 
 ## Assets
 
-- [ ] **Résumé PDF** — replace `public/resume.pdf` (a placeholder page) with your real résumé. Keep the path.
+- [x] **Résumé PDF** — your real résumé is now at `public/resume.pdf`.
 - [ ] **Profile photo** — add `public/images/profile.webp` (square, ≥ 480 px). Until then the ID badge shows your initials.
 - [ ] **Production domain** — `profile.siteUrl` in `src/content/profile.ts`, plus `index.html` (canonical, og:url, og:image, JSON-LD), `public/robots.txt`, `public/sitemap.xml`. Currently `https://santheesh.vercel.app`.
 
