@@ -18,6 +18,7 @@ import { profile } from '@/content';
 
 const Lab = lazy(() => import('@/sections/Lab/Lab').then((m) => ({ default: m.Lab })));
 const AgentRun = lazy(() => import('@/game/AgentRun'));
+const PowerMenu = lazy(() => import('@/sections/Power/PowerMenu'));
 const DossierReader = lazy(() => import('@/sections/Dossier/DossierReader'));
 const Contact = lazy(() =>
   import('@/sections/Contact/Contact').then((m) => ({ default: m.Contact })),
@@ -32,6 +33,7 @@ export function HomePage() {
   const sceneReady = useUI((s) => s.sceneReady);
   const gameOn = useUI((s) => s.gameOn);
   const readerOpen = useUI((s) => s.readerOpen);
+  const powerOff = useUI((s) => s.powerOff);
   useLenis(!reduced);
   useActiveSection();
   useEffect(() => {
@@ -70,6 +72,11 @@ export function HomePage() {
       {readerOpen && (
         <Suspense fallback={null}>
           <DossierReader />
+        </Suspense>
+      )}
+      {powerOff && (
+        <Suspense fallback={null}>
+          <PowerMenu />
         </Suspense>
       )}
       {gameOn && (

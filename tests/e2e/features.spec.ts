@@ -50,3 +50,37 @@ test('Dossier reader: opens from the hero, flips with keys and buttons, returns 
   await expect(reader).toHaveCount(0);
   await expect(opener).toBeFocused();
 });
+
+test('Power menu: opens from the palette and the monitor, Esc closes, an item navigates', async ({
+  page,
+  isMobile,
+}) => {
+  await prime(page);
+  await page.goto('/');
+  await ready(page);
+  const menu = page.getByRole('dialog', { name: 'Power menu' });
+  await page.keyboard.press('ControlOrMeta+k');
+  await page.getByRole('combobox').fill('Power menu');
+  await page.keyboard.press('Enter');
+  await expect(menu).toBeVisible();
+  await expect(menu.getByRole('button')).toHaveCount(9);
+  await expect(menu.getByRole('button', { name: /01\s*Home/ })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveCount(0);
+
+  if (!isMobile) {
+    await page.locator('[data-power-button]').click();
+    await expect(menu).toBeVisible();
+  } else {
+    await page.keyboard.press('ControlOrMeta+k');
+    await page.getByRole('combobox').fill('Power menu');
+    await page.keyboard.press('Enter');
+  }
+  await menu.getByRole('button', { name: /06\s*Contact/ }).click();
+  await expect(menu).toHaveCount(0);
+  await expect
+    .poll(() =>
+      page.evaluate(() => document.getElementById('contact')!.getBoundingClientRect().top),
+    )
+    .toBeLessThan(200);
+});

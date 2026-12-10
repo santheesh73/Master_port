@@ -38,7 +38,7 @@ interface UIState {
   heroProgress: number;
   /** floating label naming the action of the hovered 3D prop */
   sceneLabel: string | null;
-  /** the server's power button: lab dimmed + full-screen menu open */
+  /** the monitor's power button: screen off + full-screen menu open */
   powerOff: boolean;
   /** the book-style dossier reader */
   readerOpen: boolean;
