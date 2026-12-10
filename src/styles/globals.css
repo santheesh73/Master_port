@@ -253,3 +253,38 @@
     transform: translateY(250%);
   }
 }
+
+/* power menu items: quiet until hovered or focused */
+.power-item {
+  color: #eceeec;
+}
+.power-item > span:first-child {
+  color: #a0a6ab;
+}
+.power-item:hover,
+.power-item:focus-visible,
+.power-item:hover > span:first-child,
+.power-item:focus-visible > span:first-child {
+  color: #6fb7bd;
+}
+.power-item:focus-visible > span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+  text-decoration-thickness: 3px;
+}
+
+/* the monitor screen goes dark while the power menu is open */
+.screen-off {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+html[data-power-off] .screen-off {
+  opacity: 1;
+}
+.power-btn:focus-visible {
+  outline: 2px solid #7fd6dc;
+  outline-offset: 2px;
+}
+.power-btn:hover > span {
+  box-shadow: 0 0 12px 4px rgb(127 214 220 / 0.9);
+}

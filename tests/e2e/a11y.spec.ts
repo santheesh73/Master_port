@@ -27,6 +27,7 @@ for (const theme of ['dark', 'light'] as const) {
 
 for (const [name, cmd, dialog] of [
   ['dossier reader', 'Open résumé', 'Dossier reader'],
+  ['power menu', 'Power menu', 'Power menu'],
   ['agent run', 'Play Agent Run', 'Agent Run game'],
 ] as const) {
   test(`no axe violations in the ${name}`, async ({ page }) => {
