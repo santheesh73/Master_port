@@ -10,4 +10,4 @@ qa/baseline
 qa/after
 qa/shots
 qa/compare
-qa/run
+qa/run*
