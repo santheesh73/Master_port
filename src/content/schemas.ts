@@ -44,17 +44,20 @@ export const profileSchema = z.object({
     interactionHint: text,
   }),
   loader: z.object({ greetings: z.array(text).min(1), booting: text }),
-  stickyNote: z.object({ note: text, quote: text }),
+  about: z.object({
+    heading: text,
+    paragraphs: z.array(text).min(1),
+    facts: z.array(z.object({ k: text, v: text })),
+    photoAlt: text,
+    caption: text,
+  }),
   contact: z.object({
     eyebrow: text,
     heading: text,
     accentWord: text,
     line: text,
-    sticky: text,
-    hireRequest: text,
   }),
   footer: z.object({ signoff: text, copyright: text }),
-  easterEgg: z.object({ trigger: text, lines: z.array(text) }),
 });
 
 export const statusSchema = z.enum(['Shipped', 'In progress', 'Prototype']);

@@ -1,4 +1,4 @@
-import { forwardRef, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { profile } from '@/content';
 import { useUI } from '@/store/ui';
 import { useIST } from '@/hooks/useIST';
@@ -6,199 +6,186 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { scrollToId } from '@/lib/scroll';
-import { hasWebGL, isLowPower } from '@/lib/webgl';
-import { setHeroFrame } from '@/scene/hooks/sceneState';
-import { HeroStill } from './HeroStill';
-import { SceneControls } from './SceneControls';
-import { SceneLabel } from './SceneLabel';
-import { RainGlass } from './RainGlass';
-import { StatsGrid, statsSummary } from '@/sections/Stats/Stats';
+import { quadToMatrix3d } from '@/lib/homography';
 
-const LabScene = lazy(() => import('@/scene/LabScene'));
+/**
+ * The hero is a photograph of a desk. The intro is a window open on the monitor, mapped onto
+ * the screen with a perspective transform so it sits on the glass. Scrolling walks up to the
+ * desk: the photo scales until the screen fills the view, then the page takes over.
+ */
 
-const SCENE_LABEL =
-  'Interactive 3D lab: a command desk with a curved terminal, a robot arm, a server tower, a theme lever and floating project panels. Use the scene controls to interact with it.';
+const IMG = { w: 2000, h: 1125 };
+// the monitor's visible screen in the photo, in image pixels: TL, TR, BR, BL
+const SCREEN: [number, number][] = [
+  [363, 80],
+  [1341, 80],
+  [1316, 588],
+  [385, 650],
+];
+// the overlay's own coordinate space (mapped onto the quad above)
+const PANE = { w: 1000, h: 560 };
+const SCREEN_CENTER = { x: 851, y: 350 };
+const SCREEN_W = 1341 - 363;
+const SCREEN_H = 650 - 80;
+const DESK_ALT =
+  'A white desk by a bright window: a monitor, a mechanical keyboard, two speakers, a desk lamp and a small succulent.';
 
-/** Pinned 3D hero (≥ 768 px, WebGL, motion OK): its last frame carries the stats. */
-export function useHeroMode() {
-  const reduced = useReducedMotion();
-  const [webgl] = useState(hasWebGL);
-  const tablet = useMediaQuery('(min-width: 768px)');
-  const use3D = webgl && !reduced;
-  return { use3D, tablet, statsInHero: use3D && tablet };
+const clipPolygon = `polygon(${SCREEN.map(([x, y]) => `${((x / IMG.w) * 100).toFixed(2)}% ${((y / IMG.h) * 100).toFixed(2)}%`).join(', ')})`;
+
+function DeskPhoto({ onLoad }: { onLoad?: () => void }) {
+  return (
+    <>
+      <img
+        src="/images/desk-2000.webp"
+        srcSet="/images/desk-1280.webp 1280w, /images/desk-2000.webp 2000w"
+        sizes="(min-width: 768px) 100vw, 100vw"
+        width={IMG.w}
+        height={IMG.h}
+        alt={DESK_ALT}
+        fetchPriority="high"
+        decoding="async"
+        onLoad={onLoad}
+        className="absolute inset-0 h-full w-full [filter:var(--photo-filter)]"
+      />
+      {/* after dark the room dims but the screen stays lit */}
+      <img
+        src="/images/desk-2000.webp"
+        srcSet="/images/desk-1280.webp 1280w, /images/desk-2000.webp 2000w"
+        sizes="100vw"
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        className="absolute inset-0 hidden h-full w-full dark:block"
+        style={{ clipPath: clipPolygon }}
+      />
+    </>
+  );
 }
 
-/** The copy block. `nameRef` lets the layout measure the widest line (the name). */
-const HeroCopy = forwardRef<HTMLDivElement, { nameRef?: React.Ref<HTMLSpanElement> }>(
-  function HeroCopy({ nameRef }, ref) {
-    const time = useIST();
-    return (
-      <div ref={ref} className="pointer-events-auto max-w-[40rem] lg:max-w-[min(40rem,46vw)]">
-        <p className="mb-6 flex max-w-full flex-wrap items-baseline gap-x-4 gap-y-1 text-[0.95rem] text-muted md:mb-8">
-          <span className="inline-flex items-center gap-2 font-semibold text-ink">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-            {profile.status.label}
-          </span>
+/** The window on the monitor. Sized in PANE units; the parent maps it onto the screen. */
+function ScreenWindow({ interactive }: { interactive: boolean }) {
+  const time = useIST();
+  // on phones the window is a picture of the intro; the real heading sits below the photo
+  const Name = interactive ? 'h1' : 'p';
+  return (
+    <div
+      className="absolute left-[6%] top-[7%] flex h-[78%] w-[66%] flex-col overflow-hidden rounded-[10px] bg-surface text-ink shadow-[0_24px_60px_-20px_rgb(0_0_0/0.45)]"
+      data-screen-window
+    >
+      <div className="flex h-[34px] shrink-0 items-center justify-between border-b border-line px-4 text-[14px] text-muted">
+        <span>About · Santheesh S</span>
+        <span aria-hidden="true" className="flex gap-5 text-[13px]">
+          <span>–</span>
+          <span>▢</span>
+          <span>✕</span>
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col justify-center px-[44px]">
+        <p className="flex items-center gap-2 text-[15px] text-muted">
+          <span className="h-[7px] w-[7px] rounded-full bg-accent" aria-hidden="true" />
+          <span className="font-semibold text-ink">{profile.status.label}</span>
           <span>
-            {profile.location.city}, {time} local time
+            {profile.location.city}, {time}
           </span>
         </p>
-        <h1 className="font-display font-extrabold text-ink">
-          <span className="block font-body text-lead font-semibold tracking-normal text-muted">
-            {profile.hero.greeting}
-          </span>
-          <span ref={nameRef} className="inline-block text-hero">
-            {profile.hero.name.replace(/\.$/, '')}
-            {profile.hero.name.endsWith('.') && <span className="text-ember">.</span>}
-          </span>
-        </h1>
-        <p className="mt-4 max-w-xl font-display text-[clamp(1.2rem,2vw,1.75rem)] font-bold leading-tight text-ink md:mt-6">
+        <Name className="mt-4 text-[84px] font-semibold leading-[0.95] tracking-[-0.035em]">
+          {profile.name}
+        </Name>
+        <p className="mt-5 max-w-[540px] text-[22px] leading-[1.35] text-ink/80">
           {profile.hero.subheadline}
         </p>
-        <p className="mt-4 max-w-[34rem] text-[1.05rem] leading-[1.65] text-ink/70 md:mt-5 md:text-[1.1rem]">
-          {profile.hero.body}
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3 md:mt-8">
-          <a
-            href="#work"
-            className="btn-primary"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToId('work');
-            }}
-          >
-            {profile.hero.primaryCta}
-          </a>
-          <a
-            href={profile.resumePath}
-            className="btn-ghost bg-bg/40"
-            aria-haspopup="dialog"
-            onClick={(e) => {
-              e.preventDefault();
-              useUI.getState().setReaderOpen(true);
-            }}
-          >
-            {profile.hero.secondaryCta}
-          </a>
-        </div>
-      </div>
-    );
-  },
-);
-
-function ScrollHint() {
-  return (
-    <p className="flex items-center gap-3 text-[0.9rem] text-muted" aria-hidden="true">
-      <span className="relative block h-10 w-px overflow-hidden bg-line">
-        <span className="scroll-tick absolute inset-x-0 top-0 h-4 bg-ink/70" />
-      </span>
-      {profile.hero.scrollHint}
-    </p>
-  );
-}
-
-/** True while the element is near the viewport and the tab is visible (drives the render loop). */
-function useOnScreen(ref: React.RefObject<HTMLElement | null>) {
-  const [on, setOn] = useState(true);
-  const [visible, setVisible] = useState(
-    () => typeof document === 'undefined' || document.visibilityState !== 'hidden',
-  );
-  useEffect(() => {
-    const onVis = () => setVisible(document.visibilityState !== 'hidden');
-    document.addEventListener('visibilitychange', onVis);
-    return () => document.removeEventListener('visibilitychange', onVis);
-  }, []);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setOn(Boolean(e?.isIntersecting)), {
-      rootMargin: '100px',
-    });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [ref]);
-  return on && visible;
-}
-
-/** < 768 px: the scene sits in its own framed card above the copy; no scroll pin. */
-function MobileHero({ use3D }: { use3D: boolean }) {
-  const section = useRef<HTMLElement>(null);
-  const onScreen = useOnScreen(section);
-  useEffect(() => setHeroFrame({ textRight: 0, safeTop: 0, safeBottom: 0 }), []);
-  return (
-    <section
-      ref={section}
-      id="home"
-      data-nav="home"
-      aria-label="Introduction"
-      className="relative px-4 pb-14 pt-[4.75rem]"
-    >
-      <div
-        data-hero-card
-        className="relative h-[45svh] min-h-[300px] overflow-hidden glass rounded-card shadow-[0_30px_60px_-40px_rgb(0_0_0/0.8)]"
-        role="img"
-        aria-label={SCENE_LABEL}
-      >
-        {use3D ? (
-          <Suspense fallback={null}>
-            <LabScene active={onScreen} lite mobile />
-          </Suspense>
-        ) : (
-          <HeroStill />
+        {interactive && (
+          <div className="mt-8 flex gap-3">
+            <HeroButtons />
+          </div>
         )}
-        <RainGlass active={onScreen} />
       </div>
-      <div className="mt-2 px-1">
-        <SceneControls interactive={use3D} align="start" />
-      </div>
-      <div className="mt-6 px-1">
-        <HeroCopy />
-      </div>
-    </section>
+    </div>
   );
 }
 
-/** ≥ 768 px: pinned full-bleed scene; scroll flies the camera into the terminal. */
-function PinnedHero({ use3D, lite }: { use3D: boolean; lite: boolean }) {
-  const desktop = useMediaQuery('(min-width: 1024px)');
-  const section = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const copyWrap = useRef<HTMLDivElement>(null);
-  const copy = useRef<HTMLDivElement>(null);
-  const name = useRef<HTMLSpanElement>(null);
-  const hints = useRef<HTMLDivElement>(null);
-  const dissolve = useRef<HTMLDivElement>(null);
-  const rain = useRef<HTMLDivElement>(null);
-  const heroOn = useUI((s) => s.heroProgress < 0.6);
-  const statsRef = useRef<HTMLDivElement>(null);
-  const [statsRun, setStatsRun] = useState(false);
-  const onScreen = useOnScreen(section);
+function HeroButtons() {
+  return (
+    <>
+      <a
+        href="#work"
+        className="btn-primary"
+        onClick={(e) => {
+          e.preventDefault();
+          scrollToId('work');
+        }}
+      >
+        {profile.hero.primaryCta}
+      </a>
+      <a
+        href={profile.resumePath}
+        className="btn-ghost"
+        aria-haspopup="dialog"
+        onClick={(e) => {
+          e.preventDefault();
+          useUI.getState().setReaderOpen(true);
+        }}
+      >
+        {profile.hero.secondaryCta}
+      </a>
+    </>
+  );
+}
 
-  // tell the camera rig where the copy is, so the set frames itself to the right of it
+/** Stage geometry: the photo covers the box; returns the screen transform for that size. */
+function useStage(box: React.RefObject<HTMLElement | null>, cover: boolean) {
+  const [g, set] = useState({ k: 1, left: 0, top: 0, w: IMG.w, h: IMG.h });
   useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
     const measure = () => {
-      const st = stage.current?.getBoundingClientRect();
-      if (!st) return;
-      const c = copy.current?.getBoundingClientRect();
-      const n = name.current?.getBoundingClientRect();
-      const h = hints.current?.getBoundingClientRect();
-      const textRight = desktop && c && n ? Math.max(c.right, n.right) - st.left : 0;
-      setHeroFrame({
-        textRight,
-        safeTop: 84,
-        safeBottom: h ? st.bottom - h.top + 12 : 150,
-      });
+      const r = el.getBoundingClientRect();
+      const k = cover ? Math.max(r.width / IMG.w, r.height / IMG.h) : r.width / IMG.w;
+      const w = IMG.w * k;
+      const h = IMG.h * k;
+      set({ k, w, h, left: (r.width - w) / 2, top: cover ? (r.height - h) / 2 : 0 });
     };
     measure();
     const ro = new ResizeObserver(measure);
-    [stage, copy, name, hints].forEach((r) => r.current && ro.observe(r.current));
-    document.fonts?.ready.then(measure);
+    ro.observe(el);
     return () => ro.disconnect();
-  }, [desktop]);
+  }, [box, cover]);
+  const matrix = quadToMatrix3d(
+    SCREEN.map(([x, y]) => [x * g.k, y * g.k]) as [number, number][],
+    PANE.w,
+    PANE.h,
+  );
+  return { ...g, matrix };
+}
 
-  // scroll choreography: scrub progress for the camera + DOM timeline
+function Screen({ matrix, interactive }: { matrix: string; interactive: boolean }) {
+  return (
+    <div
+      className="absolute left-0 top-0 origin-top-left"
+      style={{ width: PANE.w, height: PANE.h, transform: matrix }}
+    >
+      <ScreenWindow interactive={interactive} />
+    </div>
+  );
+}
+
+/** ≥ 768 px: the photo fills the view; scrolling walks up to the screen. */
+function DesktopHero() {
+  const reduced = useReducedMotion();
+  const section = useRef<HTMLElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const fade = useRef<HTMLDivElement>(null);
+  const setReady = useUI((s) => s.setSceneReady);
+  const g = useStage(box, true);
+
   useEffect(() => {
-    if (!use3D || !section.current) return;
+    if (reduced || !section.current || !stageRef.current || !box.current) return;
+    const vw = box.current.clientWidth;
+    const vh = box.current.clientHeight;
+    const cx = SCREEN_CENTER.x * g.k;
+    const cy = SCREEN_CENTER.y * g.k;
+    const scale = Math.max(vw / (SCREEN_W * g.k), vh / (SCREEN_H * g.k)) * 1.12;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
@@ -207,36 +194,35 @@ function PinnedHero({ use3D, lite }: { use3D: boolean; lite: boolean }) {
           start: 'top top',
           end: 'bottom bottom',
           scrub: true,
-          onUpdate: (st) => {
-            useUI.setState({ heroProgress: st.progress });
-            // the stats start counting as the dissolve finishes
-            if (st.progress > 0.9) setStatsRun(true);
-          },
+          onUpdate: (st) => useUI.setState({ heroProgress: st.progress }),
         },
       });
-      // the copy clears early; the terminal fills the frame at ~0.8 and its last frame
-      // (same colour, same grid) cross-dissolves into the Stats band below — no empty frame
-      tl.to(copyWrap.current, { yPercent: -18, opacity: 0, filter: 'blur(8px)', duration: 0.3 }, 0)
-        .to(hints.current, { opacity: 0, duration: 0.12 }, 0)
-        .to(rain.current, { opacity: 0, duration: 0.45 }, 0.15)
-        .fromTo(dissolve.current, { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.74)
-        .fromTo(
-          statsRef.current,
-          { autoAlpha: 0, y: 24 },
-          { autoAlpha: 1, y: 0, duration: 0.1 },
-          0.82,
+      tl.set(stageRef.current, { transformOrigin: `${cx}px ${cy}px` })
+        .to(
+          stageRef.current,
+          {
+            x: vw / 2 - (g.left + cx),
+            y: vh / 2 - (g.top + cy),
+            scale,
+            duration: 0.75,
+            ease: 'power1.in',
+          },
+          0,
         )
+        .to('[data-screen-window]', { opacity: 0, duration: 0.25 }, 0.35)
+        .to('[data-scroll-hint]', { opacity: 0, duration: 0.1 }, 0)
+        .fromTo(fade.current, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.78)
         .set({}, {}, 1);
     }, section);
     return () => {
       ctx.revert();
       useUI.setState({ heroProgress: 0 });
     };
-  }, [use3D]);
+  }, [reduced, g.k, g.left, g.top]);
 
   useEffect(() => {
     ScrollTrigger.refresh();
-  }, [desktop]);
+  }, [g.k]);
 
   return (
     <section
@@ -244,95 +230,82 @@ function PinnedHero({ use3D, lite }: { use3D: boolean; lite: boolean }) {
       id="home"
       data-nav="home"
       aria-label="Introduction"
-      className={use3D ? 'relative h-[220vh]' : 'relative h-[100svh] min-h-[640px]'}
+      className={reduced ? 'relative h-[100svh] min-h-[620px]' : 'relative h-[240vh]'}
     >
-      <div ref={stage} className="sticky top-0 h-[100svh] min-h-[560px] overflow-hidden">
-        <div className="absolute inset-0" role="img" aria-label={SCENE_LABEL}>
-          {use3D ? (
-            <Suspense fallback={null}>
-              <LabScene active={onScreen} lite={lite} mobile={false} />
-            </Suspense>
-          ) : (
-            <HeroStill />
-          )}
-        </div>
-
-        {/* readability scrim: on tablets the set sits behind the copy, so the scrim is stronger */}
+      <div ref={box} className="sticky top-0 h-[100svh] min-h-[620px] overflow-hidden bg-bg">
         <div
+          ref={stageRef}
+          className="absolute will-change-transform"
+          style={{ left: g.left, top: g.top, width: g.w, height: g.h }}
+        >
+          <DeskPhoto onLoad={setReady} />
+          <Screen matrix={g.matrix} interactive />
+        </div>
+        <div
+          ref={fade}
           aria-hidden="true"
-          data-hero-ui
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgb(var(--bg)/0.96)_0%,rgb(var(--bg)/0.82)_48%,rgb(var(--bg)/0.25)_78%,transparent_100%)] lg:bg-[linear-gradient(90deg,rgb(var(--bg)/0.9)_0%,rgb(var(--bg)/0.6)_38%,transparent_56%)]"
+          className="pointer-events-none absolute inset-0 bg-bg opacity-0"
         />
-
-        {/* rain on the window: fades out across the copy so the text stays crisp */}
-        <div
-          ref={rain}
-          className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(90deg,transparent_18%,black_62%)] lg:[mask-image:linear-gradient(90deg,transparent_30%,black_52%)]"
-        >
-          <RainGlass active={onScreen && heroOn} />
-        </div>
-
-        <div
-          ref={copyWrap}
-          data-hero-ui
-          className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-[56%] px-10 lg:px-16"
-        >
-          <HeroCopy ref={copy} nameRef={name} />
-        </div>
-
-        <div
-          ref={hints}
-          data-hero-ui
-          className="absolute inset-x-0 bottom-[6.25rem] flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-10 lg:px-16"
-        >
-          {use3D ? <ScrollHint /> : <span />}
-          <div className="ml-auto max-w-[30rem]">
-            <SceneControls interactive={use3D} />
-          </div>
-        </div>
-
-        {use3D && <SceneLabel />}
-
-        {/* entering the screen → cross-dissolve into the next section */}
-        <div
-          ref={dissolve}
-          aria-hidden="true"
-          className="terminal-band pointer-events-none absolute inset-0 opacity-0"
-        />
-        {use3D && (
-          <div
-            ref={statsRef}
-            data-theme="dark"
-            data-hero-stats
-            className="invisible absolute inset-0 flex items-center px-10 pb-16 pt-24 text-ink opacity-0 lg:px-16"
+        {!reduced && (
+          <p
+            data-scroll-hint
+            className="absolute bottom-24 right-6 flex items-center gap-3 rounded-full bg-bg/80 px-4 py-2 text-[0.9rem] text-ink/80 backdrop-blur md:right-10"
+            aria-hidden="true"
           >
-            <StatsGrid run={statsRun} />
-          </div>
+            <span className="relative block h-10 w-px overflow-hidden bg-ink/20">
+              <span className="scroll-tick absolute inset-x-0 top-0 h-4 bg-ink/70" />
+            </span>
+            {profile.hero.scrollHint}
+          </p>
         )}
       </div>
     </section>
   );
 }
 
-export function Hero() {
-  const { use3D, tablet, statsInHero } = useHeroMode();
-  const [lite] = useState(isLowPower);
+/** < 768 px: the photo at its own shape with the window on the screen, then the intro below. */
+function MobileHero() {
+  const box = useRef<HTMLDivElement>(null);
   const setReady = useUI((s) => s.setSceneReady);
-  const terminalLines = useUI((s) => s.terminalLines);
-
-  // fallbacks are "ready" immediately
-  useEffect(() => {
-    if (!use3D) setReady();
-  }, [use3D, setReady]);
-
+  const g = useStage(box, false);
+  const time = useIST();
   return (
-    <>
-      {tablet ? <PinnedHero use3D={use3D} lite={lite} /> : <MobileHero use3D={use3D} />}
-      {statsInHero && <p className="sr-only">{statsSummary()}</p>}
-      {/* screen-reader mirror of the terminal */}
-      <div className="sr-only" aria-live="polite" data-terminal-mirror>
-        {terminalLines.join('\n')}
+    <section
+      id="home"
+      data-nav="home"
+      aria-label="Introduction"
+      className="relative pb-14 pt-[4.5rem]"
+    >
+      <div
+        ref={box}
+        className="relative w-full overflow-hidden"
+        style={{ aspectRatio: `${IMG.w} / ${IMG.h}` }}
+      >
+        <DeskPhoto onLoad={setReady} />
+        <div aria-hidden="true">
+          <Screen matrix={g.matrix} interactive={false} />
+        </div>
       </div>
-    </>
+      <div className="mt-8 px-5">
+        <p className="flex flex-wrap items-center gap-x-2 text-[0.95rem] text-muted">
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+          <span className="font-semibold text-ink">{profile.status.label}</span>
+          <span>
+            {profile.location.city}, {time}
+          </span>
+        </p>
+        <h1 className="mt-4 text-hero font-semibold text-ink">{profile.name}</h1>
+        <p className="mt-4 text-[1.2rem] leading-snug text-ink/85">{profile.hero.subheadline}</p>
+        <p className="mt-3 text-[1.05rem] leading-relaxed text-ink/70">{profile.hero.body}</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <HeroButtons />
+        </div>
+      </div>
+    </section>
   );
+}
+
+export function Hero() {
+  const desktop = useMediaQuery('(min-width: 768px)');
+  return desktop ? <DesktopHero /> : <MobileHero />;
 }

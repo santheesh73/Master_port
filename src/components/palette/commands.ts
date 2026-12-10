@@ -17,20 +17,19 @@ export function buildCommands(): Command[] {
   const ui = useUI.getState();
   return [
     { id: 'go-home', group: 'Go to', label: 'Home', run: () => scrollToY(0) },
-    { id: 'go-work', group: 'Go to', label: 'Work', hint: '01', run: () => scrollToId('work') },
-    { id: 'go-lab', group: 'Go to', label: 'Lab', hint: '02', run: () => scrollToId('lab') },
+    { id: 'go-about', group: 'Go to', label: 'About', run: () => scrollToId('about') },
+    { id: 'go-work', group: 'Go to', label: 'Work', run: () => scrollToId('work') },
+    { id: 'go-lab', group: 'Go to', label: 'Lab', run: () => scrollToId('lab') },
     {
       id: 'go-journey',
       group: 'Go to',
       label: 'Journey',
-      hint: '03',
       run: () => scrollToId('journey'),
     },
     {
       id: 'go-contact',
       group: 'Go to',
       label: 'Contact',
-      hint: '04',
       run: () => scrollToId('contact'),
     },
     ...projects.map<Command>((p) => ({
@@ -44,15 +43,8 @@ export function buildCommands(): Command[] {
       id: 'play',
       group: 'Actions',
       label: 'Play Agent Run',
-      hint: 'mini-game on the terminal',
+      hint: 'a small platformer',
       run: () => useUI.getState().setGameOn(true),
-    },
-    {
-      id: 'power',
-      group: 'Actions',
-      label: 'Power menu',
-      hint: 'the server’s power button',
-      run: () => useUI.getState().togglePower(true),
     },
     {
       id: 'copy-email',

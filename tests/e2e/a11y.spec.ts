@@ -5,10 +5,9 @@ import { prime } from './helpers';
 for (const theme of ['dark', 'light'] as const) {
   test(`no axe violations (${theme})`, async ({ page }) => {
     await prime(page, theme);
-    // static still keeps the audit deterministic; the canvas has its own role="img" label
-    await page.goto('/?still');
+    await page.goto('/');
     await page.evaluate(async () => {
-      for (const id of ['work', 'lab', 'journey', 'contact']) {
+      for (const id of ['about', 'work', 'lab', 'journey', 'contact']) {
         document.getElementById(id)?.scrollIntoView();
         await new Promise((r) => setTimeout(r, 300));
       }
@@ -28,12 +27,11 @@ for (const theme of ['dark', 'light'] as const) {
 
 for (const [name, cmd, dialog] of [
   ['dossier reader', 'Open résumé', 'Dossier reader'],
-  ['power menu', 'Power menu', 'Power menu'],
   ['agent run', 'Play Agent Run', 'Agent Run game'],
 ] as const) {
   test(`no axe violations in the ${name}`, async ({ page }) => {
     await prime(page);
-    await page.goto('/?still');
+    await page.goto('/');
     await page.locator('html[data-ready="1"]').waitFor({ state: 'attached' });
     await page.keyboard.press('ControlOrMeta+k');
     await page.getByRole('combobox').fill(cmd);

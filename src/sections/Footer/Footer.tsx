@@ -1,5 +1,4 @@
 import { profile } from '@/content';
-import { Signature } from '@/components/ui/Signature';
 import { scrollToY } from '@/lib/scroll';
 
 const built = new Date(__BUILD_TIME__).toLocaleDateString('en-IN', {
@@ -14,7 +13,7 @@ export function Footer() {
     <footer className="relative border-t border-line px-5 pb-28 pt-14 md:px-10 md:pb-32">
       <div className="mx-auto flex max-w-7xl flex-col gap-10 md:flex-row md:items-end md:justify-between">
         <div className="max-w-md">
-          <Signature className="h-14 w-auto text-ink" draw={false} />
+          <span aria-label={profile.name} role="img" className="sig-mark block h-14 text-ink" />
           <p className="mt-4 text-muted">{profile.footer.signoff}</p>
         </div>
         <div className="flex flex-col gap-4 md:items-end">

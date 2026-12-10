@@ -2,15 +2,15 @@ import { create } from 'zustand';
 
 export type Theme = 'dark' | 'light';
 export type SceneEvent = 'arm' | 'fan' | 'mug';
-export type SectionId = 'home' | 'work' | 'lab' | 'journey' | 'contact';
+export type SectionId = 'home' | 'about' | 'work' | 'lab' | 'journey' | 'contact';
 
 const THEME_KEY = 'ss-theme';
 const SOUND_KEY = 'ss-sound';
 
 function readTheme(): Theme {
-  if (typeof document === 'undefined') return 'dark';
+  if (typeof document === 'undefined') return 'light';
   const attr = document.documentElement.getAttribute('data-theme');
-  return attr === 'light' ? 'light' : 'dark';
+  return attr === 'dark' ? 'dark' : 'light';
 }
 
 function readSound(): boolean {

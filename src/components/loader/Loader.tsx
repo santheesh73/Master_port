@@ -81,7 +81,7 @@ export function Loader({ ready }: { ready: boolean }) {
           exit={{ clipPath: 'inset(50% 0% 50% 0%)' }}
           transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
           role="progressbar"
-          aria-label="Loading the lab"
+          aria-label="Loading"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(progress * 100)}

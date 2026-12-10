@@ -48,3 +48,8 @@ from your repos that you should confirm. Search the codebase for `TODO(santheesh
 
 - [ ] `VITE_FORM_ENDPOINT` — set a Formspree/Web3Forms endpoint in Vercel env vars; without it the form opens a prefilled `mailto:`.
 - [ ] `GITHUB_TOKEN` — optional at build time; raises the GitHub rate limit for star/language metadata.
+
+## Desk theme (Dec 2026)
+- [ ] Desk photo (`public/images/desk-*.webp`): confirm you have the right to use it (it looks like a stock or shared photo). If it isn't yours, add a credit line in the footer or swap in a photo of your own desk; the screen corners are set in `src/sections/Hero/Hero.tsx` (`SCREEN`).
+- [ ] Portrait (`public/images/portrait-*.webp`, `profile.webp`): location data was stripped. Check the crop on `profile.webp`.
+- [ ] Read the new About text in `src/content/profile.ts` (`about`) and correct anything that isn't how you'd say it.

@@ -1,8 +1,6 @@
 import { profile } from '@/content';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { copyText } from '@/lib/clipboard';
-import { Workbench } from './Workbench';
-import { useUI } from '@/store/ui';
 import { ContactForm } from './ContactForm';
 
 export function Contact() {
@@ -84,12 +82,6 @@ export function Contact() {
           <div className="lg:pt-24">
             <ContactForm />
           </div>
-        </div>
-        <div className="mt-24">
-          <p className="mb-5 font-display text-[0.875rem] font-semibold text-muted">
-            Or have a look around my desk. Everything here can be picked up.
-          </p>
-          <Workbench onOpenResume={() => useUI.getState().setReaderOpen(true)} />
         </div>
       </div>
     </section>

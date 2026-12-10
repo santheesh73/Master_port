@@ -7,6 +7,7 @@ import { play } from '@/lib/sound';
 
 const ITEMS: { id: SectionId; label: string }[] = [
   { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
   { id: 'work', label: 'Work' },
   { id: 'lab', label: 'Lab' },
   { id: 'journey', label: 'Journey' },

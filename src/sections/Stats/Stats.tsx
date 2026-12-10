@@ -33,7 +33,7 @@ export function statsSummary() {
 
 /**
  * Four proof cells: a small label, the number, one line on what it means, and a link to where
- * the claim is explained. Lives on the terminal band (always dark: data-theme="dark").
+ * the claim is explained.
  */
 export function StatsGrid({ run }: { run: boolean }) {
   return (
@@ -82,7 +82,7 @@ export function StatsGrid({ run }: { run: boolean }) {
   );
 }
 
-/** Standalone band (phones, reduced motion, no WebGL). On the pinned 3D hero it is the final frame. */
+/** A quiet band of numbers between Work and the Lab. */
 export function Stats() {
   const ref = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState(false);
@@ -98,8 +98,7 @@ export function Stats() {
   return (
     <section
       aria-label="At a glance"
-      data-theme="dark"
-      className="terminal-band relative px-5 py-16 text-ink md:px-10 md:py-24"
+      className="relative border-y border-line bg-surface px-5 py-16 text-ink md:px-10 md:py-24"
     >
       <div ref={ref}>
         <StatsGrid run={seen} />

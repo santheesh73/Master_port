@@ -1,46 +1,49 @@
 /*
- * Monsoon Glass. A rainy Coimbatore night seen through a window: wet slate, frosted glass,
- * mist-white type and one warm sodium street light. Light theme is the overcast morning after.
+ * Daylight Desk. Taken from the hero photo: a white desk by a bright window, black keys,
+ * brushed aluminium, and the teal of the mountain wallpaper (and the sofa in the portrait).
+ * Dark theme is the same desk after sunset: the room goes dim, the screen stays lit.
  * Channels are space-separated RGB so Tailwind can apply alpha.
  */
 :root,
-[data-theme='dark'] {
-  --bg: 24 33 43; /* #18212B wet slate */
-  --surface: 31 42 53; /* #1F2A35 */
-  --raised: 39 52 66; /* #273442 */
-  --ink: 230 238 242; /* #E6EEF2 mist */
-  --muted: 154 170 184; /* #9AAAB8 rain grey */
-  --line: 52 66 79; /* #34424F */
-  --accent: 255 159 69; /* #FF9F45 sodium street light */
-  --accent-ink: 255 174 99; /* #FFAE63 text-safe */
-  --ember: 143 195 214; /* #8FC3D6 rain blue, the cool counterpart */
-  --ember-ink: 143 195 214;
-  --on-accent: 26 18 8; /* #1A1208 */
-  --glass: 230 238 242;
-  --glass-alpha: 0.055;
-  --glass-edge: 0.16;
-  --grain-opacity: 0.05;
-  --nav-h: 4rem;
-  --vignette: radial-gradient(ellipse at center, transparent 55%, rgb(8 12 16 / 0.5) 100%);
-  color-scheme: dark;
-}
-
 [data-theme='light'] {
-  --bg: 220 228 232; /* #DCE4E8 overcast */
-  --surface: 238 243 245; /* #EEF3F5 */
-  --raised: 203 214 220; /* #CBD6DC */
-  --ink: 21 32 43; /* #15202B */
-  --muted: 68 82 96; /* #445260 */
-  --line: 168 183 194; /* #A8B7C2 */
-  --accent: 180 86 15; /* #B4560F wet sodium */
-  --accent-ink: 148 70 11; /* #94460B AA as small text */
-  --ember: 47 111 134; /* #2F6F86 */
-  --ember-ink: 39 94 114; /* #275E72 */
+  --bg: 243 244 242; /* #F3F4F2 white wall in daylight */
+  --surface: 255 255 255; /* #FFFFFF desk top */
+  --raised: 233 235 234; /* #E9EBEA */
+  --ink: 22 24 26; /* #16181A keycaps */
+  --muted: 88 94 100; /* #585E64 */
+  --line: 214 218 216; /* #D6DAD8 */
+  --accent: 31 111 120; /* #1F6F78 wallpaper teal */
+  --accent-ink: 24 92 100; /* #185C64 text-safe */
+  --ember: 76 112 64; /* #4C7040 succulent */
+  --ember-ink: 60 92 50; /* #3C5C32 */
   --on-accent: 255 255 255;
   --glass: 255 255 255;
-  --glass-alpha: 0.5;
-  --glass-edge: 0.9;
-  --grain-opacity: 0.03;
-  --vignette: radial-gradient(ellipse at center, transparent 70%, rgb(40 60 80 / 0.08) 100%);
+  --glass-alpha: 0.82;
+  --glass-edge: 1;
+  --grain-opacity: 0;
+  --nav-h: 4rem;
+  --vignette: none;
+  --photo-filter: none;
   color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: 18 20 22; /* #121416 the room after sunset */
+  --surface: 27 30 33; /* #1B1E21 */
+  --raised: 36 40 44; /* #24282C */
+  --ink: 236 238 236; /* #ECEEEC */
+  --muted: 160 166 171; /* #A0A6AB */
+  --line: 46 51 55; /* #2E3337 */
+  --accent: 111 183 189; /* #6FB7BD lit teal */
+  --accent-ink: 143 203 208; /* #8FCBD0 */
+  --ember: 157 191 138; /* #9DBF8A */
+  --ember-ink: 157 191 138;
+  --on-accent: 12 26 28; /* #0C1A1C */
+  --glass: 27 30 33;
+  --glass-alpha: 0.86;
+  --glass-edge: 0.06;
+  --grain-opacity: 0;
+  --vignette: none;
+  --photo-filter: brightness(0.42) saturate(0.75) contrast(1.05);
+  color-scheme: dark;
 }

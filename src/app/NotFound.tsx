@@ -1,5 +1,4 @@
 import { Helmet } from 'react-helmet-async';
-import { Signature } from '@/components/ui/Signature';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 export function NotFound() {
@@ -35,7 +34,7 @@ export function NotFound() {
           </p>
         </div>
       </div>
-      <Signature className="absolute bottom-8 h-10 text-muted" draw={false} />
+      <span aria-hidden="true" className="sig-mark absolute bottom-8 block h-10 text-muted" />
     </main>
   );
 }
