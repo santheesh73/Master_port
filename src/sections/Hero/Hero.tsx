@@ -104,6 +104,36 @@ function ScreenWindow({ interactive }: { interactive: boolean }) {
   );
 }
 
+// the monitor's power button sits on the bottom bezel, near the right corner (image px)
+const POWER_AT = { x: 1282, y: 606 };
+
+/** Turns the screen off and opens the power menu. Also: the screen going dark behind it. */
+function PowerButton() {
+  const on = useUI((s) => !s.powerOff);
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className="screen-off pointer-events-none absolute inset-0 bg-[#050607]"
+        style={{ clipPath: clipPolygon }}
+      />
+      <button
+        type="button"
+        onClick={() => useUI.getState().togglePower(true)}
+        aria-label="Turn the screen off and open the power menu"
+        title="Power"
+        data-power-button
+        className="power-btn group absolute grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full"
+        style={{ left: `${(POWER_AT.x / IMG.w) * 100}%`, top: `${(POWER_AT.y / IMG.h) * 100}%` }}
+      >
+        <span
+          className={`block h-[7px] w-[7px] rounded-full transition-colors ${on ? 'bg-[#7FD6DC] shadow-[0_0_8px_2px_rgb(127_214_220/0.75)]' : 'bg-[#3a3f44]'}`}
+        />
+      </button>
+    </>
+  );
+}
+
 function HeroButtons() {
   return (
     <>
@@ -240,6 +270,7 @@ function DesktopHero() {
         >
           <DeskPhoto onLoad={setReady} />
           <Screen matrix={g.matrix} interactive />
+          <PowerButton />
         </div>
         <div
           ref={fade}
@@ -285,6 +316,7 @@ function MobileHero() {
         <div aria-hidden="true">
           <Screen matrix={g.matrix} interactive={false} />
         </div>
+        <PowerButton />
       </div>
       <div className="mt-8 px-5">
         <p className="flex flex-wrap items-center gap-x-2 text-[0.95rem] text-muted">

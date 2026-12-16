@@ -221,6 +221,26 @@
   }
 }
 
+/* Journey: the current stop pulses */
+.journey-ripple {
+  fill: none;
+  stroke: rgb(var(--accent));
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: journey-ripple 2.2s ease-out infinite;
+}
+@keyframes journey-ripple {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
 /* hero: a quiet scroll cue */
 .scroll-tick {
   animation: scroll-tick 2.4s cubic-bezier(0.6, 0, 0.3, 1) infinite;
@@ -232,4 +252,39 @@
   to {
     transform: translateY(250%);
   }
+}
+
+/* power menu items: quiet until hovered or focused */
+.power-item {
+  color: #eceeec;
+}
+.power-item > span:first-child {
+  color: #a0a6ab;
+}
+.power-item:hover,
+.power-item:focus-visible,
+.power-item:hover > span:first-child,
+.power-item:focus-visible > span:first-child {
+  color: #6fb7bd;
+}
+.power-item:focus-visible > span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+  text-decoration-thickness: 3px;
+}
+
+/* the monitor screen goes dark while the power menu is open */
+.screen-off {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+html[data-power-off] .screen-off {
+  opacity: 1;
+}
+.power-btn:focus-visible {
+  outline: 2px solid #7fd6dc;
+  outline-offset: 2px;
+}
+.power-btn:hover > span {
+  box-shadow: 0 0 12px 4px rgb(127 214 220 / 0.9);
 }
